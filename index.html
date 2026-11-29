@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agri-PV Optimizer · Agri-PV dijital ikiz ve karar platformu</title>
+  <meta name="description" content="Aynı arazide güneş enerjisini ve tarımsal verimi birlikte yöneten Agri-PV dijital ikiz ve karar platformu: gerçek hava verisi, WOFOST bitki ikizi, saatlik EPİAŞ fiyatı ve şeffaf fizibilite." />
+  <meta name="theme-color" content="#0e92d2" />
+  <meta property="og:title" content="Agri-PV Optimizer" />
+  <meta property="og:description" content="Güneş enerjisi ve tarımsal verim için tek karar motoru." />
+  <meta property="og:image" content="./assets/screenshots/live-field-light.png" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Agri-PV Optimizer, başa dön">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+        </span>
+        <span>Agri-PV Optimizer</span>
+      </a>
+      <nav class="nav" aria-label="Bölümler">
+        <a href="#problem">Değer</a>
+        <a href="#tur">Ürün turu</a>
+        <a href="#nasil">Nasıl çalışır</a>
+        <a href="#seffaflik">Şeffaflık</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#iletisim">Demo talep et</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Agri-PV dijital ikiz ve karar platformu</p>
+          <h1>Aynı arazide güneş enerjisi ve tarımsal verim, <span class="accent">tek karar motorunda.</span></h1>
+          <p class="lead">Agri-PV Optimizer, seçtiğiniz konumda gerçek hava verisi ve saatlik elektrik fiyatıyla yedi kurulum senaryosunu kıyaslar. Satış öncesi raporu üreten motor, sahada tracker açısını bitkinin ihtiyacına ve elektriğin değerine göre yönetmek için tasarlandı.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#iletisim">Demo talep et</a>
+            <a class="btn btn-ghost" href="#tur">Ürünü gezin
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <ul class="facts" aria-label="Öne çıkan özellikler">
+            <li><strong>7</strong><span>kurulum senaryosu aynı hava ve tarlada</span></li>
+            <li><strong>15 dk</strong><span>akıllı motorun karar adımı</span></li>
+            <li><strong>8 şerit</strong><span>WOFOST bitki ikizi + panelsiz referans</span></li>
+            <li><strong>Saatlik</strong><span>EPİAŞ PTF ile gelir ve karar</span></li>
+          </ul>
+        </div>
+        <figure class="frame frame-hero">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Canlı Tarla</span></div>
+          <button class="shot" type="button" data-full="./assets/screenshots/live-field-light.png" data-caption="Canlı Tarla: anlık güç, günlük enerji, bitki evresi, saha kesiti ve uydu üzerinde tarla yerleşimi.">
+            <img src="./assets/screenshots/live-field-light.png" width="2880" height="1800" alt="Canlı Tarla ekranı: AC güç, bugünkü enerji, bitki evresi ve kontrol modu kartları; altında saha kesiti ve uydu haritasında tarla yerleşimi." fetchpriority="high" />
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROBLEM & DEĞER -->
+    <section class="section section-tint" id="problem">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Çözdüğü problem</p>
+          <h2>Gölge mi, elektrik mi? İkisini birlikte yönetin.</h2>
+          <p>Agri-PV aynı parselde iki ürün verir: elektrik ve hasat. Ama panelin her açısı bir tercihtir. Platform bu tercihi her saat, bitkinin durumuna ve elektriğin o saatteki fiyatına bakarak yapar.</p>
+        </header>
+        <div class="cards cards-4">
+          <article class="card">
+            <div class="card-icon warn" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+            <h3>Klasik güneş takibi bitkiyi görmez</h3>
+            <p>Tracker paneli her an güneşe dik tutar. Elektrik en yüksektir, ama panel altındaki şeritler en verimli saatlerde gölgede kalır.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M12 20V10"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5zM12 12c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg></div>
+            <h3>Salt tarım araziyi tek gelire bağlar</h3>
+            <p>Panelsiz tarla tam güneş alır, ama elektrik geliri yoktur. Platform bu durumu da “Panelsiz tarla” senaryosu olarak referans alır.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+            <h3>Sabit kurallar fiyatı bilmez</h3>
+            <p>Günlük ışık hedefi (DLIT) ya da diz noktası takibi (KPT) gibi kurallar bitkiyi korur, ama saatlik elektrik fiyatını hesaba katmaz.</p>
+          </article>
+          <article class="card card-accent">
+            <div class="card-icon brand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="M10 12l1.5 1.5L14.5 10"/></svg></div>
+            <h3>Akıllı Agri-PV dengeyi saat saat kurar</h3>
+            <p>Her saatin başında adaylar (güneşe dik, ışığa paralel, diz noktası, eşleştirme) arasından elektrik değeri ile bitkiye kattığı değerin toplamı en yüksek olanı seçer.</p>
+          </article>
+        </div>
+        <ul class="value-row">
+          <li><span class="check" aria-hidden="true"></span>Bitkiye ışık, elektriğin daha ucuz olduğu saatlerden ayrılır.</li>
+          <li><span class="check" aria-hidden="true"></span>Sezonluk bitki hedefi, dijital ikizin her gece güncellenen tahminiyle izlenir.</li>
+          <li><span class="check" aria-hidden="true"></span>Rüzgâr, dolu ve veri kaybında güvenlik kilidi her kararın önündedir.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ÜRÜN TURU -->
+    <section class="section" id="tur">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Ürün turu</p>
+          <h2>Sahadan fizibiliteye, tek platform</h2>
+          <p>Aşağıdaki ekranlar ürünün çalışan sürümünden alındı (Antalya'daki örnek kurulum, 29 Kasım 2026). Büyütmek için görsele tıklayın.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Ürün modülleri">
+          <button role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Canlı Tarla &amp; Dijital İkiz</button>
+          <button role="tab" id="tab-engine" aria-controls="panel-engine" aria-selected="false" tabindex="-1">Akıllı Karar Motoru</button>
+          <button role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" tabindex="-1">Lego Simülasyon Stüdyosu</button>
+          <button role="tab" id="tab-analysis" aria-controls="panel-analysis" aria-selected="false" tabindex="-1">Karşılaştırmalı Analiz</button>
+          <button role="tab" id="tab-feas" aria-controls="panel-feas" aria-selected="false" tabindex="-1">EPİAŞ PTF Fizibilitesi</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-live" aria-labelledby="tab-live">
+          <div class="tour">
+            <div class="tour-media">
+              <figure class="frame">
+                <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Canlı Tarla · Demo paneli</span></div>
+                <button class="shot" type="button" data-full="./assets/screenshots/live-demo-drawer.png" data-caption="Demo paneli: “Fırtına” senaryosu seçildi; 18 m/s rüzgârda güvenlik kilidi panelleri park açısına aldı. Önizleme canlı kayda dokunmaz.">
+                  <img src="./assets/screenshots/live-demo-drawer.png" width="2880" height="1800" loading="lazy" alt="Canlı Tarla ekranında sağdan açılan demo paneli; Fırtına senaryosu seçili, saha kesitinde paneller rüzgâr güvenliği parkında." />
+                </button>
+              </figure>
+            </div>
+            <div class="tour-copy">
+              <h3>Canlı Tarla &amp; Dijital İkiz</h3>
+              <p>Tarlanın anlık durumu tek ekranda: güç, enerji, bitki evresi ve panelin neden o açıda durduğu.</p>
+              <ul class="benefits">
+                <li><strong>Gerçek tarla, gerçek yerleşim.</strong> Uydudan çizilen parsel üzerinde masa yerleşimi, kurulu güç ve kenar etkisi.</li>
+                <li><strong>Saha kesiti.</strong> Güneş yönü, panel açısı, gölge ve zemin ışığı hesaplanan geometriden çizilir.</li>
+                <li><strong>Bitkinin dijital ikizi.</strong> WOFOST modeli her gece bir gün ilerler: gelişim evresi, biyokütle, dane ve su durumu; panel altı ile açık tarla yan yana.</li>
+                <li><strong>Risksiz demo.</strong> Fırtına, dolu, sıcak hava dalgası gibi senaryolar canlı kayda ve ikiz geçmişine dokunmadan önizlenir.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-engine" aria-labelledby="tab-engine" hidden>
+          <div class="tour">
+            <div class="tour-media">
+              <figure class="frame">
+                <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>AI &amp; Karar Motoru</span></div>
+                <button class="shot" type="button" data-full="./assets/screenshots/decision-engine.png" data-caption="AI & Karar Motoru: uygulanan mod, Bitki Öncelik Düzeyi, güvenlik durumu ve sahadaki komut yolu.">
+                  <img src="./assets/screenshots/decision-engine.png" width="2880" height="1800" loading="lazy" alt="Karar motoru ekranı: uygulanan mod, son karar, Bitki Öncelik Düzeyi ve güvenlik kartları; altında karar motoru, NCU, TCU ve hareket motorundan oluşan komut yolu." />
+                </button>
+              </figure>
+            </div>
+            <div class="tour-copy">
+              <h3>Akıllı Karar Motoru</h3>
+              <p>Her kararın gerekçesi görünür. Operatör, açının hangi birimden geçtiğini ve neden seçildiğini izler.</p>
+              <ul class="benefits">
+                <li><strong>Sahadaki komut yolu.</strong> Karar motoru → NCU (saha kontrolcüsü) → TCU (sıra kontrolcüsü) → hareket motoru.</li>
+                <li><strong>“Neden bu açı?”</strong> Her karar fiyat ve bitki gerekçesiyle tek cümlede yazılır.</li>
+                <li><strong>Bitki Öncelik Düzeyi.</strong> %0 her saat güneşe dik, %100 her saat bitkiye en çok ışık; planlanan, gerçekleşen ve hedef için gereken düzey.</li>
+                <li><strong>Gün planı.</strong> Bugünün planı ile gerçekleşen saat saat; yarının ön planı ve ısı kısıtı işaretleri.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-sim" aria-labelledby="tab-sim" hidden>
+          <div class="tour">
+            <div class="tour-media">
+              <figure class="frame">
+                <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Simülasyon</span></div>
+                <button class="shot" type="button" data-full="./assets/screenshots/simulation-studio.png" data-caption="Lego simülasyon stüdyosu: montaj, bitki ve kontrolcüyü seçip sistemleri aynı hava ve tarlada kıyaslayın.">
+                  <img src="./assets/screenshots/simulation-studio.png" width="2880" height="2840" loading="lazy" alt="Simülasyon ekranı: Akıllı Agri-PV, Güneş takipli panel ve Geleneksel Agri-PV kıyas kartları; Lego sistem oluşturucu ve 1 Gün / 1 Sezon süre seçimi." />
+                </button>
+              </figure>
+            </div>
+            <div class="tour-copy">
+              <h3>Lego Simülasyon Stüdyosu</h3>
+              <p>Kurulum kararını yatırımdan önce verin. Sistemleri parça parça kurun, aynı koşullarda yarıştırın.</p>
+              <ul class="benefits">
+                <li><strong>Lego gibi kurun.</strong> Montaj (sabit, tek eksenli takip), bitki ve kontrolcüyü seçin; 12 sisteme kadar kıyaslayın.</li>
+                <li><strong>1 Gün ya da 1 Sezon.</strong> Dünün saatlik havası ya da son tamamlanan bitki sezonu, gerçek arşiv verisiyle.</li>
+                <li><strong>Tahmin kaynağı seçimi.</strong> Tahminsiz, arşiv tahmini (2024 ve sonrası) ya da kusursuz tahmin (üst sınır).</li>
+                <li><strong>Canlı kurulum korunur.</strong> Geçici değişiklikler yalnızca simülasyon kopyasına uygulanır; sıra aralığı taraması tasarım seçeneklerini karşılaştırır.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-analysis" aria-labelledby="tab-analysis" hidden>
+          <div class="tour">
+            <div class="tour-media">
+              <figure class="frame">
+                <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Analiz</span></div>
+                <button class="shot" type="button" data-full="./assets/screenshots/analysis.png" data-caption="Analiz: örnek kurulumda arpa sezonu (1 Kasım 2025 – 9 Nisan 2026), gerçek arşiv havası ve EPİAŞ PTF ile üç sistemin sonuçları. Akıllı Agri-PV 0,90 hedefinde 0,83 oranla hedefe ulaşamadı; ekran bunu açıkça gösterir.">
+                  <img src="./assets/screenshots/analysis.png" width="2880" height="2660" loading="lazy" alt="Analiz ekranı: bir sezonluk simülasyon koşusunun özet kartları, senaryo kıyas tablosu ve sezonluk grafikler." />
+                </button>
+              </figure>
+            </div>
+            <div class="tour-copy">
+              <h3>Karşılaştırmalı Analiz</h3>
+              <p>Hangi sistem ne kadar elektrik, ne kadar hasat verdi? Sonuçlar aynı tabloda, aynı birimle.</p>
+              <ul class="benefits">
+                <li><strong>Üç odaklı kıyas.</strong> Özet, Enerji ve mekanik, Bitki ve su; enerji, gelir, dane, LER ve su yan yana.</li>
+                <li><strong>Sezonluk grafikler.</strong> Günlük ve kümülatif üretim, özgül verim (kWh/kWp), 24 saatlik üretim ile EPİAŞ PTF profili.</li>
+                <li><strong>Bitkinin hikâyesi.</strong> WOFOST gelişim eğrileri, su dengesi ve 8 şeridin ışık dağılımı.</li>
+                <li><strong>Tek günü açın.</strong> Herhangi bir günü 15 dakikalık çözünürlükte inceleyin; sonuçtan fizibiliteye tek adımda geçin.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-feas" aria-labelledby="tab-feas" hidden>
+          <div class="tour">
+            <div class="tour-media">
+              <figure class="frame">
+                <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fizibilite</span></div>
+                <button class="shot" type="button" data-full="./assets/screenshots/feasibility.png" data-caption="Fizibilite: PVGIS 2005–2023 havasıyla 19 yıllık üretim ve 25 yıllık nakit akışı. Yatırım ve işletme maliyeti, iskonto oranı ürünün varsayılan (VARSAYIM) değerleridir; NPV ve IRR proje girdileriyle yeniden hesaplanır.">
+                  <img src="./assets/screenshots/feasibility.png" width="2880" height="2200" loading="lazy" alt="Fizibilite ekranı: P50 yıllık üretim, NPV, IRR ve geri ödeme kartları; 19 yıllık üretim grafiği ve 25 yıllık birikimli nakit akışı." />
+                </button>
+              </figure>
+            </div>
+            <div class="tour-copy">
+              <h3>EPİAŞ PTF tabanlı fizibilite</h3>
+              <p>Yatırım kararına giren her sayı kaynağıyla gelir; kaynaksız tarife kullanılmaz.</p>
+              <ul class="benefits">
+                <li><strong>P50 / P75 / P90.</strong> Aynı kurulum PVGIS'in 2005–2023 saatlik havasıyla yıl yıl çalıştırılır.</li>
+                <li><strong>Yatırım göstergeleri.</strong> NPV, IRR, basit geri ödeme ve LCOE, reel terimlerde.</li>
+                <li><strong>Fiyat önceliği açık.</strong> Sizin sabit/PPA fiyatınız, yoksa lisanssız P50 etkin değeri, yoksa son 12 ay EPİAŞ PTF'sinin yakalanan fiyatı.</li>
+                <li><strong>Satış öncesi rapor.</strong> Özet kodla doldurulur; her sayının kaynağı ve dayanağı ekte listelenir.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NASIL ÇALIŞIR -->
+    <section class="section section-tint" id="nasil">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Nasıl çalışır?</p>
+          <h2>Veriden panel açısına, tek döngü</h2>
+          <p>Canlı saha, 1 günlük deneme ve sezonluk simülasyon aynı kodu çalıştırır. Simülasyonda gördüğünüz karar, sahada verilecek kararın kendisidir.</p>
+        </header>
+
+        <ol class="flow" aria-label="Veri ve karar akışı">
+          <li class="flow-step">
+            <span class="flow-num">1</span>
+            <h3>Veri</h3>
+            <ul>
+              <li><b>Open-Meteo</b> saatlik hava ve tahmin yayını</li>
+              <li><b>NASA POWER</b> ekimden bugüne günlük geçmiş</li>
+              <li><b>PVGIS</b> ufuk profili ve 2005–2023 havası</li>
+              <li><b>EPİAŞ</b> saatlik piyasa takas fiyatı (PTF)</li>
+            </ul>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">2</span>
+            <h3>Panel fiziği</h3>
+            <ul>
+              <li>Güneş konumu ve ışınım (pvlib)</li>
+              <li>Ön ve arka yüz, sıra gölgesi, hücre sıcaklığı</li>
+              <li>Kayıplar ve evirici kırpması</li>
+              <li>Zemin ışığı: 40 nokta, 8 bitki şeridi</li>
+            </ul>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">3</span>
+            <h3>Bitki dijital ikizi</h3>
+            <ul>
+              <li><b>WOFOST 7.2</b> (PCSE), su sınırlı</li>
+              <li>8 şerit ikizi + panelsiz referans tarla</li>
+              <li>Kanopi sıcaklığı (enerji dengesi)</li>
+              <li>FAO-56 toprak suyu ve sulama</li>
+            </ul>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">4</span>
+            <h3>Karar zinciri</h3>
+            <ul>
+              <li>Güvenlik kilidi her kararın önünde</li>
+              <li>Karar katmanı: kural ya da akıllı motor</li>
+              <li>TCU hedef açı, backtracking</li>
+              <li>Hareket motoru: 0,1°/s, 1° ölü bant</li>
+            </ul>
+          </li>
+          <li class="flow-step flow-out">
+            <span class="flow-num">5</span>
+            <h3>Çıktılar</h3>
+            <ul>
+              <li>Enerji ve gelir</li>
+              <li>Dane, biyokütle, LER</li>
+              <li>Su tüketimi ve sulama</li>
+              <li>NPV, IRR, LCOE, P50/P90</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="split">
+          <article class="panel">
+            <h3 class="panel-title">
+              <span class="card-icon warn sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M12 8v5M12 16h.01"/></svg></span>
+              Güvenlik kilidi: önce saha, sonra strateji
+            </h3>
+            <table class="spec">
+              <caption class="sr-only">Güvenlik kilidi tetikleri ve park açıları</caption>
+              <thead><tr><th scope="col">Tetik</th><th scope="col">Davranış</th></tr></thead>
+              <tbody>
+                <tr><td>Ani rüzgâr ≥ 15 m/s</td><td>30° park, 30 dk bekleme</td></tr>
+                <tr><td>Dolu riski</td><td>60° park</td></tr>
+                <tr><td>Veri kaybı ya da eski veri</td><td>Park; canlıda demoya düşülmez</td></tr>
+                <tr><td>Gece (güneş ufkun altında)</td><td>0° uyku konumu</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Eşikler kurulumdan gelir. Veri yaşı eşiği (180 dk) <span class="badge-assume">VARSAYIM</span> olarak işaretlidir ve hedef donanımın veri sayfasıyla gözden geçirilir.</p>
+          </article>
+          <article class="panel">
+            <h3 class="panel-title">
+              <span class="card-icon brand sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg></span>
+              Üç zaman ölçeği
+            </h3>
+            <dl class="scales">
+              <div><dt>15 dk</dt><dd>Güneş, ışınım, güvenlik, kontrol, zemin ışığı, fotosentez ve toprak suyu her adımda hesaplanır.</dd></div>
+              <div><dt>Gece yarısı</dt><dd>Dokuz bitki ikizi (8 şerit + panelsiz) birer gün ilerler; akıllı motor bitkinin değerini sorar.</dd></div>
+              <div><dt>Sezon</dt><dd>Enerji, gelir, dane ve su birikir; sezon sonu bitki oranı hedefle kıyaslanır.</dd></div>
+            </dl>
+            <p class="note">Yapay zekâ dil modelleri panel açısı ya da mod seçmez ve hiçbir sayının kaynağı değildir. Dil modeli kapalıyken ürün eksiksiz çalışır.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ŞEFFAFLIK -->
+    <section class="section" id="seffaflik">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Mühendislik şeffaflığı</p>
+          <h2>Uydurma değer yok</h2>
+          <p>Her fizik değeri bir kütüphaneden, veri sayfasından ya da yayından gelir ve kaynağı yazılır. Doğrulanmamış değerler ekranda ve raporda <span class="badge-assume">VARSAYIM</span> etiketiyle görünür.</p>
+        </header>
+
+        <div class="legend-row">
+          <div class="legend-card">
+            <span class="badge-ok">Kaynaklı</span>
+            <p>Değer bir kütüphane, veri sayfası ya da yayından gelir; kaynak ve dayanak rapor ekinde listelenir.</p>
+          </div>
+          <div class="legend-card">
+            <span class="badge-assume">VARSAYIM</span>
+            <p>Doğrulanmamış model varsayımı; açıkça işaretlenir, kaynak bulunana kadar <code>verified: false</code> kalır.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-head">Doğrulama kayıtlarından</h3>
+        <div class="cards cards-3">
+          <article class="card card-flat">
+            <p class="metric">+%1,8</p>
+            <h4>PVGIS kıyası</h4>
+            <p>Sabit panel üretimi PVGIS referansına göre; kabul eşiği ±%5.</p>
+          </article>
+          <article class="card card-flat">
+            <p class="metric">Geçti</p>
+            <h4>Kärrbo tekrar testi</h4>
+            <p>İsveç'teki Kärrbo Agri-PV sahası çalışması (Tekie ve ark. 2026) modelle yeniden üretilir.</p>
+          </article>
+          <article class="card card-flat">
+            <p class="metric">55 test</p>
+            <h4>Yerleşim ve geometri denetimi</h4>
+            <p>Geri izlemeli takipte sıra gölgesi sıfırda kalır; sıra gölgesi bağımsız bir modelle birebir aynı çıkar.</p>
+          </article>
+          <article class="card card-flat">
+            <p class="metric">0,921</p>
+            <h4>Akıllı motor, kışlık buğday 2025</h4>
+            <p>Antalya, gerçek arşiv hava ve PTF; 0,90 bitki oranı hedefi tuttu. Aynı değerlendirmede mısır için 0,90 hedefinin bu kurulumda ulaşılamaz olduğu da raporlandı.</p>
+          </article>
+          <article class="card card-flat">
+            <p class="metric">±0,4 puan</p>
+            <h4>8 şerit yeterliliği</h4>
+            <p>Bitkiyi 8 şeritle modellemek, 40 şeritli modelden en fazla 0,4 puan uzak sonuç verir.</p>
+          </article>
+          <article class="card card-flat">
+            <p class="metric">1.070 test</p>
+            <h4>Otomatik test paketi</h4>
+            <p>Python 562, Node 218, ön yüz 290 test (28 Kasım 2026). Motor çıktısı kayıtlı referansla tam eşitlikle karşılaştırılır.</p>
+          </article>
+        </div>
+        <p class="note center">Bilinen sınırlar da belgelenir. Örnek: akıllı motor adım boyuna duyarlıdır; 60 dakikalık adım 15 dakikaya göre enerjiyi %6 yüksek gösterir, bu yüzden ürün 15 dakikalık adımla çalışır.</p>
+      </div>
+    </section>
+
+    <!-- TEMA -->
+    <section class="section section-tint" id="tema">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Açık ve koyu tema</p>
+          <h2>Gündüz sahada, gece kontrol odasında</h2>
+          <p>Aynı ekran iki temada. Kaydırıcıyı sürükleyerek karşılaştırın.</p>
+        </header>
+        <figure class="frame compare-frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Canlı Tarla · açık / koyu</span></div>
+          <div class="compare" style="--pos: 50%">
+            <img src="./assets/screenshots/live-field-light.png" width="2880" height="1800" loading="lazy" alt="Canlı Tarla, açık tema." />
+            <div class="compare-top" aria-hidden="true">
+              <img src="./assets/screenshots/live-field-dark.png" width="2880" height="1800" loading="lazy" alt="" />
+            </div>
+            <div class="compare-handle" aria-hidden="true"><span></span></div>
+            <label class="sr-only" for="compare-range">Koyu tema payı</label>
+            <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" />
+          </div>
+        </figure>
+        <p class="compare-legend"><span>Koyu tema</span><span>Açık tema</span></p>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="section" id="iletisim">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <p class="kicker light">Demo talebi</p>
+            <h2>Kendi parselinizle görelim</h2>
+            <p>Konumunuzu ve tarla sınırınızı paylaşın; yedi senaryoyu gerçek hava ve saatlik fiyatla aynı parselde kıyaslayalım.</p>
+          </div>
+          <div class="cta-actions" id="contact-links">
+            <!-- Bağlantılar app.js içindeki CONTACT nesnesinden doldurulur. JS kapalıysa aşağıdaki yedek görünür. -->
+            <a class="btn btn-white" data-contact="email" href="mailto:iletisim@ornek-alanadi.com?subject=Agri-PV%20Optimizer%20demo%20talebi">E-posta ile demo talep et</a>
+            <a class="btn btn-outline-white" data-contact="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-outline-white" data-contact="phone" href="tel:+900000000000">Telefon</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>Agri-PV Optimizer</strong> · Tarımsal güneş enerjisi karar destek sistemi</p>
+      <p class="muted">Ekran görüntüleri ürünün çalışan sürümünden alınmıştır. Sayılar örnek kurulumun koşularına aittir; yatırım ya da verim garantisi değildir.</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Ekran görüntüsü">
+    <button class="lightbox-close" type="button" aria-label="Kapat">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
