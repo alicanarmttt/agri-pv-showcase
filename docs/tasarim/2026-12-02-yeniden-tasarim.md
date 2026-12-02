@@ -227,6 +227,11 @@ Eski `styles.css` ve `app.js` yeni yapıya taşınır; `CONTACT` nesnesi korunur
 
 ## 11. Kararlaştırılanlar (kullanıcı)
 
+- Metin ve akış (fotoğraflardan sonraki inceleme): metinler çeviri dili değil doğal Türkçe, jargonsuz (dane oranı yerine ürün verimi,
+  P50/P90 yerine ortalama ve kötü yıl, platform yerine yazılım). Gerilim sahnesi ekranın ortasında sabitlenir: önce iki ayrı dünya,
+  kaydırınca yarılar açılır, Agri-PV görününce akış sürer. Avrupa bölümünde yüzdeler yerine ülkelerin Agri-PV'ye bakışı
+  (Fransa: önce tarım; Almanya: ana kullanım tarım; İtalya: devlet desteği; Türkiye: tarım arazisi koruması), kaynak KAYNAKLAR.md.
+  Dijital ikiz tanımı sayfada. Galeri "Yazılımın içinden", görseller tıklanınca büyür. Alt bilgide GitHub teknik ayrıntı bağlantısı (yakında).
 - Renk (1. parça incelemesi sonrası): tasarım yeşil ağırlıklı; logodaki beyaz, mavi, yeşil öne çıkar. Sarı yalnızca güneşte.
   Siyah zemin yok; Avrupa bölümü açık zeminde. Koyu gereken yerde orman yeşili.
 - Akış: 10 bölüm, 6. bölüm karar üçgeni (bitki, ışık, elektrik fiyatı), 7. bölüm Agri-PV ve klasik GES yan yana.

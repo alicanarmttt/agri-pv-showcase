@@ -1,5 +1,39 @@
-// 9. Çalışan ürün: gerçek ekran görüntüleri tarayıcı çerçevesinde. Masaüstünde bölüm sabitlenir ve dikey kaydırma
+// 9. Yazılımın içinden: gerçek ekran görüntüleri tarayıcı çerçevesinde, tıklanınca büyür. Masaüstünde bölüm sabitlenir ve dikey kaydırma
 // galeriyi yatay kaydırır; 1024 px altında sabitleme yok, galeri parmakla yana kaydırılır (CSS scroll-snap).
+
+// GSAP'tan bağımsız: ekran görüntüleri tıklanınca büyütülür (uzun sayfalar kaydırılabilir).
+export function prepare() {
+  const dialog = document.querySelector(".lightbox");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const big = dialog.querySelector("img");
+  const caption = dialog.querySelector(".lightbox__caption");
+  document.querySelectorAll("#s9 .shot__frame").forEach((frame) => {
+    const img = frame.querySelector("img");
+    frame.setAttribute("role", "button");
+    frame.setAttribute("tabindex", "0");
+    frame.setAttribute("aria-label", `Büyüt: ${img.alt}`);
+    const open = () => {
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      caption.textContent = frame.closest(".shot").querySelector("h3")?.textContent || "";
+      dialog.showModal();
+      dialog.querySelector(".lightbox__body").scrollTop = 0;
+      window.__lenis?.stop();
+    };
+    frame.addEventListener("click", open);
+    frame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+  dialog.querySelector(".lightbox__close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => window.__lenis?.start());
+}
 
 export function init({ gsap, reduced, mobile }) {
   const section = document.querySelector("#s9");

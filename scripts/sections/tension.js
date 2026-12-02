@@ -1,5 +1,5 @@
-// 2. Gerilim: büyük metin kaydırdıkça kelime kelime koyulaşır; iki ayrı fotoğraf (tarla | santral) ortadan
-// açılır ve altındaki panel altı tarla görünür. Sabitleme yok: animasyon bölüm geçerken akar.
+// 2. Gerilim: büyük metin kaydırdıkça kelime kelime koyulaşır. Bölünmüş sahne (tarla | santral) ekranın ortasına
+// gelince sabitlenir; kaydırma iki yarıyı yanlara açar, alttaki Agri-PV görününce sayfa akmaya devam eder.
 import { splitWords } from "./_util.js";
 
 export function init({ gsap, reduced }) {
@@ -25,14 +25,17 @@ export function init({ gsap, reduced }) {
     scrollTrigger: { trigger: text, start: "top 80%", end: "bottom 45%", scrub: true },
   });
 
+  const stage = section.querySelector(".split");
   const split = gsap.timeline({
-    scrollTrigger: { trigger: section.querySelector(".split"), start: "top 70%", end: "center 45%", scrub: 0.6 },
+    scrollTrigger: { trigger: stage, start: "center center", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1 },
     defaults: { ease: "none" },
   });
+  // Başta kısa bir duruş: iki ayrı dünya tam görünür; sonra yarılar yanlara açılır, en sonda Agri-PV etiketi.
   split
-    .to(left, { clipPath: "inset(0% 100% 0% 0%)" }, 0.15)
-    .to(right, { clipPath: "inset(0% 0% 0% 100%)" }, 0.15)
-    .to(seam, { scaleY: 0, autoAlpha: 0, duration: 0.3 }, 0.15)
-    .to(tags, { autoAlpha: 0, duration: 0.3 }, 0.15)
-    .fromTo(final, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.75);
+    .to(left, { clipPath: "inset(0% 100% 0% 0%)", duration: 0.6 }, 0.2)
+    .to(right, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.6 }, 0.2)
+    .to(seam, { autoAlpha: 0, duration: 0.2 }, 0.2)
+    .to(tags, { autoAlpha: 0, duration: 0.2 }, 0.2)
+    .fromTo(final, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.15 }, 0.8)
+    .to({}, { duration: 0.15 });
 }

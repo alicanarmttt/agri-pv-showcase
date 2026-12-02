@@ -181,3 +181,7 @@ p { text-wrap: pretty; }
   .nav__logo { width: 32px; height: 32px; }
   .nav .btn--small { padding: .55rem .85rem; font-size: .8rem; }
 }
+
+/* Henüz bağlantısı olmayan (yakında) alt bilgi öğesi */
+.footer a.is-soon { cursor: default; }
+.footer .soon { margin-left: .35rem; padding: .1rem .45rem; border-radius: 999px; font-size: .72rem; background: rgba(255, 255, 255, .12); color: var(--muted-light); }

@@ -5,7 +5,7 @@
 const NS = "http://www.w3.org/2000/svg";
 const DATA = [
   { name: "Akıllı Agri-PV", short: "Akıllı Agri-PV", color: "#3f7a2e", mwh: 6145, tl: 10.3, med: 91.9, lo: 88.5, hi: 95.9, lead: true, dx: 14, dy: -16, anchor: "start" },
-  { name: "Geleneksel Agri-PV (DLIT)", short: "Geleneksel Agri-PV", color: "#6b3e8f", mwh: 5633, tl: 9.93, med: 92.0, lo: 89.6, hi: 95.8, dx: 14, dy: 22, anchor: "start" },
+  { name: "Geleneksel Agri-PV", short: "Geleneksel Agri-PV", color: "#6b3e8f", mwh: 5633, tl: 9.93, med: 92.0, lo: 89.6, hi: 95.8, dx: 14, dy: 22, anchor: "start" },
   { name: "Güneş takipli panel + bitki", short: "Takipli panel + bitki", color: "#158fd0", mwh: 6792, tl: 10.96, med: 73.1, lo: 70.6, hi: 76.6, dx: -14, dy: -14, anchor: "end" },
   { name: "Sabit panel + bitki", short: "Sabit panel + bitki", color: "#e08a3c", mwh: 6005, tl: 9.69, med: 63.4, lo: 55.1, hi: 70.5, dx: 14, dy: 5, anchor: "start" },
 ];
@@ -31,15 +31,15 @@ function drawAxes(svg) {
     g.appendChild(el("text", { x: BOX.l - 10, y: sy(t) + 4, class: "tick", "text-anchor": "end" }, `%${t}`));
   });
   X.ticks.forEach((t) => g.appendChild(el("text", { x: sx(t), y: BOX.h - BOX.b + 22, class: "tick", "text-anchor": "middle" }, fmt(t))));
-  g.appendChild(el("text", { x: BOX.w - BOX.r, y: BOX.h - 8, class: "axis-title", "text-anchor": "end" }, "Yıllık enerji, MWh →"));
-  g.appendChild(el("text", { x: BOX.l, y: 12, class: "axis-title", "text-anchor": "start" }, "↑ Dane oranı"));
+  g.appendChild(el("text", { x: BOX.w - BOX.r, y: BOX.h - 8, class: "axis-title", "text-anchor": "end" }, "Yıllık elektrik, MWh →"));
+  g.appendChild(el("text", { x: BOX.l, y: 12, class: "axis-title", "text-anchor": "start" }, "↑ Ürün verimi"));
   g.appendChild(el("line", { x1: BOX.l, x2: BOX.w - BOX.r, y1: sy(TARGET), y2: sy(TARGET), class: "target" }));
-  g.appendChild(el("text", { x: BOX.w - BOX.r, y: sy(TARGET) - 8, class: "target-label", "text-anchor": "end" }, "Bitki hedefi %80"));
+  g.appendChild(el("text", { x: BOX.w - BOX.r, y: sy(TARGET) - 8, class: "target-label", "text-anchor": "end" }, "Ürün hedefi %80"));
 }
 
 function drawPoints(svg, tip) {
   return DATA.map((d) => {
-    const g = svg.appendChild(el("g", { class: `proof__pt${d.lead ? " is-lead" : ""}`, tabindex: 0, "aria-label": `${d.name}: ${fmt(d.mwh)} MWh/yıl, dane oranı %${fmt(d.med, 1)}` }));
+    const g = svg.appendChild(el("g", { class: `proof__pt${d.lead ? " is-lead" : ""}`, tabindex: 0, "aria-label": `${d.name}: ${fmt(d.mwh)} MWh/yıl, ürün verimi %${fmt(d.med, 1)}` }));
     const range = g.appendChild(el("line", { x1: sx(d.mwh), x2: sx(d.mwh), y1: sy(d.lo), y2: sy(d.hi), stroke: d.color, class: "range" }));
     g.appendChild(el("line", { x1: sx(d.mwh) - 6, x2: sx(d.mwh) + 6, y1: sy(d.lo), y2: sy(d.lo), stroke: d.color, class: "cap" }));
     g.appendChild(el("line", { x1: sx(d.mwh) - 6, x2: sx(d.mwh) + 6, y1: sy(d.hi), y2: sy(d.hi), stroke: d.color, class: "cap" }));
@@ -47,7 +47,7 @@ function drawPoints(svg, tip) {
     g.appendChild(el("circle", { cx: sx(d.mwh), cy: sy(d.med), r: 22, class: "hit" }));
     const label = g.appendChild(el("text", { x: sx(d.mwh) + d.dx, y: sy(d.med) + d.dy, "text-anchor": d.anchor, class: "label" }, d.short));
     const show = () => {
-      tip.innerHTML = `<b>${d.name}</b><span>${fmt(d.mwh)} MWh/yıl · ${fmt(d.tl, 2)} milyon TL/yıl</span><span>Dane oranı %${fmt(d.med, 1)} (18 sezon: %${fmt(d.lo, 1)}–%${fmt(d.hi, 1)})</span>`;
+      tip.innerHTML = `<b>${d.name}</b><span>${fmt(d.mwh)} MWh/yıl elektrik · ${fmt(d.tl, 2)} milyon TL/yıl değer</span><span>Ürün verimi %${fmt(d.med, 1)} (18 sezon: %${fmt(d.lo, 1)}–%${fmt(d.hi, 1)})</span>`;
       tip.style.left = `${(sx(d.mwh) / BOX.w) * 100}%`;
       tip.style.top = `${(sy(d.med) / BOX.h) * 100}%`;
       tip.hidden = false;

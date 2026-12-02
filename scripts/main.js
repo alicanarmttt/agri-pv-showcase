@@ -70,6 +70,7 @@ async function loadPhotos() {
 function setupSmoothScroll(gsap, ScrollTrigger) {
   if (reduced || typeof window.Lenis !== "function") return null;
   const lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+  window.__lenis = lenis; // büyütme penceresi açıkken sayfa kaydırması durdurulur
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

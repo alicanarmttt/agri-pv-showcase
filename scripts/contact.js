@@ -1,5 +1,5 @@
 // İletişim bağlantıları. E-posta sayfa kaynağında düz metin geçmez; burada parçalardan birleştirilir.
-// Boş bırakılan bağlantı (ör. github) sayfada gizlenir.
+// Boş bırakılan bağlantı gizlenir; data-soon taşıyan (GitHub) ise 'yakında' olarak görünür.
 
 export const CONTACT = {
   emailUser: "alicanarmtt",
@@ -20,6 +20,12 @@ function hrefFor(kind) {
 export function setupContact() {
   document.querySelectorAll("[data-contact]").forEach((a) => {
     const href = hrefFor(a.dataset.contact);
+    if (!href && a.hasAttribute("data-soon")) {
+      a.removeAttribute("href");
+      a.classList.add("is-soon");
+      a.insertAdjacentHTML("beforeend", ' <span class="soon">yakında</span>');
+      return;
+    }
     if (!href) {
       a.hidden = true;
       return;
