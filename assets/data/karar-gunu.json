@@ -1,0 +1,21 @@
+{
+  "temsili": true,
+  "kaynak": "Temsili bahar günü, kışlık buğday. Akıllı motorun karar mantığını anlatmak için elle yazıldı; ölçüm ya da simülasyon çıktısı değildir.",
+  "aciklama": "bitki, isik, fiyat: o saatte kararı çeken ağırlık (0-1, birimsiz). aci: panel açısı, derece (eksi doğu, artı batı).",
+  "saatler": [
+    { "saat": "06:00", "bitki": 0.15, "isik": 0.25, "fiyat": 0.6, "aci": -55, "mod": "Takip", "gerekce": "Güneş alçakta, gölge bitkiye zarar vermiyor. Elektrik üret." },
+    { "saat": "07:00", "bitki": 0.15, "isik": 0.3, "fiyat": 0.55, "aci": -50, "mod": "Takip", "gerekce": "Fiyat yükseliyor, ışık bol. Güneşi takip et." },
+    { "saat": "08:00", "bitki": 0.1, "isik": 0.3, "fiyat": 0.6, "aci": -42, "mod": "Takip", "gerekce": "Sabah fiyat zirvesi. Elektrik öncelikli." },
+    { "saat": "09:00", "bitki": 0.25, "isik": 0.35, "fiyat": 0.4, "aci": -32, "mod": "Takip", "gerekce": "Fiyat düşmeye başladı. Bitkinin günlük ışık bütçesi izleniyor." },
+    { "saat": "10:00", "bitki": 0.5, "isik": 0.3, "fiyat": 0.2, "aci": 40, "mod": "Işık bırak", "gerekce": "Fiyat düşük, bitki ışık açığında. Panel yan döner, ışık bitkiye iner." },
+    { "saat": "11:00", "bitki": 0.6, "isik": 0.28, "fiyat": 0.12, "aci": 48, "mod": "Işık bırak", "gerekce": "Günün en ucuz saatleri bitkiye ayrıldı." },
+    { "saat": "12:00", "bitki": 0.65, "isik": 0.25, "fiyat": 0.1, "aci": 55, "mod": "Işık bırak", "gerekce": "Öğle: ışık en güçlü, fiyat en düşük. Bitki kazanıyor." },
+    { "saat": "13:00", "bitki": 0.55, "isik": 0.28, "fiyat": 0.17, "aci": 50, "mod": "Işık bırak", "gerekce": "Bitkinin ihtiyacı kapanmak üzere." },
+    { "saat": "14:00", "bitki": 0.3, "isik": 0.35, "fiyat": 0.35, "aci": 24, "mod": "Takip", "gerekce": "Bugünkü ışık ihtiyacı karşılandı. Takibe dön." },
+    { "saat": "15:00", "bitki": 0.2, "isik": 0.35, "fiyat": 0.45, "aci": 34, "mod": "Takip", "gerekce": "Fiyat yeniden yükseliyor." },
+    { "saat": "16:00", "bitki": 0.12, "isik": 0.3, "fiyat": 0.58, "aci": 44, "mod": "Takip", "gerekce": "Akşam fiyatı yükseliyor. En çok elektrik." },
+    { "saat": "17:00", "bitki": 0.1, "isik": 0.28, "fiyat": 0.62, "aci": 52, "mod": "Takip", "gerekce": "Akşam fiyat zirvesi. Elektrik öncelikli." },
+    { "saat": "18:00", "bitki": 0.1, "isik": 0.25, "fiyat": 0.65, "aci": 55, "mod": "Takip", "gerekce": "Son ışıkla en değerli saatte üretim." },
+    { "saat": "19:00", "bitki": 0.33, "isik": 0.34, "fiyat": 0.33, "aci": 0, "mod": "Gece", "gerekce": "Güneş battı. Panel düz konumda bekler." }
+  ]
+}

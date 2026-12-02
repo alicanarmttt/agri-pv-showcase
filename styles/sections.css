@@ -211,7 +211,8 @@
 .season__stages li.is-on { color: var(--leaf-deep); }
 .season__plant {
   position: absolute; bottom: calc(6px + 2.4rem); width: 96px; height: 192px; margin-left: -48px;
-  transform-origin: 50% 100%; transform: scale(var(--grow, .22)); left: 0;
+  transform-origin: 50% 100%; transform: scale(var(--grow, .22));
+  left: calc(48px + var(--p, 0) * (100% - 96px)); /* bitki şeridin içinde kalır */
 }
 .season__stem { fill: none; stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; transition: stroke .5s; }
 .season__leaf { fill: var(--leaf-bright); transition: fill .5s; }
@@ -234,4 +235,57 @@
   .twin__steps { padding-top: 2rem; gap: 30vh; }
   .twin__card { width: 48%; padding: .6rem .7rem; }
   .twin__card svg, .twin__bars { height: 34px; }
+}
+
+/* ---------- s6 Karar üçgeni (sabitlenen sahne) ---------- */
+.triangle { min-height: 100svh; display: grid; align-items: center; padding-top: calc(var(--nav-h) + 2rem); padding-bottom: 3rem;
+  background: radial-gradient(120% 90% at 80% 20%, #1b4a31 0%, var(--forest) 60%); }
+.triangle__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.triangle__text .h2 { margin: 1.2rem 0 1.6rem; max-width: 14ch; }
+.triangle__qs { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.q { display: flex; gap: .8rem; align-items: baseline; color: rgba(255, 255, 255, .82); font-size: 1.02rem; }
+.q b { flex: none; min-width: 4.2rem; font: 700 .8rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding-left: 1.1rem; position: relative; }
+.q b::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; }
+.q--leaf b { color: var(--leaf-bright); } .q--leaf b::before { background: var(--leaf-bright); }
+.q--sun b { color: var(--sun); } .q--sun b::before { background: var(--sun); }
+.q--panel b { color: #5cb8ec; } .q--panel b::before { background: var(--panel); }
+
+.triangle__now { margin-top: 2.2rem; padding: 1.4rem 1.5rem; border-radius: var(--radius); background: rgba(255, 255, 255, .06); border: 1px solid var(--line-dark); }
+.triangle__clock { display: flex; align-items: center; gap: 1rem; }
+.triangle__hour { font: 700 clamp(2.2rem, 4vw, 3.2rem)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.triangle__mode { padding: .45rem .8rem; border-radius: 999px; font: 600 .8rem/1 var(--font-body); background: var(--panel); color: var(--white); }
+.triangle__mode[data-mode="Işık bırak"] { background: var(--leaf); }
+.triangle__mode[data-mode="Gece"] { background: rgba(255, 255, 255, .16); }
+.triangle__reason { margin-top: .9rem; min-height: 3.2em; color: rgba(255, 255, 255, .86); font-size: 1.05rem; }
+.triangle__ticks { display: flex; gap: 4px; margin-top: 1rem; }
+.triangle__ticks span { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .14); transition: background-color .25s; }
+.triangle__ticks span.is-on { background: var(--leaf-bright); }
+.triangle__safety { margin-top: 1.2rem; font-size: .85rem; color: var(--muted-light); }
+
+.triangle__viz { position: relative; }
+.triangle__svg { width: 100%; height: auto; max-height: 76vh; overflow: visible; }
+.triangle__shape { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .28); stroke-width: 1.5; }
+.triangle__inner-shape { fill: none; stroke: rgba(255, 255, 255, .1); stroke-dasharray: 4 8; }
+.triangle__trail { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.triangle__vertex circle { stroke-width: 3; transition: r .35s var(--ease-out), opacity .35s; opacity: .8; }
+.triangle__vertex text { fill: var(--white); font: 700 20px var(--font-display); text-anchor: middle; }
+.triangle__vertex--leaf circle { fill: rgba(140, 197, 107, .25); stroke: var(--leaf-bright); }
+.triangle__vertex--sun circle { fill: rgba(253, 201, 79, .2); stroke: var(--sun); }
+.triangle__vertex--panel circle { fill: rgba(21, 143, 208, .25); stroke: #5cb8ec; }
+.triangle__vertex.is-lead circle { r: 40; opacity: 1; }
+.triangle__dot-core { fill: var(--white); }
+.triangle__panel rect { fill: var(--panel); }
+.triangle__tag { margin-top: .6rem; text-align: center; font-size: .78rem; color: var(--muted-light); }
+
+@media (max-width: 1023px) {
+  .triangle { min-height: auto; }
+  .triangle__inner { grid-template-columns: 1fr; }
+  .triangle__inner { gap: 0; }
+  .triangle__text { display: contents; }
+  .triangle__text > .eyebrow { order: 1; justify-self: start; }
+  .triangle__text > .h2 { order: 2; max-width: none; }
+  .triangle__qs { order: 3; }
+  .triangle__viz { order: 4; max-width: 460px; margin: 2rem auto 0; width: 100%; }
+  .triangle__now { order: 5; margin-top: 1.2rem; }
+  .triangle__safety { order: 6; }
 }

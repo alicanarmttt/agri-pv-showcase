@@ -249,7 +249,45 @@
         </ul>
       </div>
     </section>
-    <section id="s6" class="section section--dark placeholder-section" data-nav="dark" data-module="triangle"><p class="eyebrow">Karar üçgeni</p></section>
+    <!-- 6. Karar üçgeni -->
+    <section id="s6" class="section section--dark triangle" data-nav="dark" data-module="triangle">
+      <div class="wrap triangle__inner">
+        <div class="triangle__text">
+          <p class="eyebrow">Akıllı karar motoru</p>
+          <h2 class="h2" data-anim>Her karar <span class="hl-leaf">üç soruya</span> cevap verir.</h2>
+          <ul class="triangle__qs" data-anim>
+            <li class="q q--leaf"><b>Bitki</b> Bugün ne kadar ışığa ihtiyacı var?</li>
+            <li class="q q--sun"><b>Işık</b> Gökyüzü bugün ve yarın ne verecek?</li>
+            <li class="q q--panel"><b>Fiyat</b> Elektrik hangi saatte daha değerli?</li>
+          </ul>
+          <div class="triangle__now" aria-live="polite">
+            <div class="triangle__clock"><span class="triangle__hour">06:00</span><span class="triangle__mode">Takip</span></div>
+            <p class="triangle__reason">Güneş alçakta, gölge bitkiye zarar vermiyor. Elektrik üret.</p>
+            <div class="triangle__ticks" aria-hidden="true"></div>
+          </div>
+          <p class="triangle__safety"><span aria-hidden="true">⛨</span> Her şeyin önünde güvenlik: fırtına ya da veri kaybında panel park eder.</p>
+        </div>
+        <div class="triangle__viz">
+          <svg class="triangle__svg" viewBox="0 0 600 560" role="img" aria-label="Bitki, ışık ve fiyat köşeli karar üçgeni; karar noktası saat saat ağırlığın olduğu köşeye kayar">
+            <defs>
+              <radialGradient id="triGlow"><stop offset="0" stop-color="#ffffff" stop-opacity=".35" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" /></radialGradient>
+            </defs>
+            <polygon class="triangle__shape" points="300,48 52,486 548,486" />
+            <polygon class="triangle__inner-shape" points="300,194 176,413 424,413" />
+            <path class="triangle__trail" d="" />
+            <g class="triangle__vertex triangle__vertex--leaf" transform="translate(300 48)"><circle r="30" /><text y="-44">Bitki</text></g>
+            <g class="triangle__vertex triangle__vertex--sun" transform="translate(52 486)"><circle r="30" /><text y="56">Işık</text></g>
+            <g class="triangle__vertex triangle__vertex--panel" transform="translate(548 486)"><circle r="30" /><text y="56">Fiyat</text></g>
+            <g class="triangle__dot" transform="translate(300 340)">
+              <circle r="64" fill="url(#triGlow)" />
+              <circle r="38" class="triangle__dot-core" />
+              <g class="triangle__panel"><rect x="-26" y="-4" width="52" height="8" rx="2" /></g>
+            </g>
+          </svg>
+          <p class="triangle__tag">Temsili gün · karar mantığını anlatır</p>
+        </div>
+      </div>
+    </section>
     <section id="s7" class="section section--paper placeholder-section" data-nav="light" data-module="worlds"><p class="eyebrow">İki dünya</p></section>
     <section id="s8" class="section section--paper placeholder-section" data-nav="light" data-module="proof"><p class="eyebrow">Kanıt</p></section>
     <section id="s9" class="section section--dark placeholder-section" data-nav="dark" data-module="gallery"><p class="eyebrow">Ürün</p></section>

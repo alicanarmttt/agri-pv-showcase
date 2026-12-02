@@ -3,7 +3,7 @@
 import { setupContact } from "./contact.js";
 
 // Sırayla başlatılan bölüm modülleri (scripts/sections/<ad>.js, her biri init(ctx) dışa açar).
-const SECTION_MODULES = ["hero", "tension", "europe", "turn", "twin"];
+const SECTION_MODULES = ["hero", "tension", "europe", "turn", "twin", "triangle"];
 
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,8 +103,11 @@ async function main() {
   gsap.registerPlugin(ScrollTrigger);
   const lenis = setupSmoothScroll(gsap, ScrollTrigger);
   setupAnchors(lenis);
-  setupNavTheme(ScrollTrigger);
   await initSections({ gsap, ScrollTrigger, reduced, mobile });
+  // Menü tetikleyicileri sabitlenen sahnelerden sonra kurulur; böylece pin boşluğunu hesaba katar.
+  setupNavTheme(ScrollTrigger);
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
   // Modüller kendi öğelerine GSAP autoAlpha ile satır içi visibility yazar; dokunulmamış olanları aç.
   document.querySelectorAll("[data-anim]").forEach((el) => {
     if (!el.style.visibility) el.style.visibility = "visible";

@@ -47,7 +47,7 @@ function renderSeason(section, p) {
   const plant = section.querySelector(".season__plant");
   plant.style.setProperty("--grow", (0.22 + 0.78 * Math.min(p / 0.85, 1)).toFixed(3));
   plant.classList.toggle("is-ripe", p >= 0.85);
-  plant.style.left = `${(p * 100).toFixed(2)}%`;
+  plant.style.setProperty("--p", p.toFixed(4));
   section.querySelector(".season__outputs").classList.toggle("is-on", p >= 0.98);
 }
 
