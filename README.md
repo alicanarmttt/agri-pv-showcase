@@ -4,7 +4,7 @@ Agri-PV Optimizer için yöneticilere ve karar vericilere yönelik, kaydırdık�
 Derleme adımı yoktur; GitHub Pages'te doğrudan `main` dalının kökünden yayınlanır.
 
 Bu depo yalnızca halka açık tanıtım içeriğini taşır. Ürünün kaynak kodu (Python motoru, Node arka ucu, React arayüzü) burada yer almaz.
-Tasarım kararları: `docs/tasarim/2026-12-02-yeniden-tasarim.md`, uygulama planı: `docs/tasarim/2026-12-02-uygulama-plani.md`.
+Tasarım kararları ve fotoğraf üretim komutları (F1 ... F7): `docs/tasarim/2026-12-02-yeniden-tasarim.md`.
 
 ## İçerik
 
@@ -18,9 +18,9 @@ scripts/contact.js             İletişim bağlantıları (CONTACT nesnesi)
 scripts/sections/*.js          Bölüm başına animasyon (her biri init(ctx) dışa açar)
 vendor/                        GSAP 3, ScrollTrigger, Lenis (lisanslarıyla; dış CDN yok)
 assets/fonts/                  Manrope ve Inter (OFL, latin + latin-ext)
-assets/logo/                   Logo ve sekme simgeleri
+assets/logo/                   Logo (logo.jpg kaynak), rozet ve sekme simgeleri
 assets/photos/                 Arka plan fotoğrafları (f1 ... f7) ve manifest.json
-assets/screenshots/            Ürünün çalışan sürümünden ekran görüntüleri (PNG kaynak, WebP sitede)
+assets/screenshots/            Ürünün çalışan sürümünden ekran görüntüleri (WebP)
 assets/data/europe.svg         Avrupa haritası (Natural Earth, kamu malı)
 assets/data/karar-gunu.json    Karar üçgeninin saat satırları (temsili gün, sahnede etiketli)
 assets/ornekler/*.pdf          Örnek rapor

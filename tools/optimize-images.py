@@ -5,7 +5,8 @@ Kullanım (depo kökünden):
       Klasördeki f1..f7 adlı .jpg/.jpeg/.png/.webp dosyalarından assets/photos/fN.webp (en çok 2560 px) ve
       fN-m.webp (en çok 1280 px, telefon) üretir; assets/photos/manifest.json'u yeniler.
   python -I tools/optimize-images.py screenshots
-      assets/screenshots/*.png → aynı adla .webp (en çok 1600 px genişlik).
+      assets/screenshots/*.png → aynı adla .webp (en çok 1600 px genişlik); yeni ekran görüntüsü eklerken PNG'yi
+      çevirip sonra silin, sitede yalnız WebP durur.
 """
 import json
 import sys
