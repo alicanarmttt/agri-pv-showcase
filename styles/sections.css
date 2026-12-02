@@ -36,15 +36,15 @@
 .tension { padding-bottom: clamp(4rem, 8vw, 7rem); }
 .tension__text {
   margin-top: 2rem;
-  font: 600 var(--fs-big-text)/1.12 var(--font-display);
+  font: 600 clamp(1.7rem, 3.1vw, 2.9rem)/1.32 var(--font-display);
   letter-spacing: var(--tracking-tight);
-  max-width: 22ch;
+  max-width: 30ch;
 }
 .js .tension__text .word { color: #c5cdc6; }
 .tension__pill {
   display: inline-flex; align-items: center; gap: .35em;
-  padding: .02em .45em .06em .08em; border-radius: 999px;
-  background: var(--forest); color: var(--white); vertical-align: .06em; font-size: .9em;
+  padding: .02em .5em .04em .1em; border-radius: 999px; line-height: 1.2;
+  background: var(--forest); color: var(--white); vertical-align: baseline; font-size: .78em;
 }
 .tension__pill-img { width: 1.1em; height: 1.1em; border-radius: 50%; background: conic-gradient(var(--leaf) 0 50%, var(--panel) 50% 100%); }
 
