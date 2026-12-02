@@ -57,7 +57,7 @@ Bölüm modülü sözleşmesi: `export function init({ gsap, ScrollTrigger, redu
 
 ## Parça 1
 
-### Görev 1: İskelet
+### Task 1: İskelet
 
 **Dosyalar:** oluştur `index.html` (yeniden yaz), `styles/tokens.css`, `styles/base.css`, `styles/sections.css`, `scripts/main.js`,
 `scripts/contact.js`, `vendor/*`, `assets/fonts/*`, `assets/logo/*`; sil `styles.css`, `app.js`, `assets/favicon.svg`.
@@ -72,7 +72,7 @@ Bölüm modülü sözleşmesi: `export function init({ gsap, ScrollTrigger, redu
 - [ ] Doğrula (Playwright, 1440×900 ve 390×844): konsol hatası 0; menü görünür; yatay taşma yok; kaynakta `alicanarmtt@gmail.com` düz metni yok.
 - [ ] Commit: `feat: yeni iskelet (tokenlar, yazi tipleri, GSAP + Lenis, menu, iletisim)`.
 
-### Görev 2: Bölüm 1–3
+### Task 2: Bölüm 1–3
 
 **Dosyalar:** `index.html` (s1–s3), `styles/sections.css`, `scripts/sections/hero.js`, `tension.js`, `europe.js`,
 `tools/build-europe-map.py`, `assets/data/europe.svg`.
@@ -90,9 +90,9 @@ Bölüm modülü sözleşmesi: `export function init({ gsap, ScrollTrigger, redu
 
 ## Parça 2
 
-### Görev 3: Bölüm 4 Dönüm (SVG panel kesiti, saatsiz tek hamle, belge §7.4)
-### Görev 4: Bölüm 5 Dijital ikiz (F4 + dört katman + sezon sayacı, belge §7.5)
-### Görev 5: Bölüm 6 Karar üçgeni (pin, `karar-gunu.json`, belge §7.6)
+### Task 3: Bölüm 4 Dönüm (SVG panel kesiti, saatsiz tek hamle, belge §7.4)
+### Task 4: Bölüm 5 Dijital ikiz (F4 + dört katman + sezon sayacı, belge §7.5)
+### Task 5: Bölüm 6 Karar üçgeni (pin, `karar-gunu.json`, belge §7.6)
 
 - `karar-gunu.json` biçimi: `{ "temsili": bool, "kaynak": string, "saatler": [ { "saat": "HH:MM", "bitki": 0–1, "isik": 0–1, "fiyat": 0–1, "aci": derece, "gerekce": string } ] }`.
   Üç ağırlık noktanın üçgendeki ağırlık merkezi konumunu belirler. Önce çalışan ürünün /karar gün planından dışa alınır; alınamazsa
@@ -101,11 +101,11 @@ Bölüm modülü sözleşmesi: `export function init({ gsap, ScrollTrigger, redu
 
 ## Parça 3
 
-### Görev 6: Bölüm 7 İki dünya (F5, F6 kartları + yedi senaryo hapı, belge §7.7)
-### Görev 7: Bölüm 8 Kanıt (enerji × dane oranı grafiği SVG, üç sayaç, notlar, belge §7.8; rakamlar birebir)
-### Görev 8: Bölüm 9 Ürün galerisi (pin + yatay kaydırma, mevcut ekran görüntüleri, varsa videolar, PDF düğmesi, belge §7.9)
+### Task 6: Bölüm 7 İki dünya (F5, F6 kartları + yedi senaryo hapı, belge §7.7)
+### Task 7: Bölüm 8 Kanıt (enerji × dane oranı grafiği SVG, üç sayaç, notlar, belge §7.8; rakamlar birebir)
+### Task 8: Bölüm 9 Ürün galerisi (pin + yatay kaydırma, mevcut ekran görüntüleri, varsa videolar, PDF düğmesi, belge §7.9)
 - Videolar: ana depodaki uygulama yerelde çalıştırılıp Playwright ile kaydedilir (WebM + MP4, ≤ 1,5 MB); olmazsa PNG.
-### Görev 9: Bölüm 10 + alt bilgi + son geçiş
+### Task 9: Bölüm 10 + alt bilgi + son geçiş
 - Kapanış (F7), alt bilgi (veri atıfları, "Konum temsilidir", Geliştiren), `tools/optimize-images.py`, `README.md` güncellemesi
   (yeni dosya düzeni, fotoğraf ekleme adımı), Lighthouse benzeri son kontrol: 390×844'te ilk ekran < 2 sn yerelde, taşma yok.
 - Parça sonunda kullanıcı kontrolü; push kullanıcı onayıyla.

@@ -38,9 +38,102 @@
   </header>
 
   <main>
-    <section id="s1" class="section section--full section--dark" data-nav="dark" data-module="hero"></section>
-    <section id="s2" class="section section--paper" data-nav="light" data-module="tension"></section>
-    <section id="s3" class="section section--dark" data-nav="dark" data-module="europe"></section>
+    <!-- 1. Açılış -->
+    <section id="s1" class="section section--full section--dark hero" data-nav="dark" data-module="hero">
+      <div class="hero__media" aria-hidden="true">
+        <div class="photo" data-photo="f1"></div>
+        <div class="hero__shade"></div>
+        <svg class="hero__overlay" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <path class="hero__arc" d="M760 800 Q 1100 80 1440 800" />
+          <circle class="hero__sun" cx="1100" cy="440" r="16" />
+          <g class="hero__grid">
+            <path d="M0 700 H1440" /><path d="M0 760 H1440" /><path d="M0 840 H1440" />
+            <path d="M720 640 L-200 900" /><path d="M720 640 L300 900" /><path d="M720 640 L1140 900" /><path d="M720 640 L1640 900" />
+          </g>
+        </svg>
+      </div>
+      <div class="hero__content wrap">
+        <p class="eyebrow eyebrow--on-photo" data-anim>Agri-PV karar motoru</p>
+        <h1 class="hero__title" data-anim>Hem ekin,<br> hem <em>enerji.</em></h1>
+        <p class="hero__lead" data-anim>Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan karar motoru. Projenizin katma değerini kurmadan önce görün.</p>
+        <div class="hero__actions" data-anim>
+          <a class="btn btn--sun" data-contact="email" href="#s10">Demo talep et <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="#s2">Nasıl çalışır <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="ticker" aria-label="Aynı arazi, iki hasat, tek karar motoru">
+        <div class="ticker__track" aria-hidden="true">
+          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
+          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
+          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
+          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Gerilim -->
+    <section id="s2" class="section section--paper tension" data-nav="light" data-module="tension">
+      <div class="wrap">
+        <p class="eyebrow">Sorun</p>
+        <p class="tension__text">Arazi kıt. Güneş tarlaya mı düşmeli, panele mi? Bugüne kadar cevap hep <span class="tension__pill no-split"><span class="tension__pill-img"></span>biri</span> oldu: ya ekin ya enerji.</p>
+      </div>
+      <div class="wrap">
+        <div class="split" aria-label="Yalnız tarla ve yalnız güneş santrali, birleşerek panel altı tarlaya dönüşür">
+          <div class="split__layer split__under"><div class="photo" data-photo="f5"></div></div>
+          <div class="split__layer split__left"><div class="photo" data-photo="f2"></div></div>
+          <div class="split__layer split__right"><div class="photo" data-photo="f6"></div></div>
+          <span class="split__seam" aria-hidden="true"></span>
+          <span class="split__tag split__tag--left">Yalnız tarla</span>
+          <span class="split__tag split__tag--right">Yalnız güneş santrali</span>
+          <span class="split__tag split__tag--final">İkisi birden</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Avrupa -->
+    <section id="s3" class="section section--dark europe" data-nav="dark" data-module="europe">
+      <div class="wrap europe__grid">
+        <div class="europe__text">
+          <p class="eyebrow">Avrupa</p>
+          <h2 class="h2" data-anim>Avrupa cevabını verdi: <span class="hl-sun">ikisi birden.</span></h2>
+          <p class="lead" data-anim>Tarım arazisinde güneş enerjisi artık kurala ve teşvike bağlanıyor. Şart hep aynı: tarım sürecek.</p>
+          <ol class="europe__cards">
+            <li class="rule-card" data-country="de">
+              <span class="rule-card__country">Almanya</span>
+              <span class="rule-card__big">%66</span>
+              <p>Panel altındaki verim, panelsiz referans tarlanın en az %66'sı olmalı.</p>
+              <span class="rule-card__src">DIN SPEC 91434:2021-05 · EEG 2023 / BNetzA</span>
+            </li>
+            <li class="rule-card" data-country="fr">
+              <span class="rule-card__country">Fransa</span>
+              <span class="rule-card__big">%90</span>
+              <p>Verimin en az %90'ı korunmalı, tarımsal gelir düşmemeli.</p>
+              <span class="rule-card__src">Code de l'énergie L. 314-36, R. 314-114 (Décret 2024-318)</span>
+            </li>
+            <li class="rule-card" data-country="it">
+              <span class="rule-card__country">İtalya</span>
+              <span class="rule-card__big">PNRR</span>
+              <p>Agrivoltaik tesis tanımı ve şartları belirlendi; şartları sağlayan tesis devlet teşvikine erişir.</p>
+              <span class="rule-card__src">MASE Linee Guida (Haziran 2022) · DM 436/2023</span>
+            </li>
+            <li class="rule-card rule-card--open" data-country="tr">
+              <span class="rule-card__country">Türkiye</span>
+              <span class="rule-card__big">Alan boş</span>
+              <p>Agrivoltaik tanımı henüz yok. Güneş santrali yalnızca kuru marjinal tarım arazisinde kurulabiliyor.</p>
+              <span class="rule-card__src">Tarım Arazilerinin Korunması ve Kullanılması Hk. Yönetmelik, RG 04.04.2026, 33214, md. 7/7</span>
+            </li>
+          </ol>
+          <p class="europe__close" data-anim>Kural netleşiyor. Kazanan, iki hasadı birlikte yönetebilen olacak.</p>
+        </div>
+        <div class="europe__map-wrap">
+          <div class="europe__map" data-src="./assets/data/europe.svg" role="img" aria-label="Avrupa haritası: Almanya, Fransa ve İtalya vurgulu, Türkiye kesik çizgili"></div>
+          <ul class="europe__legend">
+            <li><i class="dot dot--rule"></i>Kural ya da teşvik var</li>
+            <li><i class="dot dot--open"></i>Henüz tanım yok</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <section id="s4" class="section section--dark placeholder-section" data-nav="dark" data-module="turn"><p class="eyebrow">Dönüm noktası</p></section>
     <section id="s5" class="section section--paper placeholder-section" data-nav="light" data-module="twin"><p class="eyebrow">Dijital ikiz</p></section>
     <section id="s6" class="section section--dark placeholder-section" data-nav="dark" data-module="triangle"><p class="eyebrow">Karar üçgeni</p></section>

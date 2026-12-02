@@ -3,7 +3,7 @@
 import { setupContact } from "./contact.js";
 
 // Sırayla başlatılan bölüm modülleri (scripts/sections/<ad>.js, her biri init(ctx) dışa açar).
-const SECTION_MODULES = [];
+const SECTION_MODULES = ["hero", "tension", "europe"];
 
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -82,7 +82,7 @@ async function initSections(ctx) {
   for (const name of SECTION_MODULES) {
     try {
       const mod = await import(`./sections/${name}.js`);
-      mod.init(ctx);
+      await mod.init(ctx);
     } catch (err) {
       console.warn(`[bölüm] ${name} başlatılamadı`, err);
       document.querySelectorAll(`[data-module="${name}"] [data-anim]`).forEach((el) => {
