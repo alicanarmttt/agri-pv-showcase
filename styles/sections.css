@@ -289,3 +289,37 @@
   .triangle__now { order: 5; margin-top: 1.2rem; }
   .triangle__safety { order: 6; }
 }
+
+/* ---------- s7 İki dünya ---------- */
+.worlds { overflow: clip; }
+.worlds__title { margin: 1.4rem 0 1.2rem; max-width: 18ch; }
+.worlds__cards { display: flex; gap: 1.2rem; margin-top: clamp(2.5rem, 5vw, 4rem); height: min(72vh, 620px); }
+.world {
+  position: relative; flex: 1; border-radius: var(--radius-lg); overflow: hidden; color: var(--white);
+  display: flex; align-items: flex-end; transition: flex-grow .6s var(--ease-out);
+}
+@media (hover: hover) and (min-width: 1024px) { .world:hover { flex-grow: 1.35; } }
+.world__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 28, 18, .82) 0%, rgba(8, 28, 18, .25) 55%, rgba(8, 28, 18, .05) 100%); }
+.world--pv .world__shade { background: linear-gradient(0deg, rgba(6, 30, 52, .85) 0%, rgba(6, 30, 52, .25) 55%, rgba(6, 30, 52, .05) 100%); }
+.world__body { position: relative; padding: clamp(1.5rem, 3vw, 2.4rem); }
+.world__kicker { display: inline-block; padding: .45rem .8rem; border-radius: 999px; font: 600 .78rem/1 var(--font-body); letter-spacing: .04em; background: var(--leaf); }
+.world--pv .world__kicker { background: var(--panel); }
+.world h3 { margin: 1rem 0 1rem; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.world ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.world li { position: relative; padding-left: 1.4rem; color: rgba(255, 255, 255, .9); }
+.world li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf-bright); }
+.world--pv li::before { background: #5cb8ec; }
+
+.worlds__scenarios { margin-top: 2.6rem; }
+.worlds__scenarios-title { font: 600 .78rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.pills { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+.pill { padding: .6rem 1rem; border-radius: 999px; font: 600 .88rem/1 var(--font-body); border: 1px solid; background: var(--white); }
+.pill--pv { color: var(--panel-deep); border-color: rgba(21, 143, 208, .4); }
+.pill--agri { color: var(--leaf-deep); border-color: var(--leaf-line); }
+.pill--smart { color: var(--white); background: var(--leaf-deep); border-color: var(--leaf-deep); }
+.pill--field { color: var(--muted); border-color: var(--line-light); }
+
+@media (max-width: 1023px) {
+  .worlds__cards { flex-direction: column; height: auto; }
+  .world { min-height: 420px; }
+}
