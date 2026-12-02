@@ -1,24 +1,30 @@
-/* Tasarım tokenları: renkler logodan örneklendi (güneş, panel, yaprak); yazı ölçeği akışkan. */
+/* Tasarım tokenları: renkler logodan örneklendi. Ağırlık yeşilde, mavi ikincil, zemin beyaz;
+   sarı yalnızca güneşin kendisinde. Koyu zemin gerekirse orman yeşili (siyah yok). Yazı ölçeği akışkan. */
 :root {
-  /* Logo üçlüsü: ışık, elektrik/fiyat, bitki */
-  --sun: #fdc94f;
-  --sun-deep: #e3a530;
-  --panel: #158fd0;
-  --panel-deep: #0c5d8a;
+  /* Logo üçlüsü: bitki (ana), elektrik/fiyat (ikincil), güneş (yalnızca anlamsal) */
   --leaf: #619048;
   --leaf-deep: #3e6430;
+  --leaf-bright: #8cc56b;
+  --leaf-tint: #eef5ea;
+  --leaf-line: rgba(97, 144, 72, .35);
+  --panel: #158fd0;
+  --panel-deep: #0c5d8a;
+  --panel-tint: #e8f3fb;
+  --sun: #fdc94f;
+  --forest: #0e2a1c;
+  --forest-2: #143826;
 
   /* Zeminler ve metin */
   --ink: #121317;
   --ink-2: #1c1d22;
   --ink-3: #2e3038;
-  --paper: #f6f4ee;
-  --paper-2: #ebe8df;
+  --paper: #f6f8f3;
+  --paper-2: #e9eee5;
   --white: #ffffff;
   --muted: #6e7180;
-  --muted-light: #a3a6b3;
+  --muted-light: #b3c4b8;
   --line-light: rgba(18, 19, 23, 0.12);
-  --line-dark: rgba(255, 255, 255, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.16);
   --glass: rgba(255, 255, 255, 0.10);
   --glass-strong: rgba(18, 19, 23, 0.55);
 
@@ -43,11 +49,11 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Fotoğraf yer tutucuları: kullanıcı fotoğrafı gelene kadar aynı ışık ve ufukta degrade */
-  --ph-dawn: linear-gradient(180deg, #16202c 0%, #3a3f52 28%, #b8704c 52%, #f0b765 60%, #6f7f3a 61%, #3f5a24 78%, #22331a 100%);
-  --ph-wheat: linear-gradient(180deg, #8fb3cf 0%, #d9c9a2 55%, #e6b866 64%, #8a9a3c 65%, #5d7a2c 82%, #3a5220 100%);
-  --ph-ges: linear-gradient(180deg, #8fb3cf 0%, #d9c9a2 55%, #e6b866 64%, #6c6a66 65%, #2b4a66 72%, #4a4844 100%);
-  --ph-under: linear-gradient(180deg, #2b3a4c 0%, #2b3a4c 30%, #e7c576 31%, #c9a24e 60%, #8a7a33 100%);
-  --ph-row: linear-gradient(160deg, #f2c66d 0%, #b88a4a 40%, #5e7a34 70%, #2f4520 100%);
+  --ph-dawn: linear-gradient(180deg, #17344f 0%, #2f5f86 28%, #8fb9d6 50%, #e3ecdf 57%, #86ad5e 58%, #4f7d35 76%, #1f3d1c 100%);
+  --ph-wheat: linear-gradient(180deg, #5d93c0 0%, #a9cbe2 50%, #e6efe3 62%, #8fb760 63%, #5e8a37 82%, #35571f 100%);
+  --ph-ges: linear-gradient(180deg, #5d93c0 0%, #a9cbe2 50%, #e6efe3 62%, #9a9c97 63%, #2c5d86 70%, #6f716c 100%);
+  --ph-under: linear-gradient(180deg, #23465f 0%, #23465f 30%, #a9cbe2 31%, #9cc46c 45%, #5e8a37 75%, #2f5420 100%);
+  --ph-row: linear-gradient(160deg, #a9cbe2 0%, #8fb760 45%, #4f7d35 75%, #1f3d1c 100%);
   --ph-drone: linear-gradient(135deg, #3f5a2a 0%, #6b8a3a 50%, #2c3e22 100%);
   --ph-dusk: linear-gradient(180deg, #1a1830 0%, #4a2f5a 30%, #c4605a 55%, #f0a060 62%, #2a2420 63%, #121317 100%);
 }

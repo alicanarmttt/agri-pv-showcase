@@ -12,6 +12,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets" / "data" / "europe.svg"
 LON0, LAT0 = math.radians(15), math.radians(52)
 BBOX = (-12.0, 33.0, 46.0, 71.0)  # lon_min, lat_min, lon_max, lat_max (görünür alan)
+GEO_BOX = (-40.0, 20.0, 80.0, 84.0)  # izdüşümden önce coğrafi kırpma: kutup ve uzak doğu sarmasını önler
 PAD = 6  # px: kırpma çerçevesi görünür alanın bu kadar dışında; kırpma kenarları görünmez
 HIGHLIGHT = {"DEU": "de", "FRA": "fr", "ITA": "it", "TUR": "tr"}
 WIDTH = 1000
@@ -39,13 +40,13 @@ def ring_in_view(ring):
     return any(BBOX[0] - 3 <= lon <= BBOX[2] + 3 and BBOX[1] - 3 <= lat <= BBOX[3] + 3 for lon, lat in ring)
 
 
-def clip(pts, width, height):
-    """Sutherland-Hodgman: çokgeni görünür alanın PAD kadar dışındaki dikdörtgene kırpar."""
+def clip(pts, x0, y0, x1, y1):
+    """Sutherland-Hodgman: çokgeni [x0, x1] × [y0, y1] dikdörtgenine kırpar."""
     edges = [
-        (lambda p: p[0] >= -PAD, lambda a, b: _cut(a, b, 0, -PAD)),
-        (lambda p: p[0] <= width + PAD, lambda a, b: _cut(a, b, 0, width + PAD)),
-        (lambda p: p[1] >= -PAD, lambda a, b: _cut(a, b, 1, -PAD)),
-        (lambda p: p[1] <= height + PAD, lambda a, b: _cut(a, b, 1, height + PAD)),
+        (lambda p: p[0] >= x0, lambda a, b: _cut(a, b, 0, x0)),
+        (lambda p: p[0] <= x1, lambda a, b: _cut(a, b, 0, x1)),
+        (lambda p: p[1] >= y0, lambda a, b: _cut(a, b, 1, y0)),
+        (lambda p: p[1] <= y1, lambda a, b: _cut(a, b, 1, y1)),
     ]
     for inside, cut in edges:
         out = []
@@ -70,11 +71,11 @@ def _cut(a, b, axis, value):
 
 def ring_path(ring, x0, y0, scale, width, height):
     raw = []
-    for lon, lat in ring:
+    for lon, lat in clip([tuple(c[:2]) for c in ring], *GEO_BOX):
         x, y = project(lon, lat)
         raw.append(((x - x0) * scale, (y - y0) * scale))
     pts, last = [], None
-    for q in clip(raw, width, height):
+    for q in clip(raw, -PAD, -PAD, width + PAD, height + PAD):
         p = (round(q[0], 1), round(q[1], 1))
         if last is None or math.dist(p, last) >= MIN_STEP:
             pts.append(p)

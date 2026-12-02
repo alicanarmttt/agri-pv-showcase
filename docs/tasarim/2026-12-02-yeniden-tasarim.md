@@ -66,11 +66,11 @@ kaydırdıkça grileşen/aydınlanan metin satırları; metne gömülü küçük
 
 | Rol | Renk | Anlamı |
 |---|---|---|
-| Vurgu, ışık | Güneş sarısı ≈ `#F7C548` | Işık köşesi, çağrı düğmeleri, vurgulanan kelime |
-| Elektrik, fiyat | Panel mavisi ≈ `#1F8ED6` | Fiyat/enerji köşesi, grafik serisi |
-| Bitki | Yaprak yeşili ≈ `#5E9E3E` | Bitki köşesi, dane oranı serisi |
-| Zemin koyu | Kömür `#121317` / `#2E3038` | Koyu sahneler, menü |
-| Zemin açık | Kırık beyaz `#F6F4EE` | Sakin bölümler |
+| Ana vurgu, bitki | Yaprak yeşili `#619048`, koyusu `#3E6430`, açığı `#8CC56B` | Düğmeler, vurgulanan kelime, şerit, Avrupa'da kurallı ülke, bitki köşesi, dane oranı serisi |
+| İkincil, elektrik/fiyat | Panel mavisi `#158FD0`, koyusu `#0C5D8A` | Fiyat/enerji köşesi, grafik serisi, Türkiye (henüz tanım yok) |
+| Güneş (yalnızca anlamsal) | Güneş sarısı `#FDC94F` | Yalnızca güneşin kendisi ve üçgende ışık köşesi; düğme, şerit, başlık vurgusu olarak kullanılmaz |
+| Zemin açık (ağırlıklı) | Beyaz `#FFFFFF`, açık zemin `#F6F8F3`, yeşil tint `#EEF5EA` | Bölümlerin çoğu |
+| Zemin koyu (gerekirse) | Orman yeşili `#0E2A1C` | Fotoğraflı sahneler dışında koyu gereken yer ve alt bilgi; siyah/kömür zemin kullanılmaz |
 | Metin ikincil | Gri `#777A88` | Alt metin, grileşen satırlar |
 
 Kesin tonlar logodan örneklenir ve kontrast (WCAG AA) kontrolünden geçer.
@@ -81,8 +81,8 @@ harf aralığı −%3; gövde 18–24 px.
 **Logo:** `docs/logo.jpg` (kullanıcı tasarımı). Yeri: üst menü sol köşe, sekme simgesi, alt bilgi. Beyaz zeminli JPG olduğu için
 koyu sahnelerde saydam PNG/SVG gerekir; kullanıcı sonra ekler. Şimdilik açık zeminde yuvarlak rozet içinde gösterilir.
 
-**Fotoğraf dünyası (kullanıcı seçimi: A, sinematik gerçek fotoğraf):** Anadolu ışığı, buğday, dron ve alçak açılar,
-sıcak gün doğumu/gün batımı. Üzerine koddan çizilen ince çizgi, etiket ve sayı katmanları biner: "gerçek tarla + dijital ikiz".
+**Fotoğraf dünyası (kullanıcı seçimi: A, sinematik gerçek fotoğraf):** Anadolu, yeşil buğday, dron ve alçak açılar,
+temiz sabah ışığı ve mavi gökyüzü (yeşil ve mavi ağırlıklı; altın/turuncu tonlar yalnızca kapanış F7'de). Üzerine koddan çizilen ince çizgi, etiket ve sayı katmanları biner: "gerçek tarla + dijital ikiz".
 
 ## 6. Hareket ilkeleri
 
@@ -105,7 +105,7 @@ Başlık metinleri öneridir; uygulamada son hâli verilir.
 - Başlık: "Hem ekin, hem enerji." Alt satır: "Bitkiyi, ışığı ve fiyatı birlikte okuyan Agri-PV karar motoru. Kurmadan önce görün."
 - Düğmeler: [Demo talep et] [Nasıl çalışır ↓].
 - Hareket: fotoğrafta kaydırmayla yavaş yakınlaşma; başlık kelime kelime belirir.
-- Alt şerit (referanstaki görev şeridinin karşılığı, güneş sarısı): "Aynı arazi · iki hasat · tek karar motoru".
+- Alt şerit (referanstaki görev şeridinin karşılığı, yaprak yeşili): "Aynı arazi · iki hasat · tek karar motoru".
 
 ### 2. Gerilim (açık zemin + bölünmüş görsel: F2, F6, F5)
 - Büyük metin, kaydırdıkça satır satır aydınlanır: "Arazi kıt. Güneş tarlaya mı düşmeli, panele mi? Bugüne kadar cevap 'biri' idi."
@@ -187,18 +187,18 @@ Başlık metinleri öneridir; uygulamada son hâli verilir.
 ## 8. Fotoğraf üretim listesi
 
 Ortak stil eki (her komutun sonuna): *photorealistic, cinematic, shot on full-frame camera, natural light, Anatolian landscape,
-warm golden tones, subtle haze, no text, no logos, no people facing camera, high dynamic range.*
+fresh green and clear blue tones, crisp clean morning light, no text, no logos, no people facing camera, high dynamic range.*
 Her fotoğraf yalnızca bir kez üretilir: 16:9, en az 2560 px genişlik. Mobil sürüm aynı fotoğraftan kırpılır (`object-position`);
 konu bu yüzden kadrajın ortasına yakın tutulur. Başlık metni gelecek yer boş bırakılır. Toplam 7 fotoğraf; üreten kullanıcıdır.
 
 | Kod | Bölüm | Komut (İngilizce, üretim aracına) | Not |
 |---|---|---|---|
-| F1 | Açılış | Wide dawn shot of a winter wheat field in central Anatolia, rows of elevated single-axis solar trackers about 4 m high running across the field, panels slightly tilted toward the rising sun, long soft shadows on green wheat, low sun near horizon on the right, empty sky on the left third for headline | Sol üçte bir boş (başlık) |
-| F2 | Gerilim (sol yarı) | Pure green winter wheat field at golden hour, no structures, horizon line at the lower third, wind moving the wheat gently | Sağ yarıda F6 kullanılır; F6 ile aynı ufuk hizası ve ışık |
-| F3 | Dönüm | Low-angle side view along one row of elevated solar trackers over wheat, panels rotated, strips of sunlight and shade alternating on the crop, late morning light | Üstüne SVG panel kesiti biner; orta bölge sade |
+| F1 | Açılış | Wide early-morning shot under a clear blue sky of a green winter wheat field in central Anatolia, rows of elevated single-axis solar trackers about 4 m high running across the field, panels slightly tilted toward the rising sun, soft shadows on green wheat, sun low on the right, empty sky on the left third for headline | Sol üçte bir boş (başlık) |
+| F2 | Gerilim (sol yarı) | Pure green winter wheat field in clear morning light, no structures, horizon line at the lower third, wind moving the wheat gently | Sağ yarıda F6 kullanılır; F6 ile aynı ufuk hizası ve ışık |
+| F3 | Dönüm | Low-angle side view along one row of elevated solar trackers over wheat, panels rotated, strips of sunlight and shade alternating on the crop, late morning light, clear blue sky | Üstüne SVG panel kesiti biner; orta bölge sade |
 | F4 | İkiz | Top-down drone photo of an agrivoltaic field: parallel rows of solar trackers with wheat strips between them, geometric pattern, soft morning light | Üstüne veri katmanları çizilir |
-| F5 | İki dünya (sol) | Eye-level shot under an agrivoltaic installation, ripe golden wheat beneath elevated panels, light filtering through gaps | Kart, dikey kırpma 4:5 da gerekir |
-| F6 | İki dünya (sağ), Gerilim (sağ yarı) | Utility-scale fixed-tilt solar power plant on bare gravel land, long rows of panels, clean industrial look, golden hour light, horizon line at the lower third | Kart, 4:5 kırpma; F2 ile aynı ufuk ve ışık |
+| F5 | İki dünya (sol) | Eye-level shot under an agrivoltaic installation, healthy green wheat beneath elevated panels, light filtering through gaps | Kart, dikey kırpma 4:5 da gerekir |
+| F6 | İki dünya (sağ), Gerilim (sağ yarı) | Utility-scale fixed-tilt solar power plant on bare gravel land, long rows of panels, clean industrial look, clear morning light, horizon line at the lower third | Kart, 4:5 kırpma; F2 ile aynı ufuk ve ışık |
 | F7 | Kapanış | Wide dusk shot over an agrivoltaic wheat field, panel silhouettes against an orange-violet sky, calm and hopeful mood, generous empty sky for text | Orta-üst boş (başlık) |
 
 Fotoğraflar gelmeden önce aynı oranda, renk tonuna uygun degrade yer tutucular kullanılır; site fotoğrafsız da bozulmadan çalışır.
@@ -227,6 +227,8 @@ Eski `styles.css` ve `app.js` yeni yapıya taşınır; `CONTACT` nesnesi korunur
 
 ## 11. Kararlaştırılanlar (kullanıcı)
 
+- Renk (1. parça incelemesi sonrası): tasarım yeşil ağırlıklı; logodaki beyaz, mavi, yeşil öne çıkar. Sarı yalnızca güneşte.
+  Siyah zemin yok; Avrupa bölümü açık zeminde. Koyu gereken yerde orman yeşili.
 - Akış: 10 bölüm, 6. bölüm karar üçgeni (bitki, ışık, elektrik fiyatı), 7. bölüm Agri-PV ve klasik GES yan yana.
 - Fotoğraf dünyası A: sinematik gerçek fotoğraf.
 - Ürün ekranları "gerçekten yapılmış mı?" sorusunu azaltmak için yerinde kullanılır.

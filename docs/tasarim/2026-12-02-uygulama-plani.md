@@ -77,12 +77,12 @@ Bölüm modülü sözleşmesi: `export function init({ gsap, ScrollTrigger, redu
 **Dosyalar:** `index.html` (s1–s3), `styles/sections.css`, `scripts/sections/hero.js`, `tension.js`, `europe.js`,
 `tools/build-europe-map.py`, `assets/data/europe.svg`.
 
-- [ ] s1 Açılış: tam ekran F1 (yoksa yer tutucu), başlık "Hem ekin, hem enerji.", alt satır ve iki düğme (belge §7.1), sarı alt şerit.
+- [ ] s1 Açılış: tam ekran F1 (yoksa yer tutucu), başlık "Hem ekin, hem enerji.", alt satır ve iki düğme (belge §7.1), yeşil alt şerit.
   `hero.js`: kelime kelime giriş, kaydırmayla arka plan yakınlaşması (scrub, pin yok).
 - [ ] s2 Gerilim: satır satır aydınlanan büyük metin; F2 | F6 `clip-path` bölünmesi, bölüm geçerken iki yarı kayar ve F5 açılır (scrub, pin yok).
 - [ ] `build-europe-map.py`: Natural Earth 1:50m ülke GeoJSON'u → Avrupa kutusu (≈ −12…45° D, 34…72° K), basit izdüşüm, `data-iso` öznitelikli
   `<path>`'ler; DE, FR, IT, TR ayrı kimlikli. Çıktı `assets/data/europe.svg` (< 150 KB).
-- [ ] s3 Avrupa: harita satır içi yüklenir; DE, FR, IT sırayla güneş sarısına, TR kesik çizgiye döner; dört kart kaydırdıkça açılır.
+- [ ] s3 Avrupa: harita satır içi yüklenir; DE, FR, IT sırayla yaprak yeşiline, TR mavi kesik çizgiye döner; dört kart kaydırdıkça açılır.
   Kart metinleri ve dipnotlar belge §7.3'ten birebir.
 - [ ] Doğrula: iki boyutta s1–s3 ekran görüntüleri; konsol 0; taşma yok; hareket azaltmada tüm metin görünür; fotoğrafsız yer tutucu görünür.
 - [ ] Commit: `feat: acilis, gerilim ve Avrupa bolumleri`.

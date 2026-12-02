@@ -59,7 +59,7 @@ p { text-wrap: pretty; }
 
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  background: var(--sun); color: var(--ink); padding: .6rem 1rem; border-radius: 999px;
+  background: var(--leaf-deep); color: var(--white); padding: .6rem 1rem; border-radius: 999px;
 }
 .skip-link:focus { top: 1rem; }
 
@@ -78,12 +78,12 @@ p { text-wrap: pretty; }
 }
 .nav::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(18,19,23,.45), rgba(18,19,23,0));
+  background: linear-gradient(180deg, rgba(14,42,28,.45), rgba(14,42,28,0));
   transition: opacity .4s var(--ease-out);
 }
-.nav.is-light { color: var(--ink); background: rgba(246, 244, 238, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line-light); }
+.nav.is-light { color: var(--ink); background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line-light); }
 .nav.is-light::before { opacity: 0; }
-.nav.is-scrolled:not(.is-light) { background: rgba(18, 19, 23, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav.is-scrolled:not(.is-light) { background: rgba(14, 42, 28, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .nav__brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
 .nav__logo { width: 38px; height: 38px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
 .nav__links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; font-size: .9rem; font-weight: 500; }
@@ -100,9 +100,11 @@ p { text-wrap: pretty; }
   transition: transform .25s var(--ease-out), background-color .25s, color .25s, border-color .25s;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-.btn--sun { background: var(--sun); color: var(--ink); }
-.btn--sun:hover { background: #ffd56e; }
+.btn:focus-visible { outline: 3px solid var(--panel); outline-offset: 3px; }
+.btn--primary { background: var(--leaf-deep); color: var(--white); }
+.btn--primary:hover { background: var(--leaf); }
+.btn--on-photo { background: var(--white); color: var(--forest); }
+.btn--on-photo:hover { background: var(--leaf-tint); }
 .btn--ghost { color: currentColor; border-color: currentColor; background: transparent; }
 .btn--ghost:hover { background: rgba(255,255,255,.12); }
 .btn--small { padding: .6rem 1rem; font-size: .85rem; }
@@ -111,7 +113,8 @@ p { text-wrap: pretty; }
 
 /* ---------- Bölüm düzeni ---------- */
 .section { position: relative; padding: clamp(6rem, 13vw, 12rem) var(--gutter); }
-.section--dark { background: var(--ink); color: var(--white); }
+.section--dark { background: var(--forest); color: var(--white); }
+.section--white { background: var(--white); color: var(--ink); }
 .section--paper { background: var(--paper); color: var(--ink); }
 .section--full { min-height: 100svh; padding: 0; display: grid; }
 .wrap { max-width: var(--maxw); margin: 0 auto; width: 100%; }
@@ -121,7 +124,8 @@ p { text-wrap: pretty; }
   color: var(--muted);
 }
 .section--dark .eyebrow { color: var(--muted-light); }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--sun); border-radius: 2px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--leaf); border-radius: 2px; }
+.section--dark .eyebrow::before { background: var(--leaf-bright); }
 .h2 { font-size: var(--fs-h2); }
 .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 46ch; line-height: 1.45; }
 .section--dark .lead { color: var(--muted-light); }
@@ -131,7 +135,7 @@ p { text-wrap: pretty; }
 /* Fotoğraf katmanı: arka plan degrade yer tutucu; manifestte varsa main.js fotoğrafı ekler. */
 .photo {
   position: absolute; inset: 0;
-  background-color: var(--ink-2);
+  background-color: var(--forest-2);
   background-size: cover; background-position: center;
 }
 .photo[data-photo="f1"] { background-image: var(--ph-dawn); }
@@ -147,7 +151,7 @@ p { text-wrap: pretty; }
 .placeholder-section { min-height: 60vh; display: grid; place-items: center; }
 
 /* ---------- Alt bilgi ---------- */
-.footer { background: var(--ink); color: var(--muted-light); padding: 4rem var(--gutter) 3rem; font-size: .9rem; }
+.footer { background: var(--forest); color: var(--muted-light); padding: 4rem var(--gutter) 3rem; font-size: .9rem; }
 .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr; }
 .footer__brand { display: flex; align-items: center; gap: .8rem; color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
 .footer__about { margin-top: 1rem; max-width: 36ch; }
