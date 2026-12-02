@@ -1,4 +1,4 @@
-// 4. Dönüm noktası: yandan panel sırası. Bölüm geçerken paneller tek hamlede "güneşe dik" konumdan
+// 4. Dönüm noktası: tam ekran fotoğraf; köşedeki veri kartında yandan panel sırası. Bölüm geçerken paneller tek hamlede "güneşe dik" konumdan
 // "ışığa paralel" konuma döner; gölge şeritleri daralır, bitkiye ışık iner. Saat yok, sabitleme yok.
 // Gölge geometrisi basit ışın izdüşümüdür (güneş yüksekliği SUN_ELEV); şematik bir sahnedir.
 
@@ -97,7 +97,7 @@ export function prepare() {
 
 export function init({ gsap, reduced }) {
   const section = document.querySelector("#s4");
-  const stage = section.querySelector(".turn__stage");
+
   const texts = section.querySelectorAll("[data-anim]");
 
   if (reduced) {
@@ -105,6 +105,9 @@ export function init({ gsap, reduced }) {
     return;
   }
 
+  // Fotoğraf hafifçe kayar (derinlik), başlık ve kart sırayla gelir.
+  gsap.fromTo(section.querySelector(".photo"), { yPercent: -6, scale: 1.1 }, { yPercent: 6, scale: 1.1, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.from(section.querySelector(".turn__card"), { y: 40, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 50%" } });
   texts.forEach((t) =>
     gsap.from(t, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 85%" } }),
   );
@@ -114,6 +117,6 @@ export function init({ gsap, reduced }) {
     p: 1,
     ease: "power1.inOut",
     onUpdate: () => render(scene, state.p, states),
-    scrollTrigger: { trigger: stage, start: "top 80%", end: "center 40%", scrub: 0.8 },
+    scrollTrigger: { trigger: section, start: "top 55%", end: "bottom 85%", scrub: 0.8 },
   });
 }

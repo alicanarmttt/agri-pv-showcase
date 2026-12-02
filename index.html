@@ -136,36 +136,40 @@
         </div>
       </div>
     </section>
-    <!-- 4. Dönüm noktası -->
-    <section id="s4" class="section section--paper turn" data-nav="light" data-module="turn">
-      <div class="wrap turn__head">
-        <p class="eyebrow">Dönüm noktası</p>
-        <h2 class="h2" data-anim>Panel artık yalnızca güneşi izlemiyor. <span class="hl-leaf">Bitkiyi de dinliyor.</span></h2>
-        <p class="lead" data-anim>Gerektiğinde elektrikten biraz vazgeçer, bitkiye ışık bırakır. Ne zaman ve ne kadar, motor karar verir.</p>
+    <!-- 4. Dönüm noktası: tam ekran fotoğraf, başlık üstünde, şematik kesit köşede veri kartında -->
+    <section id="s4" class="section section--full section--dark turn" data-nav="dark" data-module="turn">
+      <div class="turn__media" aria-hidden="true">
+        <div class="photo" data-photo="f3"></div>
+        <div class="turn__shade"></div>
       </div>
-      <div class="wrap">
-        <div class="turn__stage">
-          <div class="photo" data-photo="f3"></div>
-          <svg class="turn__svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="turnGround" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#5e8a37" /><stop offset="1" stop-color="#1f3d1c" />
-              </linearGradient>
-            </defs>
-            <circle class="turn__sun" cx="1060" cy="110" r="34" />
-            <g class="turn__rays"></g>
-            <rect x="0" y="470" width="1200" height="130" fill="url(#turnGround)" />
-            <g class="turn__shadows"></g>
-            <g class="turn__crop"></g>
-            <g class="turn__rows"></g>
-          </svg>
+      <div class="turn__inner">
+        <div class="turn__head">
+          <p class="eyebrow eyebrow--on-photo">Dönüm noktası</p>
+          <h2 class="h2" data-anim>Panel artık yalnızca güneşi izlemiyor. <span class="hl-leaf">Bitkiyi de dinliyor.</span></h2>
+          <p class="turn__lead" data-anim>Gerektiğinde elektrikten biraz vazgeçer, bitkiye ışık bırakır. Ne zaman ve ne kadar, motor karar verir.</p>
+        </div>
+        <div class="turn__card">
           <div class="turn__states" aria-hidden="true">
             <span class="turn__state turn__state--sun is-on">Güneşe dik · en çok elektrik</span>
             <span class="turn__state turn__state--crop">Işık bırak · tarım sürer</span>
           </div>
+      <svg class="turn__svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="turnGround" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5e8a37" /><stop offset="1" stop-color="#1f3d1c" />
+          </linearGradient>
+        </defs>
+        <circle class="turn__sun" cx="1060" cy="110" r="34" />
+        <g class="turn__rays"></g>
+        <rect x="0" y="470" width="1200" height="130" fill="url(#turnGround)" />
+        <g class="turn__shadows"></g>
+        <g class="turn__crop"></g>
+        <g class="turn__rows"></g>
+      </svg>
         </div>
       </div>
     </section>
+
     <!-- 5. Dijital ikiz -->
     <section id="s5" class="section section--white twin" data-nav="light" data-module="twin">
       <div class="wrap twin__head">
@@ -239,12 +243,7 @@
             <li data-at="0.85">Olgunluk</li>
             <li data-at="1">Hasat</li>
           </ol>
-          <svg class="season__plant" viewBox="0 0 60 120" aria-hidden="true">
-            <path class="season__stem" d="M30 118 C 30 90 31 60 30 30" />
-            <path class="season__leaf" d="M30 92 C 18 84 12 74 10 62 C 22 66 28 76 30 92 Z" />
-            <path class="season__leaf" d="M30 76 C 42 68 48 58 50 46 C 38 50 32 60 30 76 Z" />
-            <ellipse class="season__ear" cx="30" cy="20" rx="7" ry="16" />
-          </svg>
+          <div class="season__row" aria-hidden="true"></div>
         </div>
         <ul class="season__outputs">
           <li>Enerji</li><li>Gelir</li><li>Dane oranı</li><li>Su dengesi</li>
@@ -392,7 +391,13 @@
           </div>
         </div>
 
-        <p class="proof__note">Simülasyon sonuçlarıdır, saha ölçümü değildir. Dane oranı: panel altındaki verimin aynı havadaki panelsiz tarlaya oranı. Dikey çizgi: 18 sezonun en düşük ve en yüksek değeri. Hedef çizgisi: Japonya (MAFF) koruma profili. Ürün fiyatı uydurulmaz; enerji ile dane arasındaki takası kendi ürün fiyatınızla değerlendirirsiniz.</p>
+        <div class="proof__foot">
+          <p class="proof__short">Simülasyon sonucudur, saha ölçümü değildir.</p>
+          <details class="proof__method">
+            <summary>Yöntem ve sınırlar</summary>
+            <p class="proof__note">Simülasyon sonuçlarıdır, saha ölçümü değildir. Dane oranı: panel altındaki verimin aynı havadaki panelsiz tarlaya oranı. Dikey çizgi: 18 sezonun en düşük ve en yüksek değeri. Hedef çizgisi: Japonya (MAFF) koruma profili. Ürün fiyatı uydurulmaz; enerji ile dane arasındaki takası kendi ürün fiyatınızla değerlendirirsiniz.</p>
+          </details>
+        </div>
 
         <ul class="proof__trust">
           <li><b>%1,8</b> sabit panel üretiminin PVGIS referansından farkı (kabul sınırı ±%5)</li>
@@ -414,27 +419,27 @@
           <ul class="gallery__track">
             <li class="shot">
               <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Canlı Tarla</span></div><img src="./assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı: tarla haritası, panel açısı, hava ve üretim" loading="lazy" width="1600" height="1000"></div>
-              <h3>Canlı Tarla</h3><p>Hava, panel açısı, üretim ve bitki aynı ekranda, canlı.</p>
+              <p class="shot__name">Canlı Tarla</p>
+              <h3>Tarla şu an ne yapıyor?</h3>
+              <p>Hava, panel açısı, üretim ve bitki tek ekranda, canlı.</p>
             </li>
             <li class="shot">
               <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Karar Motoru</span></div><img src="./assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: günün planı ve kararların gerekçesi" loading="lazy" width="1600" height="1000"></div>
-              <h3>Karar Motoru</h3><p>Bugünün planı ve her kararın gerekçesi: neden bu açı?</p>
-            </li>
-            <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Simülasyon Stüdyosu</span></div><img src="./assets/screenshots/simulation-studio.webp" alt="Simülasyon Stüdyosu ekranı: kurulum parçaları ve koşu seçenekleri" loading="lazy" width="1600" height="1578"></div>
-              <h3>Simülasyon Stüdyosu</h3><p>Kurulumu parça parça kurun; bir gün ya da bir sezon koşun.</p>
+              <p class="shot__name">Karar Motoru</p>
+              <h3>Panel neden bu açıda?</h3>
+              <p>Günün planı ve her kararın gerekçesi, saat saat.</p>
             </li>
             <li class="shot">
               <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Analiz</span></div><img src="./assets/screenshots/analysis.webp" alt="Analiz ekranı: senaryoların enerji, gelir ve bitki kıyası" loading="lazy" width="1600" height="1478"></div>
-              <h3>Analiz</h3><p>Senaryolar yan yana: enerji, gelir, bitki ve su.</p>
-            </li>
-            <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Fizibilite</span></div><img src="./assets/screenshots/feasibility.webp" alt="Fizibilite ekranı: P50 ve P90 üretim ve gelir" loading="lazy" width="1214" height="816"></div>
-              <h3>Fizibilite</h3><p>P50 / P90 üretim ve gelir, her sayının kaynağıyla.</p>
+              <p class="shot__name">Analiz</p>
+              <h3>Hangi senaryo kazandırır?</h3>
+              <p>Enerji, gelir, bitki ve su; senaryolar yan yana.</p>
             </li>
             <li class="shot">
               <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Satış öncesi rapor</span></div><img src="./assets/screenshots/simulation-report.webp" alt="Satış öncesi rapor sayfası: özet ve kaynak eki" loading="lazy" width="1600" height="2300"></div>
-              <h3>Satış öncesi rapor</h3><p>Baskıya hazır; her sayının kaynağı ve dayanağı ekte.</p>
+              <p class="shot__name">Satış öncesi rapor</p>
+              <h3>Yatırım kuruluna hazır mı?</h3>
+              <p>Baskıya hazır rapor; her sayının kaynağı ekte.</p>
             </li>
           </ul>
         </div>
