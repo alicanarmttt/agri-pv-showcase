@@ -362,3 +362,31 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--surface-3)
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Gerçek çıktılar ve rapor ---------- */
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
+.results { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 760px; }
+.results th, .results td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); color: var(--ink-3); }
+.results thead th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-4); font-weight: 600; }
+.results tbody th { color: var(--ink-2); font-weight: 600; }
+.results tbody tr:last-child th, .results tbody tr:last-child td { border-bottom: 0; }
+.results td { font-variant-numeric: tabular-nums; }
+.results .row-accent { background: linear-gradient(90deg, var(--brand-soft), transparent 85%); }
+.results .muted { color: var(--ink-4); font-size: 13px; }
+.tag-ok { display: inline-block; margin-top: 4px; font: 600 12px/1 var(--mono); color: var(--ok); background: var(--ok-soft); padding: 4px 8px; border-radius: 6px; }
+.value-col { flex-direction: column; align-items: center; }
+.value-col li { max-width: 820px; }
+.narr-label { font: 600 12.5px/1 var(--mono); letter-spacing: 0.04em; margin: 0 0 12px; }
+.narr-bad .narr-label { color: var(--warn); }
+.narr-ok .narr-label { color: var(--ok); }
+.narr-bad { border-color: rgba(180, 83, 9, 0.35); background: linear-gradient(180deg, var(--warn-soft), var(--surface) 70%); }
+.narr-ok { border-color: rgba(4, 120, 87, 0.35); background: linear-gradient(180deg, var(--ok-soft), var(--surface) 70%); }
+.narr-text { font-size: 15.5px; color: var(--ink-2); line-height: 1.6; margin: 0 0 8px; }
+.narr-text.filled { color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 10px; }
+.narr mark { background: rgba(180, 83, 9, 0.18); color: var(--ink-2); padding: 0 3px; border-radius: 3px; }
+#rapor .cards-3 { margin-top: 24px; }
+.footer .attrib a { color: inherit; }
+.report-frame { max-width: 720px; margin: 32px auto 0; }
+p.center { text-align: center; margin-top: 18px; }
+/* .card p (0,1,1) .metric'i eziyordu: buyuk sayilar kucuk gorunuyordu */
+.card p.metric { font-size: 28px; color: var(--brand-text); }

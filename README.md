@@ -14,6 +14,7 @@ styles.css                 Tasarım (uygulamanın açık tema tokenları)
 app.js                     İletişim bağlantıları, sekmeler, lightbox, tema kıyası
 assets/favicon.svg
 assets/screenshots/*.png   Ürünün çalışan sürümünden 1440×900, 2× ekran görüntüleri
+assets/ornekler/*.pdf      Örnek rapor (A4, tarayıcı baskısı)
 ```
 
 Tüm yollar görelidir (`./`). Site `kullaniciadi.github.io/repo-adi/` alt yolunda sorunsuz çalışır.
@@ -64,3 +65,8 @@ aynı biçimde **VARSAYIM** olarak anılır.
 Ekran görüntülerini yenilemek gerekirse: uygulamayı yerelde çalıştırın (`:5173`, `:3000`, `:8000`), aynı ekranları
 1440×900 görünüm ve `deviceScaleFactor: 2` ile çekip `assets/screenshots/` altındaki dosyaların yerine koyun
 (dosya adlarını koruyun).
+
+Gizlilik ve atıf: ekranlar gerçek bir parselin konumunu ya da çizimini göstermez. Görüntüler, canlı kurulumdan ayrı veri
+klasörüyle çalışan ikinci bir örnekten (temsili Antalya konumu, parsel çizimsiz) alınır. Varsayılan finans girdileriyle
+hesaplanan NPV vitrinde gösterilmez; yatırım göstergeleri müşterinin girdisiyle hesaplanır. Veri atfı altbilgidedir
+(Open-Meteo CC BY 4.0, PVGIS, NASA POWER, EPİAŞ). `assets/ornekler/` örnek rapor PDF'lerini taşır.
