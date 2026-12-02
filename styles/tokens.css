@@ -1,0 +1,53 @@
+/* Tasarım tokenları: renkler logodan örneklendi (güneş, panel, yaprak); yazı ölçeği akışkan. */
+:root {
+  /* Logo üçlüsü: ışık, elektrik/fiyat, bitki */
+  --sun: #fdc94f;
+  --sun-deep: #e3a530;
+  --panel: #158fd0;
+  --panel-deep: #0c5d8a;
+  --leaf: #619048;
+  --leaf-deep: #3e6430;
+
+  /* Zeminler ve metin */
+  --ink: #121317;
+  --ink-2: #1c1d22;
+  --ink-3: #2e3038;
+  --paper: #f6f4ee;
+  --paper-2: #ebe8df;
+  --white: #ffffff;
+  --muted: #6e7180;
+  --muted-light: #a3a6b3;
+  --line-light: rgba(18, 19, 23, 0.12);
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --glass: rgba(255, 255, 255, 0.10);
+  --glass-strong: rgba(18, 19, 23, 0.55);
+
+  /* Yazı */
+  --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --fs-hero: clamp(3rem, 7.4vw, 6.75rem);
+  --fs-h2: clamp(2.25rem, 4.8vw, 4.25rem);
+  --fs-h3: clamp(1.4rem, 2.2vw, 1.9rem);
+  --fs-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+  --fs-big-text: clamp(1.9rem, 3.9vw, 3.6rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --tracking-tight: -0.03em;
+
+  /* Düzen */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --maxw: 1320px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --nav-h: 72px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fotoğraf yer tutucuları: kullanıcı fotoğrafı gelene kadar aynı ışık ve ufukta degrade */
+  --ph-dawn: linear-gradient(180deg, #16202c 0%, #3a3f52 28%, #b8704c 52%, #f0b765 60%, #6f7f3a 61%, #3f5a24 78%, #22331a 100%);
+  --ph-wheat: linear-gradient(180deg, #8fb3cf 0%, #d9c9a2 55%, #e6b866 64%, #8a9a3c 65%, #5d7a2c 82%, #3a5220 100%);
+  --ph-ges: linear-gradient(180deg, #8fb3cf 0%, #d9c9a2 55%, #e6b866 64%, #6c6a66 65%, #2b4a66 72%, #4a4844 100%);
+  --ph-under: linear-gradient(180deg, #2b3a4c 0%, #2b3a4c 30%, #e7c576 31%, #c9a24e 60%, #8a7a33 100%);
+  --ph-row: linear-gradient(160deg, #f2c66d 0%, #b88a4a 40%, #5e7a34 70%, #2f4520 100%);
+  --ph-drone: linear-gradient(135deg, #3f5a2a 0%, #6b8a3a 50%, #2c3e22 100%);
+  --ph-dusk: linear-gradient(180deg, #1a1830 0%, #4a2f5a 30%, #c4605a 55%, #f0a060 62%, #2a2420 63%, #121317 100%);
+}
