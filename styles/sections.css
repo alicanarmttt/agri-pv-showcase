@@ -372,3 +372,30 @@
   .proof__grid { grid-template-columns: 1fr; }
   .proof__table { overflow-x: auto; }
 }
+
+/* ---------- s9 Çalışan ürün (sabitlenen yatay galeri) ---------- */
+.gallery { padding: 0; overflow: clip; }
+.gallery__pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 1.5rem) 0 2rem; }
+.gallery__head { width: min(var(--maxw), 100% - 2 * var(--gutter)); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.gallery__head .h2 { margin-top: 1rem; font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.gallery__viewport { margin-top: clamp(1.5rem, 3vw, 2.4rem); overflow: hidden; }
+.gallery__track {
+  list-style: none; margin: 0; display: flex; gap: clamp(1.2rem, 2.5vw, 2rem); width: max-content;
+  padding: 0 max(var(--gutter), calc((100vw - var(--maxw)) / 2));
+}
+.shot { width: min(62vw, 820px, calc((100svh - 470px) * 1.6)); min-width: 320px; flex: none; }
+.shot__frame { border-radius: 16px; overflow: hidden; background: var(--white); border: 1px solid var(--line-light); box-shadow: 0 24px 60px rgba(14, 42, 28, .14); }
+.shot__bar { display: flex; align-items: center; gap: 6px; padding: .6rem .9rem; background: var(--paper-2); border-bottom: 1px solid var(--line-light); font: 600 .75rem/1 var(--font-body); color: var(--muted); }
+.shot__bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9d3c3; }
+.shot__bar span { margin-left: .6rem; }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; background: var(--paper); }
+.shot h3 { margin-top: 1.1rem; font-size: 1.25rem; }
+.shot p { margin-top: .35rem; color: #3a3d47; max-width: 46ch; }
+
+.gallery.is-swipe .gallery__viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.gallery.is-swipe .gallery__viewport::-webkit-scrollbar { display: none; }
+.gallery.is-swipe .shot { scroll-snap-align: center; }
+@media (max-width: 1023px) {
+  .gallery__pin { min-height: auto; padding-top: clamp(5rem, 12vw, 8rem); }
+  .shot { width: 82vw; }
+}

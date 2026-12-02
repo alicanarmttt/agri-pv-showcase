@@ -3,7 +3,7 @@
 import { setupContact } from "./contact.js";
 
 // Sırayla başlatılan bölüm modülleri (scripts/sections/<ad>.js, her biri init(ctx) dışa açar).
-const SECTION_MODULES = ["hero", "tension", "europe", "turn", "twin", "triangle", "worlds", "proof"];
+const SECTION_MODULES = ["hero", "tension", "europe", "turn", "twin", "triangle", "worlds", "proof", "gallery"];
 
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
