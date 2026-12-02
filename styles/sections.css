@@ -128,3 +128,28 @@
   .split__tag--left { left: 1rem; }
   .split__tag--right { right: 1rem; }
 }
+
+/* ---------- s4 Dönüm noktası ---------- */
+.turn__head .h2 { margin: 1.4rem 0 1.2rem; max-width: 18ch; }
+.turn__stage {
+  position: relative; margin-top: clamp(2.5rem, 5vw, 4rem);
+  height: min(72vh, 640px); border-radius: var(--radius-lg); overflow: hidden; background: var(--forest-2);
+}
+.turn__stage .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 42, 28, .05), rgba(14, 42, 28, .35)); }
+.turn__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.turn__sun { fill: var(--sun); filter: drop-shadow(0 0 22px rgba(253, 201, 79, .85)); }
+.turn__rays line { stroke: rgba(255, 255, 255, .9); stroke-width: 26; stroke-linecap: round; opacity: .35; filter: blur(6px); }
+.turn__crop { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.turn__shadows rect { fill: rgba(8, 28, 18, .38); }
+.turn__post { fill: #c9d3cf; }
+.turn__panel { fill: var(--panel); stroke: #e8f3fb; stroke-width: 1.5; }
+.turn__pivot { fill: var(--white); stroke: var(--panel-deep); stroke-width: 2; }
+.turn__states { position: absolute; left: 1.4rem; right: 1.4rem; top: 1.4rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.turn__state {
+  padding: .55rem .95rem; border-radius: 999px; font: 600 .85rem/1 var(--font-body);
+  color: rgba(255, 255, 255, .7); background: rgba(14, 42, 28, .35); border: 1px solid rgba(255, 255, 255, .18);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background-color .35s, color .35s, border-color .35s;
+}
+.turn__state--sun.is-on { background: var(--panel); border-color: var(--panel); color: var(--white); }
+.turn__state--crop.is-on { background: var(--leaf-deep); border-color: var(--leaf-deep); color: var(--white); }
+@media (max-width: 640px) { .turn__stage { height: 58vh; } .turn__state { font-size: .75rem; } }

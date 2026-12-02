@@ -134,7 +134,36 @@
         </div>
       </div>
     </section>
-    <section id="s4" class="section section--dark placeholder-section" data-nav="dark" data-module="turn"><p class="eyebrow">Dönüm noktası</p></section>
+    <!-- 4. Dönüm noktası -->
+    <section id="s4" class="section section--paper turn" data-nav="light" data-module="turn">
+      <div class="wrap turn__head">
+        <p class="eyebrow">Dönüm noktası</p>
+        <h2 class="h2" data-anim>Panel artık yalnızca güneşi izlemiyor. <span class="hl-leaf">Bitkiyi de dinliyor.</span></h2>
+        <p class="lead" data-anim>Gerektiğinde elektrikten biraz vazgeçer, bitkiye ışık bırakır. Ne zaman ve ne kadar, motor karar verir.</p>
+      </div>
+      <div class="wrap">
+        <div class="turn__stage">
+          <div class="photo" data-photo="f3"></div>
+          <svg class="turn__svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="turnGround" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5e8a37" /><stop offset="1" stop-color="#1f3d1c" />
+              </linearGradient>
+            </defs>
+            <circle class="turn__sun" cx="1060" cy="110" r="34" />
+            <g class="turn__rays"></g>
+            <rect x="0" y="470" width="1200" height="130" fill="url(#turnGround)" />
+            <g class="turn__shadows"></g>
+            <g class="turn__crop"></g>
+            <g class="turn__rows"></g>
+          </svg>
+          <div class="turn__states" aria-hidden="true">
+            <span class="turn__state turn__state--sun is-on">Güneşe dik · en çok elektrik</span>
+            <span class="turn__state turn__state--crop">Işık bırak · tarım sürer</span>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="s5" class="section section--paper placeholder-section" data-nav="light" data-module="twin"><p class="eyebrow">Dijital ikiz</p></section>
     <section id="s6" class="section section--dark placeholder-section" data-nav="dark" data-module="triangle"><p class="eyebrow">Karar üçgeni</p></section>
     <section id="s7" class="section section--paper placeholder-section" data-nav="light" data-module="worlds"><p class="eyebrow">İki dünya</p></section>
