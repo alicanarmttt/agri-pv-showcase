@@ -147,8 +147,6 @@ p { text-wrap: pretty; }
 .photo[data-photo="f7"] { background-image: var(--ph-dusk); }
 .photo.is-loaded { background-image: var(--photo-url); }
 
-/* Yer tutucu bölümler (sonraki görevlerde dolacak) */
-.placeholder-section { min-height: 60vh; display: grid; place-items: center; }
 
 /* ---------- Alt bilgi ---------- */
 .footer { background: var(--forest); color: var(--muted-light); padding: 4rem var(--gutter) 3rem; font-size: .9rem; }

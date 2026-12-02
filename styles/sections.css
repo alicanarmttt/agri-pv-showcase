@@ -399,3 +399,12 @@
   .gallery__pin { min-height: auto; padding-top: clamp(5rem, 12vw, 8rem); }
   .shot { width: 82vw; }
 }
+
+/* ---------- s10 Kapanış ---------- */
+.closing { overflow: hidden; isolation: isolate; align-content: center; }
+.closing__media { position: absolute; inset: 0; z-index: -1; }
+.closing__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 28, 18, .25) 0%, rgba(8, 28, 18, .55) 60%, rgba(8, 28, 18, .85) 100%); }
+.closing__content { width: min(var(--maxw), 100% - 2 * var(--gutter)); margin-inline: auto; padding: calc(var(--nav-h) + 4rem) 0 5rem; color: var(--white); text-align: center; display: grid; justify-items: center; }
+.closing__title { margin-top: 1.2rem; font-size: var(--fs-hero); max-width: 14ch; }
+.closing__lead { margin-top: 1.4rem; font-size: var(--fs-lead); max-width: 40ch; color: rgba(255, 255, 255, .86); line-height: 1.45; }
+.closing__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2.4rem; }
