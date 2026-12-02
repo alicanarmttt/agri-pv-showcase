@@ -145,7 +145,13 @@ p { text-wrap: pretty; }
 .photo[data-photo="f5"] { background-image: var(--ph-under); }
 .photo[data-photo="f6"] { background-image: var(--ph-ges); }
 .photo[data-photo="f7"] { background-image: var(--ph-dusk); }
-.photo.is-loaded { background-image: var(--photo-url); }
+/* Fotoğraf, degradenin üstünde ayrı katmanda yumuşakça belirir; boyut ve konum .photo'dan devralınır. */
+.photo::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--photo-url, none); background-size: inherit; background-position: inherit; background-repeat: no-repeat;
+  opacity: 0; transition: opacity .7s var(--ease-out);
+}
+.photo.is-loaded::before { opacity: 1; }
 
 
 /* ---------- Alt bilgi ---------- */

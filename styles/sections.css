@@ -93,8 +93,8 @@
   mask-image: radial-gradient(ellipse 62% 60% at 48% 54%, #000 62%, transparent 100%);
 }
 .europe__map svg { width: 100%; height: auto; }
-.europe__map .country { fill: #e3e8df; stroke: var(--white); stroke-width: .8; transition: fill .6s var(--ease-out); }
-.europe__map .country.is-key { fill: #d3dccd; }
+.europe__map .country { fill: #dbe3d5; stroke: var(--white); stroke-width: .8; transition: fill .6s var(--ease-out); }
+.europe__map .country.is-key { fill: #cbd6c4; }
 .europe__map .country.is-on { fill: var(--leaf); }
 .europe__map #c-tr { fill: #edf1ea; stroke: #9fb0c0; stroke-dasharray: 5 4; stroke-width: 1.2; transition: stroke .6s var(--ease-out), fill .6s var(--ease-out); }
 .europe__map #c-tr.is-on { fill: var(--panel-tint); stroke: var(--panel); }
@@ -194,11 +194,14 @@
 .twin-step h3 { margin: .7rem 0 .6rem; font-size: var(--fs-h3); }
 .twin-step p { color: #3a3d47; max-width: 38ch; font-size: 1.05rem; }
 
-.season { margin-top: clamp(4rem, 10vw, 8rem); }
+.season {
+  margin-top: clamp(4rem, 10vw, 8rem); padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--leaf-tint), #f7faf4);
+}
 .season__title { font-size: var(--fs-h3); }
 .season__sub { margin-top: .6rem; color: var(--muted); max-width: 52ch; }
 .season__track { position: relative; margin-top: 3rem; padding-top: 210px; }
-.season__line { height: 6px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.season__line { height: 6px; border-radius: 999px; background: rgba(62, 100, 48, .14); overflow: hidden; }
 .season__fill { display: block; height: 100%; background: linear-gradient(90deg, var(--leaf), var(--leaf-deep)); transform-origin: left; transform: scaleX(0); }
 .season__stages { list-style: none; margin: 1rem 0 0; padding: 0; position: relative; height: 1.4rem; }
 .season__stages li {

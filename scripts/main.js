@@ -14,38 +14,54 @@ function revealAll() {
   root.classList.remove("js");
 }
 
+// Fotoğraflar: açılış hemen; diğerleri bölüm yaklaşınca ya da sayfa yüklendikten sonra boşta sırayla indirilir.
+// Görsel çözümlenmeden (decode) gösterilmez; CSS degradenin üstünde yumuşakça belirtir (ani geçiş ve kaydırma takılması olmaz).
 async function loadPhotos() {
   try {
     const res = await fetch("./assets/photos/manifest.json", { cache: "no-cache" });
     if (!res.ok) return;
     const { photos = [] } = await res.json();
     const available = new Set(photos);
+    const els = [...document.querySelectorAll(".photo[data-photo]")];
+    const decoded = []; // çözümlenmiş görseller bellekte tutulur; tarayıcı yeniden çözümlemek zorunda kalmaz
     const load = (el) => {
+      if (el.dataset.state) return Promise.resolve();
       const id = el.dataset.photo;
       const name = mobile && available.has(`${id}-m`) ? `${id}-m` : id;
-      if (!available.has(name)) return;
-      const img = new Image();
+      if (!available.has(name)) return Promise.resolve();
+      el.dataset.state = "loading";
       // Tam adres: CSS değişkenindeki göreli url() stil dosyasının klasörüne göre çözülür (styles/), sayfaya göre değil.
       const src = new URL(`./assets/photos/${name}.webp`, document.baseURI).href;
-      img.onload = () => {
-        el.style.setProperty("--photo-url", `url("${src}")`);
-        el.classList.add("is-loaded");
-      };
+      const img = new Image();
       img.src = src;
+      decoded.push(img);
+      return img
+        .decode()
+        .catch(() => {})
+        .then(() => {
+          // Aynı fotoğrafı kullanan tüm katmanlar (ör. F5, F6 iki bölümde) birlikte açılır.
+          els.filter((e) => e.dataset.photo === id).forEach((e) => {
+            e.dataset.state = "done";
+            e.style.setProperty("--photo-url", `url("${src}")`);
+            e.classList.add("is-loaded");
+          });
+        });
     };
-    // Açılış fotoğrafı hemen; diğerleri bölüm ekrana bir ekran boyu yaklaşınca yüklenir.
     const lazy = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
         lazy.unobserve(e.target);
         load(e.target);
       }),
-      { rootMargin: "150% 0px" },
+      { rootMargin: "200% 0px" },
     );
-    document.querySelectorAll(".photo[data-photo]").forEach((el) => {
-      if (el.closest("#s1")) load(el);
-      else lazy.observe(el);
-    });
+    els.forEach((el) => (el.closest("#s1") ? load(el) : lazy.observe(el)));
+    const prefetchRest = async () => {
+      for (const el of els) await load(el);
+    };
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
+    if (document.readyState === "complete") idle(prefetchRest);
+    else window.addEventListener("load", () => idle(prefetchRest), { once: true });
   } catch {
     /* manifest okunamazsa yer tutucular kalır */
   }
