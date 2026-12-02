@@ -1,124 +1,131 @@
 # Agri-PV Optimizer
 
-Aynı tarlada hem ürün hem elektrik üreten **Agri-PV** sistemleri için karar motoru ve simülasyon yazılımı. Gerçek konum, gerçek hava ve gerçek saatlik elektrik fiyatıyla çalışır; panelin her saat hangi açıda duracağına bitkinin ihtiyacını ve elektriğin o saatteki değerini birlikte tartarak karar verir.
+**English** · **[Türkçe](README.tr.md)** · **[Deutsch](README.de.md)**
 
-**Tanıtım sitesi:** https://alicanarmttt.github.io/agri-pv-showcase/ · **Geliştirici:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
+A decision engine and simulation software for **Agri-PV** systems: solar panels above a field that keeps growing crops. It works with a real location, real weather and real hourly electricity prices, and decides at which angle the panels should stand every hour by weighing what the crop needs against what the electricity is worth at that moment.
 
-> Bu depo projenin vitrinidir: tanıtım sitesini ve bu teknik özeti içerir. Ürünün kaynak kodu (Python motoru, Node sunucusu, React arayüzü) özel bir depoda tutulur; mimari ya da kod üzerine konuşmaktan memnuniyet duyarım.
+**Project site:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=en · **Developer:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
+
+> This repository is the project's showcase: it holds the project site (Turkish, English, German), this technical summary and a few selected [code samples](code-samples/). The product's source code (Python engine, Node server, React interface) and the core of the smart decision engine live in a private repository. I am happy to walk through the architecture or the code in a conversation.
 
 <p align="center">
-  <img src="assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı" width="49%">
-  <img src="assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: panel neden bu açıda" width="49%">
+  <img src="assets/screenshots/live-field-light.webp" alt="Live Field screen" width="49%">
+  <img src="assets/screenshots/decision-engine.webp" alt="Decision Engine screen: why the panel is at this angle" width="49%">
 </p>
+<p align="center"><sub>The screenshots show the software's Turkish interface.</sub></p>
 
-## Çözdüğü problem
+## The problem
 
-Panelin altında ürün yetişiyorsa iki hedef çatışır. Elektrik için panel güneşe dik durmalıdır; bitki ise bazen gölgeye (sıcak, aşırı ışınım), bazen ışığa (serin, bulutlu, günlük ışık hedefinin gerisinde) ihtiyaç duyar. Sabit kurallar bu dengeyi ya elektrik ya ürün aleyhine bozar.
+When a crop grows under the panels, two goals conflict. For electricity the panel should face the sun; the crop sometimes needs shade (hot, intense radiation) and sometimes light (cool, cloudy, behind its daily light target). Fixed rules break this balance either against the electricity or against the crop.
 
-Bu proje iki iş yapar ve ikisi **aynı kodu** çalıştırır:
+The project does two jobs, and both run the **same code**:
 
-1. **Satış öncesi simülasyon:** yedi senaryoyu (sabit panel, güneş takipli panel, sabit Agri-PV, geleneksel Agri-PV, akıllı Agri-PV, panelsiz tarla…) aynı tarlada, aynı havada yan yana koşturur; enerji, gelir, ürün ve su sonuçlarını P50/P90 ve finans metrikleriyle raporlar.
-2. **Sahada canlı karar:** aynı kontrol zinciri (veri → güvenlik → karar → açı → hareket motoru) sahadaki tracker'ı yönetmek üzere tasarlandı.
+1. **Pre-sales simulation:** it runs seven scenarios (fixed panel, sun-tracking panel, fixed Agri-PV, conventional Agri-PV, smart Agri-PV, field without panels, …) on the same field in the same weather, and reports energy, revenue, crop and water with P50/P90 and financial metrics.
+2. **Live control in the field:** the same control chain (data → safety → decision → angle → motor) is designed to drive a real tracker.
 
-## Mühendislik kararları
+## Engineering decisions
 
-| Karar | Neden |
+| Decision | Why |
 |---|---|
-| **Üç servis:** Python motoru, Node sunucusu, React arayüzü | PV ve bitki modelleri için olgun ekosistem Python'da (`pvlib`, `PCSE`); çoklu bağlantı ve dış API trafiği Node'a, sık değişen arayüz React'e uygun. |
-| **Python durumsuz ve ağsız** | Durum istekle gelir, yanıtla döner. Aynı girdi aynı sonucu verir; test ve çoğaltma kolaylaşır. Dış veriyi yalnızca Node çeker. |
-| **Tek döngü: canlı tick, 1 gün ve tarih aralığı aynı kodu çalıştırır** | Sahada görülen karar ile simülasyonda aynı saat için verilen karar farklılaşamaz. "Canlı adımlar = toplu koşu" eşitliği testle kilitli. |
-| **Kurulum şeması tek kaynak** (Pydantic, `extra="forbid"`, fiziksel sınırlar) | Yazım hatası ve imkânsız değerler hesaba girmeden reddedilir. Node ve React şemayı kopyalamaz, Python'dan okur. |
-| **Güvenlik kilidi stratejinin önündedir** | Fırtına ya da veri kaybında panel park eder. Canlı modda veri yoksa demoya düşülmez; sahte veriyle panel sürülmez. |
-| **"Uydurma değer yok"** | Her fizik değeri bir kütüphaneden, veri sayfasından ya da yayından gelir; kaynağı yazılır, doğrulanmadıysa `verified: false` kalır. |
-| **LLM karar vermez** | Yapay zekâ açı ya da mod seçmez, hiçbir sayının kaynağı olmaz. Kapalıyken ürün eksiksiz çalışır. |
+| **Three services:** Python engine, Node server, React interface | The mature ecosystem for PV and crop models is Python (`pvlib`, `PCSE`); many connections and external API traffic suit Node; a frequently changing UI suits React. |
+| **Python is stateless and has no network access** | State comes in with the request and goes back with the response. The same input gives the same result, which makes testing and reproduction easy. Only Node fetches external data. |
+| **One loop: a live tick, one day and a date range run the same code** | The decision seen in the field and the decision simulated for the same hour cannot diverge. The "live steps = batch run" equality is locked by a test. |
+| **The installation schema is a single source** (Pydantic, `extra="forbid"`, physical bounds) | Typos and impossible values are rejected before they reach the calculation. Node and React do not copy the schema; they read it from Python. |
+| **The safety interlock sits in front of the strategy** | In a storm or on data loss the panel parks. In live mode, missing data never falls back to demo values; a panel is never driven with fake data. |
+| **"No invented values"** | Every physical value comes from a library, a datasheet or a publication, with its source written down; if it is not verified it stays `verified: false`. |
+| **The LLM does not decide** | AI never picks an angle or a mode and is never the source of a number. With it switched off the product works completely. |
 
 ```mermaid
 flowchart LR
-    subgraph Veri["Dış veri"]
+    subgraph Data["External data"]
         W["Open-Meteo · NASA POWER · PVGIS"]
-        P["EPİAŞ saatlik fiyat"]
+        P["EPİAŞ hourly price"]
     end
-    subgraph Node["Node (durumu tutar)"]
-        I["Veri toplama · canlı tick · kurulum"]
+    subgraph Node["Node (holds state)"]
+        I["Data intake · live tick · installation"]
     end
-    subgraph Py["Python motoru (durumsuz)"]
-        L["Tek döngü<br/>güvenlik → karar → açı → hareket"]
-        F["pvlib: güneş, panel, gölge"]
-        C["WOFOST: bitki ikizi · FAO-56: su"]
+    subgraph Py["Python engine (stateless)"]
+        L["One loop<br/>safety → decision → angle → motor"]
+        F["pvlib: sun, panel, shading"]
+        C["WOFOST: crop twin · FAO-56: water"]
     end
-    UI["React arayüzü<br/>Canlı · Karar · Analiz · Rapor"]
+    UI["React interface<br/>Live · Decision · Analysis · Report"]
     W --> I
     P --> I
-    I -->|"kurulum + hava + durum"| L
+    I -->|"installation + weather + state"| L
     L --> F
     L --> C
-    L -->|"satır + yeni durum"| I
+    L -->|"row + new state"| I
     I --> UI
 ```
 
-## Akıllı karar motoru
+## The smart decision engine
 
-Çiftçinin önceliği bitkidir: motor bitkiyi koruma hedefinin (örneğin panelsiz referans tarlanın veriminin %90'ı) üstünde tutarken elektriğin TL değerini en yükseğe çıkarır.
+The farmer's priority is the crop: the engine keeps the crop above a protection target (for example 90% of the yield of a reference field without panels) while maximising the TL value of the electricity.
 
-- **Saatlik seçim:** her saatin başında aday açılar (güneşi izle, tersine izle, ışık diz noktası, ışığı eşle) arasından *TL + λ × dane katkısı* skoru en yüksek olan seçilir.
-- **λ (ışığın gölge fiyatı):** her gece dijital ikizin sezon sonu verim tahmininden yeniden türetilir. Bitki hedefin gerisindeyse λ yükselir, panel ışık bırakır; hedefin önündeyse düşer ve panel elektriğe döner.
-- **Dijital ikiz:** panellerin arasındaki tarla 8 şeride ayrılır, her şeridin ışığı ve sıcaklığı ayrı hesaplanır, bitki her gün WOFOST ile bir adım büyür. Motor ikize "bu ışık payıyla sezon sonu verim ne olur?" diye sorar.
-- **Isı kısıtı ve yedekler:** sıcak günde panel bitkiyi gölgeler. İkiz ya da tahmin yoksa motor sessizce kapanmaz; basit kurala düşer ve bunu satırda etiketler.
-- **Tahmin:** gelecek hava için Open-Meteo'nun arşivlenmiş tahminleri kullanılır; simülasyonda motor geleceği gerçekte olduğundan fazla bilmez.
+- **Hourly choice:** at the start of every hour, among candidate angles (follow the sun, backtrack, light knee point, match light) the one with the highest *TL + λ × grain contribution* score is chosen.
+- **λ (the shadow price of light):** re-derived every night from the digital twin's end-of-season yield projection. If the crop is behind its target, λ rises and the panel leaves light; if it is ahead, λ falls and the panel returns to producing electricity.
+- **Digital twin:** the field between the panels is split into 8 strips, the light and temperature of every strip are computed separately, and the crop grows one WOFOST step each day. The engine asks the twin: "with this share of light, what is the end-of-season yield?"
+- **Heat constraint and fallbacks:** on a hot day the panel shades the crop. If the twin or a forecast is missing, the engine does not switch off silently; it falls back to a simple rule and flags it in the data row.
+- **Forecast:** future weather comes from Open-Meteo's archived forecasts, so in simulation the engine does not know the future better than it would in reality.
 
 <p align="center">
-  <img src="assets/screenshots/analysis.webp" alt="Analiz: yedi senaryonun kıyası" width="49%">
-  <img src="assets/screenshots/simulation-report.webp" alt="Satış öncesi simülasyon raporu" width="49%">
+  <img src="assets/screenshots/analysis.webp" alt="Analysis: comparison of the seven scenarios" width="49%">
+  <img src="assets/screenshots/simulation-report.webp" alt="Pre-sales simulation report" width="49%">
 </p>
 
-## Sonuçlar ve doğrulama
+## Results and validation
 
-Antalya'da temsili tarla (3,37 MWp örnek kurulum, kışlık buğday, 2005–2023 gerçek saatlik hava), 18 sezon, dört yöntem aynı koşullarda:
+A representative field in Antalya (3.37 MWp example installation, winter wheat, real hourly weather 2005–2023), 18 seasons, four methods under identical conditions:
 
-| Yöntem | Elektrik (MWh/yıl) | Ürün verimi (18 sezon medyanı) |
+| Method | Electricity (MWh/year) | Crop yield (median of 18 seasons) |
 |---|---|---|
-| Akıllı Agri-PV | 6.145 | %91,9 |
-| Geleneksel Agri-PV | 5.633 | %92,0 |
-| Güneş takipli panel + bitki | 6.792 | %73,1 |
-| Sabit panel + bitki | 6.005 | %63,4 |
+| Smart Agri-PV | 6,145 | 91.9% |
+| Conventional Agri-PV | 5,633 | 92.0% |
+| Sun-tracking panel + crop | 6,792 | 73.1% |
+| Fixed panel + crop | 6,005 | 63.4% |
 
-Akıllı motor, aynı ürün veriminde geleneksel Agri-PV'ye göre **%9,1 daha fazla elektrik** üretti ve 18 sezonun hepsinde bitki hedefini tuttu. *Bunlar simülasyon sonuçlarıdır, saha ölçümü değildir.*
+At the same crop yield, the smart engine produced **9.1% more electricity** than conventional Agri-PV and met the crop target in all 18 seasons. *These are simulation results, not field measurements.*
 
-- **PVGIS kıyası:** sabit panelin yıllık üretimi Avrupa Komisyonu'nun PVGIS hesabından %1,8 sapıyor (testte kabul sınırı %5).
-- **Kärrbo tekrar testi:** yayımlanmış bir Agri-PV deneyi (Tekie ve ark.) modelle yeniden üretildi.
-- **Karakterizasyon testi:** motorun tam çıktısı kayıtla bit düzeyinde karşılaştırılır; yeniden düzenleme davranışı fark edilmeden değiştiremez. Davranış bilerek değişirse kayıt nedeniyle birlikte yenilenir.
-- **Denetim alanı:** modelin pvfactors gibi bağımsız araçlarla kıyaslandığı, sapmaların kayda geçtiği iç bir sayfa. Bulunan sapmalar (örneğin takipli panelde ön yüz ışınımı) ayarlanarak gizlenmedi, sınırlar bölümünde duruyor.
+- **PVGIS comparison:** the annual yield of a fixed panel deviates by 1.8% from the European Commission's PVGIS calculation (acceptance limit in the test: 5%).
+- **Kärrbo replication:** a published Agri-PV experiment (Tekie et al.) is reproduced with the model.
+- **Characterization test:** the engine's full output is compared with a recording bit for bit; a refactor cannot change behaviour unnoticed. If behaviour is changed on purpose, the recording is renewed together with the reason.
+- **Audit area:** an internal page where the model is compared with independent tools such as pvfactors and deviations are recorded. Deviations that were found (for example front-side irradiance of the tracking panel) were not tuned away; they are listed under limits.
 
-## Teknoloji
+## Technology
 
-| Katman | Kullanılanlar |
+| Layer | Used |
 |---|---|
-| Fizik ve bitki motoru | Python, FastAPI, Pydantic v2, pvlib, PCSE (WOFOST), SciPy, NumPy, Pandas |
-| Sunucu | Node.js (ESM), Express, Socket.io, Zod, JWT (httpOnly çerez) |
-| Arayüz | React 18, Vite, Zustand, React Router, Recharts, Tailwind |
-| Veri | Open-Meteo, PVGIS, NASA POWER, EPİAŞ Şeffaflık Platformu |
-| Test | pytest, `node --test`, Vitest; golden ve karakterizasyon kayıtları |
+| Physics and crop engine | Python, FastAPI, Pydantic v2, pvlib, PCSE (WOFOST), SciPy, NumPy, Pandas |
+| Server | Node.js (ESM), Express, Socket.io, Zod, JWT (httpOnly cookie) |
+| Interface | React 18, Vite, Zustand, React Router, Recharts, Tailwind |
+| Data | Open-Meteo, PVGIS, NASA POWER, EPİAŞ Transparency Platform |
+| Tests | pytest, `node --test`, Vitest; golden and characterization recordings |
 
-Ölçek: yaklaşık 48 bin satır kod (testler dahil), **1.200'ü aşkın otomatik test**, 480'den fazla commit.
+Scale: about 48 thousand lines of code (tests included), **over 1,200 automated tests**, more than 480 commits.
 
-## Dürüst sınırlar
+## Code samples
 
-Bu bir araştırma ve geliştirme projesidir; sahada çalışan bir ürün değildir.
+The [`code-samples/`](code-samples/) folder holds a few small pieces from the private repository: a runnable **safety interlock** (hail, wind, data loss, with a strict Pydantic schema and 9 behaviour tests), the **characterization (golden) test** and two React components. The core of the decision engine is not part of them.
 
-- Sonuçlar simülasyondur. Bitki parametrelerinin çoğu literatürden gelir, yerel olarak **kalibre edilmemiştir**; panel altı sıcaklık modeli saha ölçümüyle doğrulanmamıştır.
-- Hava verisi model ve uydu verisidir, saha sensörü değildir.
-- Takipli panelin ön yüz ışınımı pvfactors'a göre yaklaşık %18 düşük çıkıyor; sebebi (dağınık ışınım modeli) bilinir ve kayıtlıdır.
-- Türkiye'de agrivoltaik için bir bitki koruma eşiği yoktur; hedefler Fransa, Japonya ve DIN SPEC 91434 gibi dış kaynaklardan alınmıştır.
+## Honest limits
 
-## Bu projeden neler öğrendim
+This is a research and development project, not a product running in the field.
 
-- Fizik modellerini bir yazılım sözleşmesine bağlamak: durumsuz servis, tek kaynaklı şema, çoğaltılabilir koşu.
-- "Doğru görünen" sayıyı kanıtlamak: bağımsız referanslarla kıyas, golden ve karakterizasyon testleri, sapmayı gizlemek yerine kaydetmek.
-- Karar mantığını açıklanabilir tutmak: her açı kararı bir gerekçeyle ve alternatifleriyle birlikte kaydedilir.
-- Sınırları bilerek ürün geliştirmek: neyin ölçüldüğünü, neyin varsayıldığını ayrı tutmak.
+- The results are simulations. Most crop parameters come from literature and are **not calibrated locally**; the temperature model under the panels is not validated against field measurements.
+- The weather data is model and satellite data, not field sensors.
+- The front-side irradiance of the tracking panel comes out about 18% lower than pvfactors; the cause (the diffuse-light model) is known and recorded.
+- Türkiye has no crop-protection threshold for agrivoltaics; the targets are taken from external sources such as France, Japan and DIN SPEC 91434.
 
-## Site hakkında
+## What I learned from this project
 
-Tanıtım sitesi derleme adımı olmayan statik bir sayfadır (HTML, CSS, GSAP, Lenis); GitHub Pages'te `main` dalından yayınlanır. Site geliştirme notları: [`docs/site-notlari.md`](docs/site-notlari.md).
+- Binding physical models to a software contract: a stateless service, a single-source schema, reproducible runs.
+- Proving that a number that "looks right" is right: comparison with independent references, golden and characterization tests, recording a deviation instead of hiding it.
+- Keeping decision logic explainable: every angle decision is recorded with a reason and its alternatives.
+- Building a product while knowing its limits: keeping what was measured and what was assumed strictly apart.
 
-Veri atfı: Open-Meteo (CC BY 4.0), PVGIS (Avrupa Komisyonu JRC), NASA POWER, EPİAŞ Şeffaflık Platformu, Natural Earth (kamu malı). Anılan kuruluş ve projelerle ortaklık ya da onay ilişkisi yoktur.
+## About the site
+
+The project site is a static page with no build step (HTML, CSS, GSAP, Lenis), available in three languages (TR, EN, DE; the language follows the browser and can be changed in the menu). It is published on GitHub Pages from the `main` branch. Site development notes: [`docs/site-notlari.md`](docs/site-notlari.md) (Turkish).
+
+Data attribution: Open-Meteo (CC BY 4.0), PVGIS (European Commission JRC), NASA POWER, EPİAŞ Transparency Platform, Natural Earth (public domain). There is no partnership or endorsement with the organisations and projects mentioned.
