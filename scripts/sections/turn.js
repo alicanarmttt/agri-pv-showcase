@@ -81,19 +81,27 @@ function render(scene, p, states) {
   states.crop.classList.toggle("is-on", p >= 0.5);
 }
 
-export function init({ gsap, reduced }) {
+let scene;
+let states;
+
+// GSAP'tan bağımsız: sahne kurulur ve son hâli (ışık bırak) çizilir.
+export function prepare() {
   const section = document.querySelector("#s4");
-  const stage = section.querySelector(".turn__stage");
-  const scene = buildScene(section.querySelector(".turn__svg"));
-  const states = {
+  scene = buildScene(section.querySelector(".turn__svg"));
+  states = {
     sun: section.querySelector(".turn__state--sun"),
     crop: section.querySelector(".turn__state--crop"),
   };
+  render(scene, 1, states);
+}
+
+export function init({ gsap, reduced }) {
+  const section = document.querySelector("#s4");
+  const stage = section.querySelector(".turn__stage");
   const texts = section.querySelectorAll("[data-anim]");
 
   if (reduced) {
     gsap.set(texts, { autoAlpha: 1 });
-    render(scene, 1, states);
     return;
   }
 

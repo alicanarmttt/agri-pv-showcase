@@ -13,12 +13,18 @@ function setCountry(map, code, on) {
   map.querySelector(`#c-${code}`)?.classList.toggle("is-on", on);
 }
 
-export async function init({ gsap, ScrollTrigger, reduced }) {
+// GSAP'tan bağımsız: harita yüklenir; animasyon olmazsa bile dört ülke işaretli görünür.
+export async function prepare() {
+  const holder = document.querySelector("#s3 .europe__map");
+  await loadMap(holder);
+  document.querySelectorAll("#s3 .rule-card").forEach((card) => setCountry(holder, card.dataset.country, true));
+}
+
+export function init({ gsap, ScrollTrigger, reduced }) {
   const section = document.querySelector("#s3");
   const holder = section.querySelector(".europe__map");
   const cards = [...section.querySelectorAll(".rule-card")];
   const texts = section.querySelectorAll("[data-anim]");
-  await loadMap(holder);
 
   if (reduced) {
     show(gsap, texts);
@@ -29,6 +35,7 @@ export async function init({ gsap, ScrollTrigger, reduced }) {
     return;
   }
 
+  cards.forEach((card) => setCountry(holder, card.dataset.country, false));
   texts.forEach((el) =>
     gsap.from(el, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } }),
   );
@@ -52,5 +59,4 @@ export async function init({ gsap, ScrollTrigger, reduced }) {
     stagger: { each: 0.008, from: "random" },
     scrollTrigger: { trigger: holder, start: "top 80%" },
   });
-  ScrollTrigger.refresh();
 }

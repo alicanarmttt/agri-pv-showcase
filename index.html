@@ -260,7 +260,7 @@
             <li class="q q--sun"><b>Işık</b> Gökyüzü bugün ve yarın ne verecek?</li>
             <li class="q q--panel"><b>Fiyat</b> Elektrik hangi saatte daha değerli?</li>
           </ul>
-          <div class="triangle__now" aria-live="polite">
+          <div class="triangle__now">
             <div class="triangle__clock"><span class="triangle__hour">06:00</span><span class="triangle__mode">Takip</span></div>
             <p class="triangle__reason">Güneş alçakta, gölge bitkiye zarar vermiyor. Elektrik üret.</p>
             <div class="triangle__ticks" aria-hidden="true"></div>
@@ -349,7 +349,12 @@
           <figure class="proof__chart">
             <figcaption class="proof__caption">
               <span>Yıllık enerji ve dane oranı</span>
-              <ul class="proof__legend"></ul>
+              <ul class="proof__legend">
+                <li><i style="background:#3f7a2e"></i>Akıllı Agri-PV</li>
+                <li><i style="background:#6b3e8f"></i>Geleneksel Agri-PV</li>
+                <li><i style="background:#158fd0"></i>Takipli panel + bitki</li>
+                <li><i style="background:#e08a3c"></i>Sabit panel + bitki</li>
+              </ul>
             </figcaption>
             <div class="proof__plot">
               <svg class="proof__svg" viewBox="0 0 760 470" role="img" aria-label="Dört stratejinin yıllık enerjisi ve dane oranı; ayrıntı aşağıdaki tabloda"></svg>
@@ -359,7 +364,12 @@
               <summary>Tabloyu göster</summary>
               <table>
                 <thead><tr><th>Strateji</th><th>Enerji (MWh/yıl)</th><th>Enerji değeri (milyon TL/yıl)</th><th>Dane oranı, medyan</th><th>18 sezon aralığı</th></tr></thead>
-                <tbody></tbody>
+                <tbody>
+                  <tr><td>Akıllı Agri-PV</td><td>6.145</td><td>10,30</td><td>%91,9</td><td>%88,5 – %95,9</td></tr>
+                  <tr><td>Geleneksel Agri-PV (DLIT)</td><td>5.633</td><td>9,93</td><td>%92,0</td><td>%89,6 – %95,8</td></tr>
+                  <tr><td>Güneş takipli panel + bitki</td><td>6.792</td><td>10,96</td><td>%73,1</td><td>%70,6 – %76,6</td></tr>
+                  <tr><td>Sabit panel + bitki</td><td>6.005</td><td>9,69</td><td>%63,4</td><td>%55,1 – %70,5</td></tr>
+                </tbody>
               </table>
             </details>
           </figure>
@@ -398,7 +408,7 @@
           </div>
           <a class="btn btn--primary" href="./assets/ornekler/ornek-simulasyon-raporu.pdf" target="_blank" rel="noopener">Örnek raporu aç (PDF) <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
-        <div class="gallery__viewport">
+        <div class="gallery__viewport" tabindex="0" aria-label="Ürün ekranları, yana kaydırılabilir">
           <ul class="gallery__track">
             <li class="shot">
               <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Canlı Tarla</span></div><img src="./assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı: tarla haritası, panel açısı, hava ve üretim" loading="lazy" width="1600" height="1000"></div>

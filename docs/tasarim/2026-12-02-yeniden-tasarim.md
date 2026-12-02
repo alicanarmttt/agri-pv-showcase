@@ -236,7 +236,7 @@ Eski `styles.css` ve `app.js` yeni yapıya taşınır; `CONTACT` nesnesi korunur
 - Logo kullanıcıdan; yer ayrılır, saydam sürüm sonra gelir.
 - Renk paletinde logo renklerine önem verilir.
 - Fotoğrafları kullanıcı üretir; her biri tek 16:9, mobil kırpma koddan.
-- İletişim: e-posta alicanarmtt@gmail.com, LinkedIn https://www.linkedin.com/in/alicanarmut/. GitHub README bağlantısı
+- İletişim: e-posta kullanıcının adresi (`scripts/contact.js`), LinkedIn https://www.linkedin.com/in/alicanarmut/. GitHub README bağlantısı
   kullanıcı ayrı README'yi oluşturunca eklenir; o zamana kadar bağlantı gizli kalır.
 - Dış görüş (Gemini) kabul edildi: sabitleme yalnızca 6 ve 9'da; 4. bölüm saatsiz hızlı geçiş; F2 iki ayrı fotoğraf + `clip-path`;
   uygulama üç parça hâlinde (aşağıda §14).

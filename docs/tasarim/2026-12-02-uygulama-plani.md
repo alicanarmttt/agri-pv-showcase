@@ -68,8 +68,8 @@ Bölüm modülü sözleşmesi: `export function init({ gsap, ScrollTrigger, redu
 - [ ] `tokens.css`: tasarım belgesi §5 renkleri (`--sun`, `--panel`, `--leaf`, `--ink`, `--ink-2`, `--paper`, `--muted`), başlık ölçeği.
 - [ ] `index.html`: menü (logo, Nasıl çalışır, Karar motoru, Kanıt, Ürün, Demo talep et) + 10 boş `<section id="s1">…` + alt bilgi.
 - [ ] `main.js`: `html.js` sınıfı, Lenis ↔ ScrollTrigger bağlantısı, `reduced`/`mobile` tespiti, modül yükleyici, `document.fonts.ready` sonrası `refresh()`.
-- [ ] `contact.js`: `CONTACT = { emailUser: "alicanarmtt", emailDomain: "gmail.com", linkedin: "https://www.linkedin.com/in/alicanarmut/", github: "" }`; boş bağlantı gizlenir.
-- [ ] Doğrula (Playwright, 1440×900 ve 390×844): konsol hatası 0; menü görünür; yatay taşma yok; kaynakta `alicanarmtt@gmail.com` düz metni yok.
+- [ ] `contact.js`: `CONTACT = { emailUser, emailDomain (kullanıcının adresi, parçalı), linkedin: "https://www.linkedin.com/in/alicanarmut/", github: "" }`; boş bağlantı gizlenir.
+- [ ] Doğrula (Playwright, 1440×900 ve 390×844): konsol hatası 0; menü görünür; yatay taşma yok; kaynakta e-posta düz metni yok.
 - [ ] Commit: `feat: yeni iskelet (tokenlar, yazi tipleri, GSAP + Lenis, menu, iletisim)`.
 
 ### Task 2: Bölüm 1–3

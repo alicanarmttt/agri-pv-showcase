@@ -62,10 +62,13 @@ function setupNavTheme(ScrollTrigger) {
   const nav = document.querySelector(".nav");
   if (!nav) return;
   document.querySelectorAll("[data-nav]").forEach((section) => {
+    // Sabitlenen bölümde bitiş, sabitlemenin bitişi + bölüm boyudur (pin boşluğu yeniden hesapta geçici sıfırlanır);
+    // yoksa geri kaydırmada menü teması erken değişir.
+    const pinned = ScrollTrigger.getAll().find((t) => t.pin === section);
     ScrollTrigger.create({
       trigger: section,
       start: "top top+=36",
-      end: "bottom top+=36",
+      end: pinned ? () => pinned.end + section.offsetHeight - 36 : "bottom top+=36",
       onToggle: (self) => {
         if (self.isActive) nav.classList.toggle("is-light", section.dataset.nav === "light");
       },
@@ -78,10 +81,25 @@ function setupNavTheme(ScrollTrigger) {
   });
 }
 
-async function initSections(ctx) {
+// Her bölüm modülünü yükler; varsa prepare() GSAP'tan bağımsız olarak içeriği kurar (harita, grafik, sahne).
+// Böylece kütüphane yüklenemese de sayfa eksiksiz okunur.
+async function loadSections() {
+  const loaded = [];
   for (const name of SECTION_MODULES) {
     try {
       const mod = await import(`./sections/${name}.js`);
+      if (mod.prepare) await mod.prepare({ reduced, mobile });
+      loaded.push([name, mod]);
+    } catch (err) {
+      console.warn(`[bölüm] ${name} hazırlanamadı`, err);
+    }
+  }
+  return loaded;
+}
+
+async function initSections(loaded, ctx) {
+  for (const [name, mod] of loaded) {
+    try {
       await mod.init(ctx);
     } catch (err) {
       console.warn(`[bölüm] ${name} başlatılamadı`, err);
@@ -92,9 +110,42 @@ async function initSections(ctx) {
   }
 }
 
+// Sayfa yenilenince tarayıcının kendi konum geri yüklemesi pin boşluklarından önce çalışıp yanlış bölüme düşer.
+// Bunun yerine son bölüm saklanır ve sahneler kurulduktan sonra oraya gidilir.
+const SECTION_KEY = "apv-section";
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("pagehide", () => {
+  const mid = window.innerHeight / 2;
+  const current = [...document.querySelectorAll("main > section, .pin-spacer > section")].find((sec) => {
+    const box = (sec.parentElement.classList.contains("pin-spacer") ? sec.parentElement : sec).getBoundingClientRect();
+    return box.top <= mid && box.bottom > mid;
+  });
+  try {
+    if (current) sessionStorage.setItem(SECTION_KEY, current.id);
+  } catch {
+    /* gizli sekme vb. */
+  }
+});
+
+function restorePosition(lenis) {
+  let id = location.hash.slice(1);
+  try {
+    id = id || sessionStorage.getItem(SECTION_KEY) || "";
+  } catch {
+    /* yoksay */
+  }
+  const target = id && document.getElementById(id);
+  if (!target || id === "s1") return;
+  const box = target.parentElement.classList.contains("pin-spacer") ? target.parentElement : target;
+  const y = box.getBoundingClientRect().top + window.scrollY;
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+  else window.scrollTo(0, y);
+}
+
 async function main() {
   setupContact();
   loadPhotos();
+  const loaded = await loadSections();
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) {
     revealAll();
@@ -103,11 +154,12 @@ async function main() {
   gsap.registerPlugin(ScrollTrigger);
   const lenis = setupSmoothScroll(gsap, ScrollTrigger);
   setupAnchors(lenis);
-  await initSections({ gsap, ScrollTrigger, reduced, mobile });
+  await initSections(loaded, { gsap, ScrollTrigger, reduced, mobile });
   // Menü tetikleyicileri sabitlenen sahnelerden sonra kurulur; böylece pin boşluğunu hesaba katar.
   setupNavTheme(ScrollTrigger);
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
+  restorePosition(lenis);
   // Modüller kendi öğelerine GSAP autoAlpha ile satır içi visibility yazar; dokunulmamış olanları aç.
   document.querySelectorAll("[data-anim]").forEach((el) => {
     if (!el.style.visibility) el.style.visibility = "visible";

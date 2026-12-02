@@ -61,25 +61,25 @@ function drawPoints(svg, tip) {
   });
 }
 
-function fillLegendAndTable(section) {
-  section.querySelector(".proof__legend").innerHTML = DATA.map((d) => `<li><i style="background:${d.color}"></i>${d.short}</li>`).join("");
-  section.querySelector(".proof__table tbody").innerHTML = DATA.map(
-    (d) => `<tr><td>${d.name}</td><td>${fmt(d.mwh)}</td><td>${fmt(d.tl, 2)}</td><td>%${fmt(d.med, 1)}</td><td>%${fmt(d.lo, 1)} – %${fmt(d.hi, 1)}</td></tr>`,
-  ).join("");
-}
-
 function setCounter(node, v) {
   const d = Number(node.dataset.decimals || 0);
   node.textContent = `${node.dataset.prefix || ""}${fmt(v, d)}${node.dataset.suffix || ""}`;
 }
 
+let marks;
+
+// GSAP'tan bağımsız: grafik çizilir (lejant ve tablo index.html'de statik). Dar ekranda tablo açık gelir.
+export function prepare({ mobile }) {
+  const section = document.querySelector("#s8");
+  const svg = section.querySelector(".proof__svg");
+  drawAxes(svg);
+  marks = drawPoints(svg, section.querySelector(".proof__tip"));
+  if (mobile && window.matchMedia("(max-width: 640px)").matches) section.querySelector(".proof__table").open = true;
+}
+
 export function init({ gsap, reduced }) {
   const section = document.querySelector("#s8");
   const svg = section.querySelector(".proof__svg");
-  const tip = section.querySelector(".proof__tip");
-  fillLegendAndTable(section);
-  drawAxes(svg);
-  const marks = drawPoints(svg, tip);
   const counters = [...section.querySelectorAll("[data-count]")];
   const texts = section.querySelectorAll("[data-anim]");
 

@@ -51,9 +51,16 @@ function renderSeason(section, p) {
   section.querySelector(".season__outputs").classList.toggle("is-on", p >= 0.98);
 }
 
-export function init({ gsap, ScrollTrigger, reduced }) {
+// GSAP'tan bağımsız: sahne çizilir, tüm katmanlar ve sezonun sonu görünür.
+export function prepare() {
   const section = document.querySelector("#s5");
   buildStage(section);
+  section.querySelectorAll(".twin-step").forEach((s) => setLayer(section, s.dataset.layer, true));
+  renderSeason(section, 1);
+}
+
+export function init({ gsap, ScrollTrigger, reduced }) {
+  const section = document.querySelector("#s5");
   const steps = [...section.querySelectorAll(".twin-step")];
   const texts = section.querySelectorAll("[data-anim]");
 
@@ -67,6 +74,7 @@ export function init({ gsap, ScrollTrigger, reduced }) {
     return;
   }
 
+  steps.forEach((s) => setLayer(section, s.dataset.layer, false));
   texts.forEach((t) =>
     gsap.from(t, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 85%" } }),
   );

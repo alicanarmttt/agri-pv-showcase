@@ -61,21 +61,29 @@ function makeRenderer(section, day) {
   };
 }
 
-export async function init({ gsap, reduced, mobile }) {
+let day;
+let render;
+
+// GSAP'tan bağımsız: veri yüklenir, öğle saati çizilir.
+export async function prepare() {
   const section = document.querySelector("#s6");
   const res = await fetch("./assets/data/karar-gunu.json");
   if (!res.ok) throw new Error(`karar günü yüklenemedi: ${res.status}`);
-  const day = await res.json();
-  const last = day.saatler.length - 1;
-  const render = makeRenderer(section, day);
-  const texts = section.querySelectorAll("[data-anim]");
+  day = await res.json();
+  render = makeRenderer(section, day);
   section.querySelector(".triangle__tag").textContent = day.temsili
     ? "Temsili gün · karar mantığını anlatır"
     : "Ürün çıktısı · 1 günlük simülasyon";
+  render(Math.max(0, day.saatler.findIndex((h) => h.saat === "12:00")));
+}
+
+export function init({ gsap, reduced, mobile }) {
+  const section = document.querySelector("#s6");
+  const last = day.saatler.length - 1;
+  const texts = section.querySelectorAll("[data-anim]");
 
   if (reduced) {
     gsap.set(texts, { autoAlpha: 1 });
-    render(Math.max(0, day.saatler.findIndex((h) => h.saat === "12:00")));
     return;
   }
 

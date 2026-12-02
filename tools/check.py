@@ -15,8 +15,8 @@ REQUIRED = [
 ]
 REMOVED = ["styles.css", "app.js"]
 SECTIONS = [f"s{i}" for i in range(1, 11)]
-PLAIN_EMAIL = "alicanarmtt@gmail.com"
-TEXT_GLOBS = ["index.html", "scripts/**/*.js", "styles/**/*.css"]
+PLAIN_EMAIL = "alicanarmtt" + "@" + "gmail.com"  # bu dosyada da düz yazılmaz
+TEXT_GLOBS = ["index.html", "scripts/**/*.js", "styles/**/*.css", "docs/**/*.md", "tools/*.py", "README.md", "assets/data/*.json"]
 
 
 def text_files():
@@ -54,6 +54,18 @@ def check_html(errors):
             errors.append(f"kırık yerel bağlantı: {ref}")
 
 
+def check_static_proof(errors):
+    """Kanıt tablosu JavaScript'siz de okunmalı: dört strateji satırı index.html'de durur."""
+    page = ROOT / "index.html"
+    if not page.is_file():
+        return
+    html = page.read_text(encoding="utf-8")
+    body = re.search(r'class="proof__table".*?<tbody>(.*?)</tbody>', html, re.S)
+    rows = len(re.findall(r"<tr>", body.group(1))) if body else 0
+    if rows != 4:
+        errors.append(f"kanıt tablosunda {rows} satır var, 4 olmalı (statik)")
+
+
 def check_css_urls(errors):
     for css in ROOT.glob("styles/**/*.css"):
         for ref in re.findall(r'url\(["\']?([^"\')]+)["\']?\)', css.read_text(encoding="utf-8")):
@@ -79,6 +91,7 @@ def main():
     check_files(errors)
     check_html(errors)
     check_css_urls(errors)
+    check_static_proof(errors)
     check_email(errors)
     for err in errors:
         print("HATA", err)
