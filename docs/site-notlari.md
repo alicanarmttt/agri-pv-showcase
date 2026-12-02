@@ -15,12 +15,14 @@ styles/base.css                Yazı tipleri, menü, düğmeler, ortak düzen, a
 styles/sections.css            Bölüm stilleri (s1 ... s10)
 scripts/main.js                Lenis + GSAP ScrollTrigger kurulumu, fotoğraf manifesti, menü teması, bölüm modülleri
 scripts/contact.js             İletişim bağlantıları (CONTACT nesnesi)
+scripts/i18n.js                Dil seçimi (tr, en, de), sözlük yükleme, metin yerleştirme, sayı biçimi, dil düğmesi
 scripts/sections/*.js          Bölüm başına animasyon (her biri init(ctx) dışa açar)
 vendor/                        GSAP 3, ScrollTrigger, Lenis (lisanslarıyla; dış CDN yok)
 assets/fonts/                  Manrope ve Inter (OFL, latin + latin-ext)
 assets/logo/                   Logo (logo.jpg kaynak), rozet ve sekme simgeleri
 assets/photos/                 Arka plan fotoğrafları (f1 ... f7) ve manifest.json
 assets/screenshots/            Ürünün çalışan sürümünden ekran görüntüleri (WebP)
+assets/i18n/{tr,en,de}.json     Çeviri sözlükleri (aynı anahtarlar; tr kaynaktır, HTML ile birebir)
 assets/data/europe.svg         Avrupa haritası (Natural Earth, kamu malı)
 assets/data/karar-gunu.json    Karar üçgeninin saat satırları (temsili gün, sahnede etiketli)
 assets/ornekler/*.pdf          Örnek rapor
@@ -38,6 +40,18 @@ python -m http.server 8080
 ```
 
 Ardından `http://localhost:8080` adresini açın. Değişiklikten sonra `python tools/check.py` 0 hata vermelidir.
+
+## Diller (TR, EN, DE)
+
+- Kaynak dil Türkçedir: `index.html` Türkçe yazılır, çevrilecek her öğe `data-i18n="anahtar"` (metin ya da satır içi HTML) ya da
+  `data-i18n-attr="öznitelik:anahtar"` (aria-label, alt) taşır. Betiklerin ürettiği metinler `js.*`, karar günü satırları `day.*`
+  anahtarlarındadır (`karar-gunu.json` Türkçe kalır, çeviri sözlükte).
+- Dil sırası: `?lang=` > kayıtlı seçim (`localStorage` `apv-lang`) > tarayıcı dili (tr, en, de) > en. Düğme seçimi saklar ve sayfayı
+  yeniler; animasyonlar çevrilmiş metinle baştan kurulur.
+- Metin değiştirirken: HTML'deki Türkçeyi ve `assets/i18n/tr.json` değerini birlikte güncelle, sonra `en.json` ve `de.json`.
+  `python tools/check.py` anahtar eşliğini, yer tutucu ve etiket uyumunu, tr sözlüğünün HTML ile aynılığını denetler.
+- Sayılar `scripts/i18n.js` içindeki `fmt` ile dile göre biçimlenir (tr 6.145,3 · en 6,145.3). Para birimi EN ve DE'de TRY yazılır.
+- Örnek rapor PDF'i Türkçedir; EN ve DE düğme metni bunu söyler. Ekran görüntüleri Türkçe arayüzü gösterir (galeri notu).
 
 ## Fotoğraf ekleme
 
