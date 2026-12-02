@@ -195,7 +195,7 @@ html.i18n-wait body { visibility: hidden; }
   .nav .btn--small { padding: .55rem .85rem; font-size: .8rem; }
 }
 
-@media (max-width: 360px) { .nav__brand span { display: none; } }
+@media (max-width: 520px) { .nav__brand span { display: none; } }
 
 /* Henüz bağlantısı olmayan (yakında) alt bilgi öğesi */
 .footer a.is-soon { cursor: default; }

@@ -1,7 +1,7 @@
 // İletişim bağlantıları. E-posta sayfa kaynağında düz metin geçmez; burada parçalardan birleştirilir.
 // Boş bırakılan bağlantı gizlenir; data-soon taşıyan (GitHub) ise 'yakında' olarak görünür.
 
-import { t } from "./i18n.js";
+import { t, lang } from "./i18n.js";
 
 export const CONTACT = {
   emailUser: "alicanarmtt",
@@ -11,10 +11,23 @@ export const CONTACT = {
   github: "https://github.com/alicanarmttt/agri-pv-showcase",
 };
 
+const GITHUB_BY_LANG = {
+  tr: `${CONTACT.github}/blob/main/README.tr.md`,
+  de: `${CONTACT.github}/blob/main/README.de.md`,
+  en: CONTACT.github,
+};
+
+function emailAddress() {
+  return `${CONTACT.emailUser}@${CONTACT.emailDomain}`;
+}
+
 function hrefFor(kind) {
   if (kind === "email") {
-    const address = `${CONTACT.emailUser}@${CONTACT.emailDomain}`;
-    return `mailto:${address}?subject=${encodeURIComponent(CONTACT.emailSubject)}`;
+    const subject = t("js.contact.subject", {}, CONTACT.emailSubject);
+    return `mailto:${emailAddress()}?subject=${encodeURIComponent(subject)}`;
+  }
+  if (kind === "github") {
+    return GITHUB_BY_LANG[lang] || CONTACT.github;
   }
   return CONTACT[kind] || "";
 }
@@ -37,5 +50,26 @@ export function setupContact() {
       a.target = "_blank";
       a.rel = "noopener";
     }
+  });
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    const label = btn.querySelector("span") || btn;
+    let timer;
+    btn.addEventListener("click", async () => {
+      const address = emailAddress();
+      const baseText = t("s10.copy", {}, "E-posta adresini kopyala");
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(address);
+        label.textContent = t("js.contact.copied", {}, "E-posta kopyalandı ✓");
+        btn.classList.add("is-copied");
+        timer = setTimeout(() => {
+          label.textContent = baseText;
+          btn.classList.remove("is-copied");
+        }, 2500);
+      } catch {
+        label.textContent = address;
+      }
+    });
   });
 }

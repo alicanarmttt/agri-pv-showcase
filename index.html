@@ -9,10 +9,16 @@
   <meta property="og:description" content="Bitkiyi, ışığı ve fiyatı birlikte okuyan Agri-PV karar motoru. Kurmadan önce görün.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://alicanarmttt.github.io/agri-pv-showcase/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://alicanarmttt.github.io/agri-pv-showcase/assets/og-card.jpg">
   <meta name="theme-color" content="#0e2a1c">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/favicon-32.png">
   <link rel="apple-touch-icon" href="./assets/logo/favicon-180.png">
   <link rel="preload" href="./assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/photos/f1.webp" as="image" type="image/webp" media="(min-width: 1024px)" fetchpriority="high">
   <link rel="preload" href="./assets/photos/f1-m.webp" as="image" type="image/webp" media="(max-width: 1023px)" fetchpriority="high">
   <link rel="stylesheet" href="./styles/tokens.css">
@@ -55,7 +61,7 @@
       <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
       <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
     </div>
-    <a data-i18n="header.btn" class="btn btn--primary btn--small" data-contact="email" href="#s10">Demo talep et</a>
+    <a data-i18n="header.btn" class="btn btn--primary btn--small" href="#s10">Demo talep et</a>
   </header>
 
   <main>
@@ -78,8 +84,8 @@
         <h1 data-i18n="s1.hero__title" class="hero__title" data-anim>Hem ekin,<br> hem <em>enerji.</em></h1>
         <p data-i18n="s1.hero__lead" class="hero__lead" data-anim>Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan karar motoru. Projenizin katma değerini kurmadan önce görün.</p>
         <div class="hero__actions" data-anim>
-          <a data-i18n="s1.btn" class="btn btn--primary" data-contact="email" href="#s10">Demo talep et <span class="arrow" aria-hidden="true">↗</span></a>
-          <a data-i18n="s1.btn.2" class="btn btn--ghost" href="#s2">Nasıl çalışır <span aria-hidden="true">↓</span></a>
+          <a data-i18n="s1.btn" class="btn btn--primary" href="#s10">Demo talep et <span class="arrow" aria-hidden="true">↓</span></a>
+          <a data-i18n="s1.btn.2" class="btn btn--ghost" href="#s7">Keşfet <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div data-i18n-attr="aria-label:s1.aria-label.ticker" class="ticker" aria-label="Güneş ve bitki simülasyonu, saatlik fiyat odaklı takip, kurulum öncesi gelir hesabı">
@@ -496,6 +502,10 @@
             <span class="btn__label" data-i18n="s10.btn.3">Proje detayları (GitHub) <span class="arrow" aria-hidden="true">↗</span></span>
           </a>
         </div>
+        <button type="button" class="closing__copy" data-copy-email data-anim>
+          <svg class="closing__copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="s10.copy">E-posta adresini kopyala</span>
+        </button>
       </div>
     </section>
   </main>
@@ -515,7 +525,7 @@
           <ul>
             <li><a data-i18n="footer.a" data-contact="email" href="#s10">E-posta</a></li>
             <li><a data-i18n="footer.a.2" data-contact="linkedin" href="#s10">LinkedIn</a></li>
-            <li><a data-i18n="footer.a.3" data-contact="github" data-soon href="#s10">Projenin teknik ayrıntıları (GitHub)</a></li>
+            <li><a data-i18n="footer.a.3" data-contact="github" href="#s10">Projenin teknik ayrıntıları (GitHub)</a></li>
           </ul>
         </div>
         <div>
