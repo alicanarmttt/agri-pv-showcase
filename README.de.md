@@ -8,6 +8,13 @@ Entscheidungsmotor und Simulationssoftware für **Agri-PV**-Systeme: Solarpaneel
 
 > Dieses Repository ist das Schaufenster des Projekts: Es enthält die Projektseite (Türkisch, Englisch, Deutsch), diese technische Zusammenfassung und einige ausgewählte [Codebeispiele](code-samples/). Der Quellcode des Produkts (Python-Motor, Node-Server, React-Oberfläche) und der Kern des intelligenten Entscheidungsmotors liegen in einem privaten Repository. Über Architektur und Code spreche ich gern im Gespräch.
 
+| Auf einen Blick | |
+|---|---|
+| **Meine Rolle** | Von Anfang bis Ende: Architektur, Simulationsmotor, Backend, Frontend, Tests |
+| **Stack** | Python (FastAPI, pvlib, PCSE/WOFOST) · Node.js · React |
+| **Status** | F&E. Simulation gegen PVGIS und einen veröffentlichten Versuch validiert; noch nicht im Feld erprobt |
+| **Umfang** | rund 48 Tausend Codezeilen · über 1.200 automatisierte Tests |
+
 <p align="center">
   <img src="assets/screenshots/live-field-light.webp" alt="Ansicht Live-Feld" width="49%">
   <img src="assets/screenshots/decision-engine.webp" alt="Ansicht Entscheidungsmotor: warum das Paneel in diesem Winkel steht" width="49%">
@@ -61,9 +68,9 @@ flowchart LR
 
 ## Der intelligente Entscheidungsmotor
 
-Die Priorität des Landwirts ist die Pflanze: Der Motor hält die Pflanze über einem Schutzziel (zum Beispiel 90 % des Ertrags eines Referenzfeldes ohne Paneele) und maximiert dabei den TL-Wert des Stroms.
+Die Priorität des Landwirts ist die Pflanze: Der Motor hält die Pflanze über einem Schutzziel (zum Beispiel 90 % des Ertrags eines Referenzfeldes ohne Paneele) und maximiert dabei den Wert des Stroms (in türkischen Lira).
 
-- **Stündliche Wahl:** Zu Beginn jeder Stunde wird unter den Kandidatenwinkeln (der Sonne folgen, Rückführung, Licht-Knickpunkt, Licht angleichen) derjenige mit dem höchsten Wert *TL + λ × Kornbeitrag* gewählt.
+- **Stündliche Wahl:** Zu Beginn jeder Stunde wird unter den Kandidatenwinkeln (der Sonne folgen, Rückführung, Licht-Knickpunkt, Licht angleichen) derjenige mit dem höchsten Wert *Stromwert + λ × Kornbeitrag* gewählt.
 - **λ (Schattenpreis des Lichts):** wird jede Nacht aus der Ertragsprojektion des digitalen Zwillings bis Saisonende neu abgeleitet. Liegt die Pflanze hinter ihrem Ziel, steigt λ und das Paneel lässt Licht durch; liegt sie davor, sinkt λ und das Paneel kehrt zur Stromerzeugung zurück.
 - **Digitaler Zwilling:** Das Feld zwischen den Paneelen wird in 8 Streifen geteilt, Licht und Temperatur jedes Streifens werden getrennt berechnet, und die Pflanze wächst jeden Tag um einen WOFOST-Schritt. Der Motor fragt den Zwilling: „Wie hoch ist der Ertrag am Saisonende mit diesem Lichtanteil?“
 - **Hitzebeschränkung und Rückfälle:** An heißen Tagen beschattet das Paneel die Pflanze. Fehlen Zwilling oder Vorhersage, schaltet der Motor nicht stillschweigend ab; er fällt auf eine einfache Regel zurück und markiert das in der Datenzeile.
@@ -119,10 +126,31 @@ Dies ist ein Forschungs- und Entwicklungsprojekt, kein Produkt im Feldeinsatz.
 
 ## Was ich aus diesem Projekt gelernt habe
 
-- Physikalische Modelle an einen Softwarevertrag zu binden: zustandsloser Dienst, Schema als einzige Quelle, reproduzierbare Läufe.
-- Zu beweisen, dass eine Zahl, die „richtig aussieht“, richtig ist: Vergleich mit unabhängigen Referenzen, Golden- und Charakterisierungstests, Abweichungen festhalten statt verbergen.
-- Entscheidungslogik erklärbar zu halten: Jede Winkelentscheidung wird mit Begründung und Alternativen aufgezeichnet.
-- Ein Produkt mit Wissen um seine Grenzen zu bauen: Gemessenes und Angenommenes strikt getrennt zu halten.
+**Schwere Simulation auf einem zustandslosen Python-Motor ausführen**
+- Python hält keinen Zustand und greift nicht auf das Netz zu: Der Zustand kommt mit der Anfrage. Derselbe Motor führt daher einen Live-Takt, einen Tag oder 18 Saisons mit identischem Code aus, und ein Test sichert die Gleichheit „Live-Schritte = Batch-Lauf“.
+- Eine mehrjährige intelligente Analyse besteht aus 18 voneinander unabhängigen Saisons, die ich auf Worker-Prozesse verteilt habe. Worker = min(physische Kerne, freier Speicher ÷ 0,6 GB, manuelle Obergrenze); jeder Worker setzt seine BLAS/OpenMP-Threads auf 1, damit die Prozesse nicht um Kerne konkurrieren. Auf einem Desktop mit 6 Kernen sank die intelligente Analyse von 49 auf 11,8 Minuten und die einfachere Strategie von 3,6 auf 0,8 Minuten (etwa 4,2-fach, nicht 6-fach, weil jede Saison bei voller Kernauslastung etwa 30 % langsamer läuft).
+- Ergebnisse werden unter einem Fingerabdruck aus Eingaben und Motorversion zwischengespeichert; eine identische Anfrage antwortet in unter 0,1 s. Lange Aufträge blockieren nicht: Der Server liefert eine Auftrags-ID, die Oberfläche fragt sie ab.
+- Der parallele Lauf deckte auch einen echten Fehler auf (die Reihenfolge von jährlichem Zurücksetzen und Wertabfrage). Da sequenzielle und parallele Ergebnisse exakt übereinstimmen müssen, machte der Test aus einer stillen Abweichung einen fehlschlagenden Test, den ich beheben konnte.
+
+**Strukturierte Ausgaben von LLMs erhalten und die Zahlen aus ihrer Hand halten**
+- Für den Berichtstext sende ich einen strukturierten Prompt (ein Faktenverzeichnis und ein Antwortschema) und erhalte strukturiertes JSON zurück. Das Modell darf nur Platzhalter wie `{{delta.revenue_pct}}` schreiben; die Zahlen setzt der Code ein. Ein Validator weist jede Ziffer außerhalb eines Platzhalters und jeden unbekannten Schlüssel zurück, und der Bericht fällt dann auf eine deterministische Vorlage zurück. In vier echten Aufrufen gab es null Zahlenfehler; die einzige gefundene Art falscher Behauptung (ein erfundener Szenarioname) wurde durch eine deterministische Namensprüfung geschlossen.
+- In einem früheren Versuch schlug ein kleines Modell bei der Wahl des Paneelmodus bei 41 °C „maximalen Ertrag“ vor. Deshalb wurde das LLM aus der Steuerung genommen: Winkel und Modi kommen nie von ihm, und bei abgeschaltetem LLM funktioniert das Produkt vollständig.
+
+**KI-gestützte Entwicklung nachhaltig machen**
+- Ich entwickle das Projekt mit KI-Coding-Assistenten, und diese Ordnung hält das verlässlich: eine versionierte `CLAUDE.md` (Invarianten, Token-Budget, wann anzuhalten und nachzufragen ist), Agenten mit getrennten Rollen (Programmierer, Testläufer, ein Prüfer für jeden Commit der Programmierer, vor großen Plänen ein F&E-Prüfer, für Physikfragen ein Ingenieur für erneuerbare Energien) und Agentenberichte, die vor der Verwendung verifiziert werden.
+- Ein maßgebliches Dokument „So funktioniert es“, ein datiertes Entwicklungsprotokoll sowie Golden- und Charakterisierungstests. Zusammen erlauben sie mir zu belegen, dass ein großes KI-gestütztes Refactoring das Verhalten bewahrt hat.
+
+**Eine Zahl belegen und ihre Grenze kennen**
+- Eine Zahl, die „richtig aussieht“, mit unabhängigen Referenzen vergleichen (PVGIS, ein veröffentlichter Versuch, pvfactors), Abweichungen festhalten statt verbergen und Gemessenes strikt von Angenommenem trennen (`verified: false`).
+
+## Wie es weitergeht
+
+Das sind die Ziele, für die das Projekt begonnen wurde, und zugleich seine Zukunft:
+
+- **Leistung:** Die intelligente Analyse über 18 Saisons dauert heute 11,8 Minuten. Profiling deutet auf etwa 8,5 Minuten mit leichteren Kopien des digitalen Zwillings, einem Cache für die Rückseiten-Einstrahlung und mehr Workern; nichts davon ist bisher umgesetzt.
+- **Eine Datenbank:** Läufe und verarbeitete Daten liegen heute in lokalen Dateien. Eine Datenbank (PostgreSQL) soll den Verlauf bewahren und Läufe über die Zeit vergleichbar und reproduzierbar machen.
+- **Ein gehostetes Backend:** das Backend auf einen Server verlegen, damit Demos und Projektpräsentationen ohne lokale Einrichtung laufen.
+- **F&E zu Modellen und Nachführung:** schnellere Pflanzen- und Wetterberechnungen und neue Sonnennachführungsstrategien (ein Tagesplan im Voraus nach Stundenpreisen, modellprädiktive Regelung, Auslegungsstudien zu Reihenabstand und Höhe), danach lokale Kalibrierung mit Feldmessungen.
 
 ## Zur Projektseite
 

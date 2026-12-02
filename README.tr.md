@@ -8,6 +8,13 @@ Aynı tarlada hem ürün hem elektrik üreten **Agri-PV** sistemleri için karar
 
 > Bu depo projenin vitrinidir: tanıtım sitesini (Türkçe, İngilizce, Almanca), bu teknik özeti ve seçilmiş [kod örneklerini](code-samples/) içerir. Ürünün kaynak kodu (Python motoru, Node sunucusu, React arayüzü) ve akıllı karar motorunun çekirdeği özel bir depoda tutulur; mimari ya da kod üzerine konuşmaktan memnuniyet duyarım.
 
+| Bir bakışta | |
+|---|---|
+| **Rolüm** | Baştan sona: mimari, simülasyon motoru, arka uç, ön yüz, testler |
+| **Teknoloji** | Python (FastAPI, pvlib, PCSE/WOFOST) · Node.js · React |
+| **Durum** | Ar-Ge. Simülasyon PVGIS ve yayımlanmış bir deneyle doğrulandı; sahada henüz denenmedi |
+| **Ölçek** | yaklaşık 48 bin satır kod · 1.200'ü aşkın otomatik test |
+
 <p align="center">
   <img src="assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı" width="49%">
   <img src="assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: panel neden bu açıda" width="49%">
@@ -114,14 +121,31 @@ Bu bir araştırma ve geliştirme projesidir; sahada çalışan bir ürün deği
 
 ## Bu projeden neler öğrendim
 
-- Fizik modellerini bir yazılım sözleşmesine bağlamak: durumsuz servis, tek kaynaklı şema, çoğaltılabilir koşu.
-- "Doğru görünen" sayıyı kanıtlamak: bağımsız referanslarla kıyas, golden ve karakterizasyon testleri, sapmayı gizlemek yerine kaydetmek.
-- Karar mantığını açıklanabilir tutmak: her açı kararı bir gerekçeyle ve alternatifleriyle birlikte kaydedilir.
-- Sınırları bilerek ürün geliştirmek: neyin ölçüldüğünü, neyin varsayıldığını ayrı tutmak.
+**Ağır simülasyonu durumsuz bir Python motorunda çalıştırmak**
+- Python durum tutmaz ve ağa çıkmaz: durum istekle gelir. Bu yüzden aynı motor canlı adımı, bir günü ya da 18 sezonu aynı kodla çalıştırır; "canlı adımlar = toplu koşu" eşitliği bir testle kilitlidir.
+- Çok yıllı akıllı analiz birbirinden bağımsız 18 sezondur; bunları işçi süreçlere böldüm. İşçi sayısı = min(fiziksel çekirdek, boş bellek ÷ 0,6 GB, elle sınır); süreçler çekirdekler için yarışmasın diye her işçide BLAS/OpenMP iş parçacığı 1'e sabitlenir. 6 çekirdekli masaüstünde akıllı analiz 49 dakikadan 11,8 dakikaya, sade strateji 3,6 dakikadan 0,8 dakikaya indi (yaklaşık 4,2 kat; 6 kat değil, çünkü tüm çekirdekler doluyken her sezon yaklaşık %30 yavaş koşuyor).
+- Sonuçlar girdi ve motor sürümünün parmak iziyle önbelleğe alınır; aynı istek 0,1 sn'nin altında döner. Uzun işler bloklamaz: sunucu bir iş kimliği döner, arayüz bunu yoklar.
+- Paralel koşu gerçek bir hatayı da açığa çıkardı (yıllık sıfırlama ile değer sorgusunun sırası). Sıralı ve paralel sonuçlar birebir aynı olmak zorunda olduğundan test, sessiz bir sapmayı düzeltebileceğim kırık bir teste çevirdi.
 
-## Kod örnekleri
+**LLM'lerden yapılandırılmış çıktı almak, sayıları onların elinden uzak tutmak**
+- Rapor anlatısında LLM'e olgu sözlüğü ve yanıt şeması içeren yapılandırılmış bir istem gönderiyorum, yapılandırılmış JSON alıyorum. Model yalnız `{{delta.revenue_pct}}` gibi yer tutucu yazabilir; sayıları kod doldurur. Yer tutucu dışındaki her rakamı ve bilinmeyen her anahtarı bir doğrulayıcı reddeder, rapor da deterministik şablona düşer. Dört gerçek çağrıda sayı hatası sıfırdı; bulduğum tek yanlış iddia türü (uydurma senaryo adı) deterministik bir ad kontrolüyle kapatıldı.
+- Daha önceki bir denemede küçük bir model panel modunu seçerken 41 °C'de "azami verim" önerdi. Bu yüzden LLM kontrolden çıkarıldı: açı ve mod hiçbir zaman ondan gelmez, LLM kapalıyken ürün eksiksiz çalışır.
 
-[`code-samples/`](code-samples/) klasörü özel depodan seçilmiş küçük parçalar içerir: çalıştırılabilir bir **güvenlik kilidi** (dolu, rüzgâr, veri kaybı; katı Pydantic şeması ve 9 davranış testiyle), **karakterizasyon (golden) testi** ve iki React bileşeni. Karar motorunun çekirdeği bunlara dahil değildir.
+**Yapay zekâ destekli geliştirmeyi sürdürülebilir kılmak**
+- Projeyi yapay zekâ kodlama asistanlarıyla geliştiriyorum; bunu güvenilir tutan düzen şu: sürümlü bir `CLAUDE.md` (değişmez kurallar, token bütçesi, ne zaman durup soracağı), ayrı rollere bölünmüş ajanlar (kodlayıcılar, test koşucu, her kodlayıcı commit'ini denetleyen bir denetçi, büyük planlardan önce bir Ar-Ge müdürü, fizik soruları için bir yenilenebilir enerji mühendisi) ve kullanılmadan önce doğrulanan ajan raporları.
+- Tek kaynak "sistem nasıl çalışır" belgesi, tarihli geliştirme günlüğü, golden ve karakterizasyon testleri. Bunlar birlikte, yapay zekâ destekli büyük bir yeniden düzenlemenin davranışı koruduğunu kanıtlamamı sağlıyor.
+
+**Sayıyı kanıtlamak, sınırı bilmek**
+- "Doğru görünen" sayıyı bağımsız referanslarla (PVGIS, yayımlanmış bir deney, pvfactors) karşılaştırmak, sapmayı gizlemek yerine kaydetmek, ölçülen ile varsayılanı ayrı tutmak (`verified: false`).
+
+## Sırada ne var
+
+Bunlar projenin kurulma amacı ve aynı zamanda geleceğidir:
+
+- **Performans:** 18 sezonluk akıllı analiz bugün 11,8 dakika sürüyor. Profil çıkarma, daha hafif dijital ikiz kopyaları, arka yüz ışınımı için bir önbellek ve daha fazla işçiyle yaklaşık 8,5 dakikayı gösteriyor; bunların hiçbiri henüz yapılmadı.
+- **Veri tabanı:** koşular ve işlenen veriler bugün yerel dosyalarda tutuluyor. Bir veri tabanı (PostgreSQL) geçmişi saklayacak, koşuları zaman içinde karşılaştırılabilir ve yeniden üretilebilir kılacak.
+- **Sunucuda çalışan arka uç:** demolar ve proje sunumları yerel kurulum gerektirmesin diye arka ucun bir sunucuya taşınması.
+- **Modeller ve takip üzerine Ar-Ge:** bitki ve hava hesaplarının hızlandırılması, yeni güneş takip stratejileri (saatlik fiyatla yürüyen gün öncesi çizelge, model öngörülü kontrol, sıra aralığı ve yüksekliği üzerinde tasarım taramaları) ve ardından saha ölçümleriyle yerel kalibrasyon.
 
 ## Site hakkında
 

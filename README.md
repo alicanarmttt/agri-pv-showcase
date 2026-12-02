@@ -8,6 +8,13 @@ A decision engine and simulation software for **Agri-PV** systems: solar panels 
 
 > This repository is the project's showcase: it holds the project site (Turkish, English, German), this technical summary and a few selected [code samples](code-samples/). The product's source code (Python engine, Node server, React interface) and the core of the smart decision engine live in a private repository. I am happy to walk through the architecture or the code in a conversation.
 
+| At a glance | |
+|---|---|
+| **My role** | End to end: architecture, simulation engine, backend, frontend, tests |
+| **Stack** | Python (FastAPI, pvlib, PCSE/WOFOST) · Node.js · React |
+| **Status** | R&D. Simulation validated against PVGIS and a published experiment; not yet field-tested |
+| **Scale** | about 48k lines of code · over 1,200 automated tests |
+
 <p align="center">
   <img src="assets/screenshots/live-field-light.webp" alt="Live Field screen" width="49%">
   <img src="assets/screenshots/decision-engine.webp" alt="Decision Engine screen: why the panel is at this angle" width="49%">
@@ -61,9 +68,9 @@ flowchart LR
 
 ## The smart decision engine
 
-The farmer's priority is the crop: the engine keeps the crop above a protection target (for example 90% of the yield of a reference field without panels) while maximising the TL value of the electricity.
+The farmer's priority is the crop: the engine keeps the crop above a protection target (for example 90% of the yield of a reference field without panels) while maximising the value of the electricity (in Turkish lira).
 
-- **Hourly choice:** at the start of every hour, among candidate angles (follow the sun, backtrack, light knee point, match light) the one with the highest *TL + λ × grain contribution* score is chosen.
+- **Hourly choice:** at the start of every hour, among candidate angles (follow the sun, backtrack, light knee point, match light) the one with the highest *electricity value + λ × grain contribution* score is chosen.
 - **λ (the shadow price of light):** re-derived every night from the digital twin's end-of-season yield projection. If the crop is behind its target, λ rises and the panel leaves light; if it is ahead, λ falls and the panel returns to producing electricity.
 - **Digital twin:** the field between the panels is split into 8 strips, the light and temperature of every strip are computed separately, and the crop grows one WOFOST step each day. The engine asks the twin: "with this share of light, what is the end-of-season yield?"
 - **Heat constraint and fallbacks:** on a hot day the panel shades the crop. If the twin or a forecast is missing, the engine does not switch off silently; it falls back to a simple rule and flags it in the data row.
@@ -117,12 +124,33 @@ This is a research and development project, not a product running in the field.
 - The front-side irradiance of the tracking panel comes out about 18% lower than pvfactors; the cause (the diffuse-light model) is known and recorded.
 - Türkiye has no crop-protection threshold for agrivoltaics; the targets are taken from external sources such as France, Japan and DIN SPEC 91434.
 
-## What I learned from this project
+## What this project taught me
 
-- Binding physical models to a software contract: a stateless service, a single-source schema, reproducible runs.
-- Proving that a number that "looks right" is right: comparison with independent references, golden and characterization tests, recording a deviation instead of hiding it.
-- Keeping decision logic explainable: every angle decision is recorded with a reason and its alternatives.
-- Building a product while knowing its limits: keeping what was measured and what was assumed strictly apart.
+**Running heavy simulation on a stateless Python engine**
+- Python keeps no state and makes no network calls: state travels with the request. The same engine therefore runs a live tick, one day or 18 seasons with identical code, and a test locks the equality "live steps = batch run".
+- A multi-year smart analysis is 18 independent seasons, so I split them across worker processes. Workers = min(physical cores, free memory ÷ 0.6 GB, manual override), and every worker pins its BLAS/OpenMP threads to 1 so the processes do not fight over cores. On a 6-core desktop the smart analysis dropped from 49 minutes to 11.8 minutes and the simpler strategy from 3.6 to 0.8 minutes (about 4.2×, not 6×, because each season runs roughly 30% slower when all cores are busy).
+- Results are cached under a fingerprint of the inputs and the engine version, so an identical request returns in under 0.1 s. Long jobs do not block: the server returns a job id and the interface polls it.
+- Parallel runs also exposed a real bug (the order of a yearly reset and a value query). Because sequential and parallel results must match exactly, the test turned a silent drift into a failing test that I could fix.
+
+**Getting structured output from LLMs, and keeping the numbers out of their hands**
+- For the report narrative I send a structured prompt (a dictionary of facts and a response schema) and get structured JSON back. The model may only write placeholders such as `{{delta.revenue_pct}}`; code fills in the numbers. A validator rejects any digit outside a placeholder and any unknown key, and the report then falls back to a deterministic template. In four live calls the number errors were zero; the one kind of false claim I found (an invented scenario name) was closed with a deterministic name check.
+- In an earlier experiment a small model asked to pick the panel mode proposed "maximum yield" at 41 °C. So the LLM was taken out of control: angles and modes never come from it, and with the LLM switched off the product works completely.
+
+**Making AI-assisted development sustainable**
+- I develop the project with AI coding assistants, and this is the setup that keeps that reliable: a versioned `CLAUDE.md` (invariants, token budget, when to stop and ask), agents with separate roles (coders, a test runner, a reviewer that checks every coder commit, an R&D reviewer before big plans, a renewable-energy engineer for physics questions), and agent reports that are verified before they are used.
+- One source-of-truth "how it works" document, a dated development log, and golden and characterization tests. Together they let me prove that a large AI-assisted refactor preserved behaviour.
+
+**Proving a number and knowing its limit**
+- Comparing a number that "looks right" with independent references (PVGIS, a published experiment, pvfactors), recording a deviation instead of hiding it, and keeping what was measured apart from what was assumed (`verified: false`).
+
+## What comes next
+
+These are the goals the project was started for, and they are also its future:
+
+- **Performance:** the 18-season smart analysis takes 11.8 minutes today. Profiling points to about 8.5 minutes with lighter digital-twin copies, a cache for rear-side irradiance and more workers; none of this is implemented yet.
+- **A database:** runs and processed data are kept as local files today. A database (PostgreSQL) will keep history, make runs comparable and reproducible over time.
+- **A hosted backend:** moving the backend to a server so that demos and presentations run without a local setup.
+- **R&D on the models and on tracking:** faster crop and weather calculations, and new sun-tracking strategies (a day-ahead schedule driven by hourly prices, model-predictive control, design sweeps over row spacing and height), followed by local calibration against field measurements.
 
 ## About the site
 
