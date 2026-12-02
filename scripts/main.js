@@ -20,16 +20,31 @@ async function loadPhotos() {
     if (!res.ok) return;
     const { photos = [] } = await res.json();
     const available = new Set(photos);
-    document.querySelectorAll(".photo[data-photo]").forEach((el) => {
+    const load = (el) => {
       const id = el.dataset.photo;
       const name = mobile && available.has(`${id}-m`) ? `${id}-m` : id;
       if (!available.has(name)) return;
       const img = new Image();
+      // Tam adres: CSS değişkenindeki göreli url() stil dosyasının klasörüne göre çözülür (styles/), sayfaya göre değil.
+      const src = new URL(`./assets/photos/${name}.webp`, document.baseURI).href;
       img.onload = () => {
-        el.style.setProperty("--photo-url", `url("./assets/photos/${name}.webp")`);
+        el.style.setProperty("--photo-url", `url("${src}")`);
         el.classList.add("is-loaded");
       };
-      img.src = `./assets/photos/${name}.webp`;
+      img.src = src;
+    };
+    // Açılış fotoğrafı hemen; diğerleri bölüm ekrana bir ekran boyu yaklaşınca yüklenir.
+    const lazy = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        lazy.unobserve(e.target);
+        load(e.target);
+      }),
+      { rootMargin: "150% 0px" },
+    );
+    document.querySelectorAll(".photo[data-photo]").forEach((el) => {
+      if (el.closest("#s1")) load(el);
+      else lazy.observe(el);
     });
   } catch {
     /* manifest okunamazsa yer tutucular kalır */

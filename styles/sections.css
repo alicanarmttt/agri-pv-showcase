@@ -428,3 +428,21 @@
   .proof__pt .range, .proof__pt .cap { stroke-width: 4; }
   .proof__tip { min-width: 0; width: 70%; left: 50% !important; }
 }
+
+/* ---------- Gerçek fotoğraf yüklendiğinde yer tutucu çizimlerinin uyumu ---------- */
+/* s1: fotoğrafın kendi güneşi var; çizili güneş, yay ve ızgara gizlenir. */
+.hero__media:has(.photo.is-loaded) .hero__overlay { display: none; }
+/* s2: F6'nın ufku F2 ile aynı yüksekliğe getirilir (F2 ≈ %60, F6 ≈ %47 → ölçek 130 %, üstten %5). */
+.split__right .photo.is-loaded { background-size: auto 130%; background-position: 50% 5%; }
+/* s4: gerçek fotoğraf tam sahne; şematik kesit sağ altta cam bir veri kartına çekilir (ikinci güneş ve panel üst üste binmez). */
+.turn__stage:has(.photo.is-loaded) .turn__svg {
+  inset: auto 1.4rem 1.4rem auto; width: min(44%, 520px); height: auto; aspect-ratio: 2 / 1;
+  border-radius: 16px; background: rgba(14, 42, 28, .55); border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 16px 40px rgba(8, 28, 18, .3);
+}
+@media (max-width: 640px) {
+  .turn__stage:has(.photo.is-loaded) .turn__svg { left: 1rem; right: 1rem; bottom: 1rem; width: auto; }
+}
+/* s5: fotoğraftaki sıralar dikey; çizili sıralar gizlenir, sekiz şerit dikey ve yarı saydam veri katmanı olur. */
+.twin__stage:has(.photo.is-loaded) .twin__rows { display: none; }
+.twin__stage:has(.photo.is-loaded) .twin__strips { transform: rotate(90deg); transform-origin: 420px 400px; opacity: .35; }
