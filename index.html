@@ -212,21 +212,25 @@
             <span class="twin-step__no">01</span>
             <h3>Konum</h3>
             <p>Tarlanın sınırı uydudan çizilir, panel sıraları otomatik yerleşir. Komşu sıraların birbirine gölgesi de hesaba girer.</p>
+            <span class="src-tag">Güneşin konumu ve panel hesabı: <b>pvlib</b></span>
           </li>
           <li class="twin-step" data-layer="hava">
             <span class="twin-step__no">02</span>
             <h3>Hava</h3>
             <p>Saat saat güneş ışığı, sıcaklık, rüzgâr ve yağış. Geçmiş yılların gerçek havası ya da yarının tahmini.</p>
+            <span class="src-tag">Veri: <b>Open-Meteo</b> · <b>PVGIS</b> · <b>NASA POWER</b></span>
           </li>
           <li class="twin-step" data-layer="fiyat">
             <span class="twin-step__no">03</span>
             <h3>Fiyat</h3>
             <p>Elektrik piyasasının saatlik fiyatı. Hangi saatte üretilen elektriğin daha çok kazandırdığı belli.</p>
+            <span class="src-tag">Veri: <b>EPİAŞ</b> Şeffaflık Platformu</span>
           </li>
           <li class="twin-step" data-layer="bitki">
             <span class="twin-step__no">04</span>
             <h3>Bitki</h3>
             <p>Bilimsel bir bitki büyüme modeli, ürünü her gün bir adım büyütür. Panellerin arasındaki tarla sekiz şeride ayrılır; her şeridin aldığı ışık ve sıcaklık ayrı hesaplanır.</p>
+            <span class="src-tag">Model: <b>WOFOST</b> (Wageningen Üniversitesi), <b>PCSE</b> kütüphanesiyle</span>
           </li>
         </ol>
       </div>
@@ -235,6 +239,7 @@
         <div class="season__head">
           <h3 class="season__title" data-anim>Bir sezon, tek kaydırmada.</h3>
           <p class="season__sub" data-anim>Ekimden hasada her gün aynı kararlarla yaşanır. Sonuç kurulmadan önce masada olur.</p>
+          <span class="src-tag">Bitkinin gelişimi, her gün <b>WOFOST</b> modeliyle hesaplanır</span>
         </div>
         <div class="season__track">
           <div class="season__line"><span class="season__fill"></span></div>
@@ -259,9 +264,9 @@
           <p class="eyebrow">Akıllı karar motoru</p>
           <h2 class="h2" data-anim>Her karar <span class="hl-leaf">üç soruya</span> cevap verir.</h2>
           <ul class="triangle__qs" data-anim>
-            <li class="q q--leaf"><b>Bitki</b> Bugün ne kadar ışığa ihtiyacı var?</li>
-            <li class="q q--sun"><b>Işık</b> Gökyüzü bugün ve yarın ne verecek?</li>
-            <li class="q q--panel"><b>Fiyat</b> Elektrik hangi saatte daha değerli?</li>
+            <li class="q q--leaf"><b>Bitki</b> <span>Bugün ne kadar ışığa ihtiyacı var?</span><em class="q__src">WOFOST</em></li>
+            <li class="q q--sun"><b>Işık</b> <span>Gökyüzü bugün ve yarın ne verecek?</span><em class="q__src">Open-Meteo</em></li>
+            <li class="q q--panel"><b>Fiyat</b> <span>Elektrik hangi saatte daha değerli?</span><em class="q__src">EPİAŞ</em></li>
           </ul>
           <div class="triangle__now">
             <div class="triangle__clock"><span class="triangle__hour">06:00</span><span class="triangle__mode">Takip</span></div>
@@ -484,18 +489,19 @@
           </ul>
         </div>
         <div>
-          <h3>Veri</h3>
+          <h3>Altyapı ve veri</h3>
           <ul>
-            <li>Open-Meteo (CC BY 4.0)</li>
-            <li>PVGIS, Avrupa Komisyonu JRC</li>
-            <li>NASA POWER</li>
-            <li>EPİAŞ Şeffaflık Platformu</li>
+            <li><a href="https://pvlib-python.readthedocs.io" target="_blank" rel="noopener">pvlib</a> · güneş ve panel hesabı (açık kaynak)</li>
+            <li><a href="https://pcse.readthedocs.io" target="_blank" rel="noopener">PCSE / WOFOST</a> · bitki büyüme modeli (Wageningen Üniversitesi)</li>
+            <li><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> hava verisi (CC BY 4.0)</li>
+            <li>PVGIS, Avrupa Komisyonu JRC · NASA POWER</li>
+            <li>EPİAŞ Şeffaflık Platformu · piyasa fiyatı</li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
         <span>Geliştiren: Alican Armut</span>
-        <span>Konum temsilidir. Sonuçlar simülasyondur, saha ölçümü değildir.</span>
+        <span>Konum temsilidir. Sonuçlar simülasyondur, saha ölçümü değildir. Anılan kuruluş ve projelerle ortaklık ya da onay ilişkisi yoktur; açık kaynak ve açık veri olarak kullanılırlar.</span>
       </div>
     </div>
   </footer>
