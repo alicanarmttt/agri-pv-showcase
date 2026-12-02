@@ -108,7 +108,9 @@ p { text-wrap: pretty; }
 .btn--ghost { color: currentColor; border-color: currentColor; background: transparent; }
 .btn--ghost:hover { background: rgba(255,255,255,.12); }
 .btn--small { padding: .6rem 1rem; font-size: .85rem; }
-.btn .arrow { transition: transform .25s var(--ease-out); }
+.btn__icon { width: 1.05em; height: 1.05em; flex: none; }
+.btn__label { display: inline-flex; align-items: center; gap: .45rem; }
+.btn .arrow { display: inline-block; transition: transform .25s var(--ease-out); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
 
 /* ---------- Bölüm düzeni ---------- */
