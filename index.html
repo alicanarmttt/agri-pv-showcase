@@ -164,7 +164,91 @@
         </div>
       </div>
     </section>
-    <section id="s5" class="section section--paper placeholder-section" data-nav="light" data-module="twin"><p class="eyebrow">Dijital ikiz</p></section>
+    <!-- 5. Dijital ikiz -->
+    <section id="s5" class="section section--white twin" data-nav="light" data-module="twin">
+      <div class="wrap twin__head">
+        <p class="eyebrow">Dijital ikiz</p>
+        <h2 class="h2" data-anim>Tarlanızın dijital ikizi. <span class="hl-leaf">Gerçek konum, gerçek hava, gerçek fiyat.</span></h2>
+      </div>
+      <div class="wrap twin__grid">
+        <div class="twin__stage-wrap">
+          <div class="twin__stage">
+            <div class="photo" data-photo="f4"></div>
+            <svg class="twin__svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g class="twin__layer" data-layer="bitki"><g class="twin__strips"></g></g>
+              <g class="twin__rows"></g>
+              <g class="twin__layer" data-layer="konum">
+                <path class="twin__field" d="M150 190 L640 150 L690 610 L190 660 Z" />
+                <g class="twin__pin" transform="translate(420 400)">
+                  <circle r="34" class="twin__pin-halo" />
+                  <path d="M0 -30 C 16 -30 26 -18 26 -4 C 26 14 0 34 0 34 C 0 34 -26 14 -26 -4 C -26 -18 -16 -30 0 -30 Z" class="twin__pin-body" />
+                  <circle r="9" cy="-5" fill="#fff" />
+                </g>
+              </g>
+            </svg>
+            <div class="twin__chip twin__layer" data-layer="konum">Temsili konum · Antalya</div>
+            <div class="twin__card twin__card--weather twin__layer" data-layer="hava">
+              <span class="twin__card-label">Saatlik ışınım</span>
+              <svg viewBox="0 0 200 70" aria-hidden="true"><path class="twin__curve" d="M0 66 C 50 66 60 6 100 6 C 140 6 150 66 200 66" /></svg>
+              <span class="twin__card-foot">06:00 · 12:00 · 18:00</span>
+            </div>
+            <div class="twin__card twin__card--price twin__layer" data-layer="fiyat">
+              <span class="twin__card-label">Saatlik elektrik fiyatı</span>
+              <div class="twin__bars" aria-hidden="true"></div>
+              <span class="twin__card-foot">Şematik gün · 24 saat</span>
+            </div>
+          </div>
+        </div>
+        <ol class="twin__steps">
+          <li class="twin-step" data-layer="konum">
+            <span class="twin-step__no">01</span>
+            <h3>Konum</h3>
+            <p>Tarlanın sınırı uydudan çizilir, panel sıraları otomatik yerleşir. Komşu sıraların birbirine gölgesi de hesaba girer.</p>
+          </li>
+          <li class="twin-step" data-layer="hava">
+            <span class="twin-step__no">02</span>
+            <h3>Hava</h3>
+            <p>Saatlik ışınım, sıcaklık, rüzgâr ve yağış. Geçmiş yılların gerçek havası ya da yarının tahmini.</p>
+          </li>
+          <li class="twin-step" data-layer="fiyat">
+            <span class="twin-step__no">03</span>
+            <h3>Fiyat</h3>
+            <p>Saatlik elektrik piyasa fiyatı. Hangi saatte üretilen elektriğin daha değerli olduğu belli.</p>
+          </li>
+          <li class="twin-step" data-layer="bitki">
+            <span class="twin-step__no">04</span>
+            <h3>Bitki</h3>
+            <p>Bilimsel WOFOST bitki modeli her gün bir adım büyür. Tarla sekiz şeride ayrılır; her şerit kendi ışığını ve sıcaklığını yaşar.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wrap season">
+        <div class="season__head">
+          <h3 class="season__title" data-anim>Bir sezon, tek kaydırmada.</h3>
+          <p class="season__sub" data-anim>Ekimden hasada her gün aynı kararlarla yaşanır. Sonuç kurulmadan önce masada olur.</p>
+        </div>
+        <div class="season__track">
+          <div class="season__line"><span class="season__fill"></span></div>
+          <ol class="season__stages">
+            <li data-at="0">Ekim</li>
+            <li data-at="0.25">Çıkış</li>
+            <li data-at="0.6">Çiçeklenme</li>
+            <li data-at="0.85">Olgunluk</li>
+            <li data-at="1">Hasat</li>
+          </ol>
+          <svg class="season__plant" viewBox="0 0 60 120" aria-hidden="true">
+            <path class="season__stem" d="M30 118 C 30 90 31 60 30 30" />
+            <path class="season__leaf" d="M30 92 C 18 84 12 74 10 62 C 22 66 28 76 30 92 Z" />
+            <path class="season__leaf" d="M30 76 C 42 68 48 58 50 46 C 38 50 32 60 30 76 Z" />
+            <ellipse class="season__ear" cx="30" cy="20" rx="7" ry="16" />
+          </svg>
+        </div>
+        <ul class="season__outputs">
+          <li>Enerji</li><li>Gelir</li><li>Dane oranı</li><li>Su dengesi</li>
+        </ul>
+      </div>
+    </section>
     <section id="s6" class="section section--dark placeholder-section" data-nav="dark" data-module="triangle"><p class="eyebrow">Karar üçgeni</p></section>
     <section id="s7" class="section section--paper placeholder-section" data-nav="light" data-module="worlds"><p class="eyebrow">İki dünya</p></section>
     <section id="s8" class="section section--paper placeholder-section" data-nav="light" data-module="proof"><p class="eyebrow">Kanıt</p></section>

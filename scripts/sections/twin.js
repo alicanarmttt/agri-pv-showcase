@@ -1,0 +1,92 @@
+// 5. Dijital ikiz: yandaki adımlar ekranın ortasından geçtikçe sahneye katman eklenir (konum, hava, fiyat, bitki).
+// Altında sezon şeridi: kaydırma ilerledikçe bitki ekimden hasada büyür. Sabitleme yok; sahne CSS sticky ile yanda durur.
+
+const NS = "http://www.w3.org/2000/svg";
+// Şematik saatlik fiyat profili (0–1, birimsiz): sahnede "Şematik gün" etiketiyle gösterilir, veri değildir.
+const PRICE_SHAPE = [0.55, 0.5, 0.46, 0.44, 0.45, 0.5, 0.62, 0.78, 0.74, 0.6, 0.48, 0.4, 0.38, 0.4, 0.46, 0.56, 0.7, 0.88, 1, 0.96, 0.86, 0.76, 0.66, 0.6];
+const FIELD = "M150 190 L640 150 L690 610 L190 660 Z";
+
+function svgEl(name, attrs) {
+  const node = document.createElementNS(NS, name);
+  Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+  return node;
+}
+
+function buildStage(section) {
+  const svg = section.querySelector(".twin__svg");
+  const defs = svg.insertBefore(svgEl("defs", {}), svg.firstChild);
+  const clip = defs.appendChild(svgEl("clipPath", { id: "twinField" }));
+  clip.appendChild(svgEl("path", { d: FIELD }));
+
+  const strips = section.querySelector(".twin__strips");
+  strips.setAttribute("clip-path", "url(#twinField)");
+  const greens = ["#7fb35a", "#9ccc6f", "#6fa14b", "#a9d47d", "#86b960", "#9fcd72", "#74a850", "#b2da87"];
+  greens.forEach((fill, i) => strips.appendChild(svgEl("rect", { x: 100, y: 150 + i * 64, width: 640, height: 40, fill, opacity: 0.8, transform: "rotate(-4.6 420 400)" })));
+
+  const rows = section.querySelector(".twin__rows");
+  rows.setAttribute("clip-path", "url(#twinField)");
+  for (let i = 0; i < 8; i += 1) {
+    rows.appendChild(svgEl("rect", { x: 100, y: 190 + i * 64, width: 640, height: 12, rx: 2, transform: "rotate(-4.6 420 400)" }));
+  }
+
+  const bars = section.querySelector(".twin__bars");
+  PRICE_SHAPE.forEach((v) => {
+    const bar = document.createElement("span");
+    bar.style.height = `${Math.round(v * 100)}%`;
+    bars.appendChild(bar);
+  });
+}
+
+function setLayer(section, name, on) {
+  section.querySelectorAll(`.twin__layer[data-layer="${name}"]`).forEach((n) => n.classList.toggle("is-on", on));
+}
+
+function renderSeason(section, p) {
+  section.querySelector(".season__fill").style.transform = `scaleX(${p})`;
+  section.querySelectorAll(".season__stages li").forEach((li) => li.classList.toggle("is-on", p >= Number(li.dataset.at) - 0.001));
+  const plant = section.querySelector(".season__plant");
+  plant.style.setProperty("--grow", (0.22 + 0.78 * Math.min(p / 0.85, 1)).toFixed(3));
+  plant.classList.toggle("is-ripe", p >= 0.85);
+  plant.style.left = `${(p * 100).toFixed(2)}%`;
+  section.querySelector(".season__outputs").classList.toggle("is-on", p >= 0.98);
+}
+
+export function init({ gsap, ScrollTrigger, reduced }) {
+  const section = document.querySelector("#s5");
+  buildStage(section);
+  const steps = [...section.querySelectorAll(".twin-step")];
+  const texts = section.querySelectorAll("[data-anim]");
+
+  if (reduced) {
+    gsap.set(texts, { autoAlpha: 1 });
+    steps.forEach((s) => {
+      s.classList.add("is-active");
+      setLayer(section, s.dataset.layer, true);
+    });
+    renderSeason(section, 1);
+    return;
+  }
+
+  texts.forEach((t) =>
+    gsap.from(t, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 85%" } }),
+  );
+  steps.forEach((step) => {
+    ScrollTrigger.create({
+      trigger: step,
+      start: "top 62%",
+      end: "bottom 38%",
+      onToggle: (self) => step.classList.toggle("is-active", self.isActive),
+      onEnter: () => setLayer(section, step.dataset.layer, true),
+      onLeaveBack: () => setLayer(section, step.dataset.layer, false),
+    });
+  });
+
+  const season = { p: 0 };
+  renderSeason(section, 0);
+  gsap.to(season, {
+    p: 1,
+    ease: "none",
+    onUpdate: () => renderSeason(section, season.p),
+    scrollTrigger: { trigger: section.querySelector(".season__track"), start: "top 85%", end: "bottom 40%", scrub: 0.6 },
+  });
+}

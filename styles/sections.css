@@ -153,3 +153,85 @@
 .turn__state--sun.is-on { background: var(--panel); border-color: var(--panel); color: var(--white); }
 .turn__state--crop.is-on { background: var(--leaf-deep); border-color: var(--leaf-deep); color: var(--white); }
 @media (max-width: 640px) { .turn__stage { height: 58vh; } .turn__state { font-size: .75rem; } }
+
+/* ---------- s5 Dijital ikiz ---------- */
+.twin__head .h2 { margin: 1.4rem 0 0; max-width: 20ch; }
+.twin__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); align-items: start; }
+.twin__stage-wrap { position: sticky; top: calc(var(--nav-h) + 3vh); }
+.twin__stage { position: relative; aspect-ratio: 1 / 1; max-height: 78vh; border-radius: var(--radius-lg); overflow: hidden; background: var(--forest-2); }
+.twin__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.twin__rows rect { fill: var(--panel); opacity: .9; }
+.twin__layer { opacity: 0; transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.twin__layer.is-on { opacity: 1; }
+.twin__field { fill: rgba(255, 255, 255, .06); stroke: var(--white); stroke-width: 3; stroke-dasharray: 10 8; }
+.twin__pin-halo { fill: rgba(255, 255, 255, .25); }
+.twin__pin-body { fill: var(--leaf-deep); stroke: var(--white); stroke-width: 3; }
+.twin__chip {
+  position: absolute; left: 1.2rem; top: 1.2rem; padding: .55rem .9rem; border-radius: 999px;
+  font: 600 .82rem/1 var(--font-body); color: var(--forest); background: rgba(255, 255, 255, .92);
+}
+.twin__card {
+  position: absolute; width: min(46%, 240px); padding: .9rem 1rem .8rem; border-radius: 16px;
+  background: rgba(255, 255, 255, .9); color: var(--ink); box-shadow: 0 10px 30px rgba(8, 28, 18, .18);
+  transform: translateY(10px);
+}
+.twin__card.is-on { transform: none; }
+.twin__card--weather { right: 1.2rem; top: 1.2rem; }
+.twin__card--price { left: 1.2rem; bottom: 1.2rem; }
+.twin__card-label { display: block; font: 600 .8rem/1.2 var(--font-body); }
+.twin__card-foot { display: block; margin-top: .45rem; font-size: .7rem; color: var(--muted); }
+.twin__card svg { width: 100%; height: 52px; margin-top: .5rem; overflow: visible; }
+.twin__curve { fill: rgba(21, 143, 208, .14); stroke: var(--panel); stroke-width: 3; }
+.twin__bars { display: flex; align-items: flex-end; gap: 2px; height: 52px; margin-top: .5rem; }
+.twin__bars span { flex: 1; border-radius: 2px 2px 0 0; background: var(--panel); opacity: .85; }
+
+.twin__steps { list-style: none; margin: 0; padding: 4vh 0 34vh; display: grid; gap: clamp(6rem, 22vh, 14rem); }
+.twin-step { opacity: .38; transition: opacity .5s var(--ease-out); }
+.twin-step.is-active { opacity: 1; }
+.twin-step__no { font: 700 .8rem/1 var(--font-body); letter-spacing: .12em; color: var(--leaf); }
+.twin-step h3 { margin: .7rem 0 .6rem; font-size: var(--fs-h3); }
+.twin-step p { color: #3a3d47; max-width: 38ch; font-size: 1.05rem; }
+
+.season { margin-top: clamp(4rem, 10vw, 8rem); }
+.season__title { font-size: var(--fs-h3); }
+.season__sub { margin-top: .6rem; color: var(--muted); max-width: 52ch; }
+.season__track { position: relative; margin-top: 3rem; padding-top: 210px; }
+.season__line { height: 6px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.season__fill { display: block; height: 100%; background: linear-gradient(90deg, var(--leaf), var(--leaf-deep)); transform-origin: left; transform: scaleX(0); }
+.season__stages { list-style: none; margin: 1rem 0 0; padding: 0; position: relative; height: 1.4rem; }
+.season__stages li {
+  position: absolute; transform: translateX(-50%); white-space: nowrap;
+  font: 600 .82rem/1 var(--font-body); color: var(--muted-light); transition: color .3s;
+}
+.season__stages li[data-at="0"] { left: 0; transform: none; }
+.season__stages li[data-at="0.25"] { left: 25%; }
+.season__stages li[data-at="0.6"] { left: 60%; }
+.season__stages li[data-at="0.85"] { left: 85%; }
+.season__stages li[data-at="1"] { left: 100%; transform: translateX(-100%); }
+.season__stages li.is-on { color: var(--leaf-deep); }
+.season__plant {
+  position: absolute; bottom: calc(6px + 2.4rem); width: 96px; height: 192px; margin-left: -48px;
+  transform-origin: 50% 100%; transform: scale(var(--grow, .22)); left: 0;
+}
+.season__stem { fill: none; stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; transition: stroke .5s; }
+.season__leaf { fill: var(--leaf-bright); transition: fill .5s; }
+.season__ear { fill: var(--leaf); transition: fill .5s; }
+.season__plant.is-ripe .season__stem { stroke: #b49a52; }
+.season__plant.is-ripe .season__leaf { fill: #c7b06a; }
+.season__plant.is-ripe .season__ear { fill: #c9a548; }
+.season__outputs { list-style: none; margin: 2.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.season__outputs li {
+  padding: .6rem 1rem; border-radius: 999px; font: 600 .85rem/1 var(--font-body);
+  color: var(--muted); background: var(--paper); border: 1px solid var(--line-light); transition: all .5s var(--ease-out);
+}
+.season__outputs.is-on li { color: var(--white); background: var(--leaf-deep); border-color: var(--leaf-deep); }
+.season__outputs.is-on li:nth-child(2) { background: var(--panel-deep); border-color: var(--panel-deep); }
+
+@media (max-width: 1023px) {
+  .twin__grid { grid-template-columns: 1fr; gap: 0; }
+  .twin__stage-wrap { top: var(--nav-h); z-index: 2; background: var(--white); margin: 0 calc(-1 * var(--gutter)); padding: .75rem var(--gutter); }
+  .twin__stage { aspect-ratio: 4 / 3; max-height: 46vh; margin: 0 auto; }
+  .twin__steps { padding-top: 2rem; gap: 30vh; }
+  .twin__card { width: 48%; padding: .6rem .7rem; }
+  .twin__card svg, .twin__bars { height: 34px; }
+}
