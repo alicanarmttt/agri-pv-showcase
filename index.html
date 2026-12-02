@@ -18,25 +18,44 @@
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/base.css">
   <link rel="stylesheet" href="./styles/sections.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    // Dil: ?lang= > kayıtlı seçim > tarayıcı dili (tr, en, de) > en. Ayrıntı: scripts/i18n.js
+    (function () {
+      var L = ["tr", "en", "de"], l = "", root = document.documentElement;
+      try { var m = location.search.match(/[?&]lang=(tr|en|de)/); l = m ? m[1] : (localStorage.getItem("apv-lang") || ""); } catch (e) {}
+      if (L.indexOf(l) < 0) {
+        var n = navigator.languages || [navigator.language || ""];
+        l = "en";
+        for (var i = 0; i < n.length; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (L.indexOf(c) >= 0) { l = c; break; } }
+      }
+      window.__lang = l; root.lang = l;
+      if (l !== "tr") { root.classList.add("i18n-wait"); setTimeout(function () { root.classList.remove("i18n-wait"); }, 4000); }
+      root.classList.add("js");
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#s1">İçeriğe geç</a>
+  <a data-i18n="p.skip-link" class="skip-link" href="#s1">İçeriğe geç</a>
 
-  <header class="nav" aria-label="Ana menü">
-    <a class="nav__brand" href="#s1" aria-label="Agri-PV Optimizer, başa dön">
+  <header data-i18n-attr="aria-label:header.aria-label.nav" class="nav" aria-label="Ana menü">
+    <a data-i18n-attr="aria-label:header.aria-label.nav__brand" class="nav__brand" href="#s1" aria-label="Agri-PV Optimizer, başa dön">
       <img class="nav__logo" src="./assets/logo/logo-badge.webp" alt="" width="38" height="38">
-      <span>Agri-PV Optimizer</span>
+      <span data-i18n="header.span">Agri-PV Optimizer</span>
     </a>
     <nav>
       <ul class="nav__links">
-        <li><a href="#s4">Nasıl çalışır</a></li>
-        <li><a href="#s6">Karar motoru</a></li>
-        <li><a href="#s8">Kanıt</a></li>
-        <li><a href="#s9">Ürün</a></li>
+        <li><a data-i18n="header.a" href="#s4">Nasıl çalışır</a></li>
+        <li><a data-i18n="header.a.2" href="#s6">Karar motoru</a></li>
+        <li><a data-i18n="header.a.3" href="#s8">Kanıt</a></li>
+        <li><a data-i18n="header.a.4" href="#s9">Ürün</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--small" data-contact="email" href="#s10">Demo talep et</a>
+    <div class="lang" role="group" aria-label="Dil" data-i18n-attr="aria-label:header.aria-label.lang">
+      <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+    </div>
+    <a data-i18n="header.btn" class="btn btn--primary btn--small" data-contact="email" href="#s10">Demo talep et</a>
   </header>
 
   <main>
@@ -55,20 +74,20 @@
         </svg>
       </div>
       <div class="hero__content wrap">
-        <p class="eyebrow eyebrow--on-photo" data-anim>Gelişmiş Agri-PV simülasyonu</p>
-        <h1 class="hero__title" data-anim>Hem ekin,<br> hem <em>enerji.</em></h1>
-        <p class="hero__lead" data-anim>Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan karar motoru. Projenizin katma değerini kurmadan önce görün.</p>
+        <p data-i18n="s1.eyebrow" class="eyebrow eyebrow--on-photo" data-anim>Gelişmiş Agri-PV simülasyonu</p>
+        <h1 data-i18n="s1.hero__title" class="hero__title" data-anim>Hem ekin,<br> hem <em>enerji.</em></h1>
+        <p data-i18n="s1.hero__lead" class="hero__lead" data-anim>Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan karar motoru. Projenizin katma değerini kurmadan önce görün.</p>
         <div class="hero__actions" data-anim>
-          <a class="btn btn--primary" data-contact="email" href="#s10">Demo talep et <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn btn--ghost" href="#s2">Nasıl çalışır <span aria-hidden="true">↓</span></a>
+          <a data-i18n="s1.btn" class="btn btn--primary" data-contact="email" href="#s10">Demo talep et <span class="arrow" aria-hidden="true">↗</span></a>
+          <a data-i18n="s1.btn.2" class="btn btn--ghost" href="#s2">Nasıl çalışır <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="ticker" aria-label="Aynı arazi, iki hasat, tek karar motoru">
+      <div data-i18n-attr="aria-label:s1.aria-label.ticker" class="ticker" aria-label="Aynı arazi, iki hasat, tek karar motoru">
         <div class="ticker__track" aria-hidden="true">
-          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
-          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
-          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
-          <span>Aynı arazi</span><i></i><span>İki hasat</span><i></i><span>Tek karar motoru</span><i></i>
+          <span data-i18n="s1.span">Aynı arazi</span><i></i><span data-i18n="s1.span.2">İki hasat</span><i></i><span data-i18n="s1.span.3">Tek karar motoru</span><i></i>
+          <span data-i18n="s1.span">Aynı arazi</span><i></i><span data-i18n="s1.span.2">İki hasat</span><i></i><span data-i18n="s1.span.3">Tek karar motoru</span><i></i>
+          <span data-i18n="s1.span">Aynı arazi</span><i></i><span data-i18n="s1.span.2">İki hasat</span><i></i><span data-i18n="s1.span.3">Tek karar motoru</span><i></i>
+          <span data-i18n="s1.span">Aynı arazi</span><i></i><span data-i18n="s1.span.2">İki hasat</span><i></i><span data-i18n="s1.span.3">Tek karar motoru</span><i></i>
         </div>
       </div>
     </section>
@@ -76,21 +95,21 @@
     <!-- İki dünya (açılıştan hemen sonra; kimlik s7 kalır, bağlantılar bozulmasın) -->
     <section id="s7" class="section section--paper worlds" data-nav="light" data-module="worlds">
       <div class="wrap">
-        <p class="eyebrow">Kapsam</p>
-        <h2 class="h2 worlds__title" data-anim>Aynı yazılım. <span class="hl-leaf">İki dünya.</span></h2>
-        <p class="lead" data-anim>Canlı olarak gelişen bitki modeliyle Agri-PV sistemlerinde takip stratejilerini yönetebilir, geleneksel sistemlerle de ayrıntılı simülasyonlar yapabilirsiniz.</p>
+        <p data-i18n="s7.eyebrow" class="eyebrow">Kapsam</p>
+        <h2 data-i18n="s7.h2" class="h2 worlds__title" data-anim>Aynı yazılım. <span class="hl-leaf">İki dünya.</span></h2>
+        <p data-i18n="s7.lead" class="lead" data-anim>Canlı olarak gelişen bitki modeliyle Agri-PV sistemlerinde takip stratejilerini yönetebilir, geleneksel sistemlerle de ayrıntılı simülasyonlar yapabilirsiniz.</p>
         <div class="worlds__cards">
           <article class="world world--agri">
             <div class="photo" data-photo="f5"></div>
             <div class="world__shade"></div>
             <div class="world__body">
-              <span class="world__kicker">Ürün + elektrik</span>
-              <h3>Yeni nesil Agri-PV</h3>
+              <span data-i18n="s7.world__kicker" class="world__kicker">Ürün + elektrik</span>
+              <h3 data-i18n="s7.h3">Yeni nesil Agri-PV</h3>
               <ul>
-                <li>Panelleri ürünün ihtiyacına göre yöneten akıllı karar motoru</li>
-                <li>Bugün kullanılan Agri-PV yöntemleriyle kıyas</li>
-                <li>Güneşi takip eden paneller altında tarım</li>
-                <li>Ürünün büyümesini ve panel altındaki sıcaklığı gün gün izleyen dijital ikiz</li>
+                <li data-i18n="s7.li">Panelleri ürünün ihtiyacına göre yöneten akıllı karar motoru</li>
+                <li data-i18n="s7.li.2">Bugün kullanılan Agri-PV yöntemleriyle kıyas</li>
+                <li data-i18n="s7.li.3">Güneşi takip eden paneller altında tarım</li>
+                <li data-i18n="s7.li.4">Ürünün büyümesini ve panel altındaki sıcaklığı gün gün izleyen dijital ikiz</li>
               </ul>
             </div>
           </article>
@@ -98,27 +117,27 @@
             <div class="photo" data-photo="f6"></div>
             <div class="world__shade"></div>
             <div class="world__body">
-              <span class="world__kicker">Sadece elektrik</span>
-              <h3>Klasik güneş santrali</h3>
+              <span data-i18n="s7.world__kicker.2" class="world__kicker">Sadece elektrik</span>
+              <h3 data-i18n="s7.h3.2">Klasik güneş santrali</h3>
               <ul>
-                <li>Sabit ya da güneşi takip eden paneller</li>
-                <li>Isınma, kirlenme, inverter ve çevredeki tepelerin gölgesi dahil gerçekçi üretim</li>
-                <li>Ortalama yıl ve kötü yıl için üretim ve gelir tahmini</li>
-                <li>Avrupa Komisyonu'nun PVGIS hesabıyla doğrulama</li>
+                <li data-i18n="s7.li.5">Sabit ya da güneşi takip eden paneller</li>
+                <li data-i18n="s7.li.6">Isınma, kirlenme, inverter ve çevredeki tepelerin gölgesi dahil gerçekçi üretim</li>
+                <li data-i18n="s7.li.7">Ortalama yıl ve kötü yıl için üretim ve gelir tahmini</li>
+                <li data-i18n="s7.li.8">Avrupa Komisyonu'nun PVGIS hesabıyla doğrulama</li>
               </ul>
             </div>
           </article>
         </div>
         <div class="worlds__scenarios">
-          <p class="worlds__scenarios-title">Yedi senaryo, aynı tarlada yan yana</p>
+          <p data-i18n="s7.worlds__scenarios-title" class="worlds__scenarios-title">Yedi senaryo, aynı tarlada yan yana</p>
           <ul class="pills">
-            <li class="pill pill--pv">Sabit panel</li>
-            <li class="pill pill--pv">Güneş takipli panel</li>
-            <li class="pill pill--agri">Sabit Agri-PV</li>
-            <li class="pill pill--agri">Güneş takipli panel + bitki</li>
-            <li class="pill pill--agri">Geleneksel Agri-PV</li>
-            <li class="pill pill--smart">Akıllı Agri-PV</li>
-            <li class="pill pill--field">Panelsiz tarla</li>
+            <li data-i18n="s7.pill" class="pill pill--pv">Sabit panel</li>
+            <li data-i18n="s7.pill.2" class="pill pill--pv">Güneş takipli panel</li>
+            <li data-i18n="s7.pill.3" class="pill pill--agri">Sabit Agri-PV</li>
+            <li data-i18n="s7.pill.4" class="pill pill--agri">Güneş takipli panel + bitki</li>
+            <li data-i18n="s7.pill.5" class="pill pill--agri">Geleneksel Agri-PV</li>
+            <li data-i18n="s7.pill.6" class="pill pill--smart">Akıllı Agri-PV</li>
+            <li data-i18n="s7.pill.7" class="pill pill--field">Panelsiz tarla</li>
           </ul>
         </div>
       </div>
@@ -126,20 +145,20 @@
     <!-- 2. Gerilim -->
     <section id="s2" class="section section--paper tension" data-nav="light" data-module="tension">
       <div class="wrap">
-        <p class="eyebrow">Sorun</p>
-        <p class="tension__text">Enerji ihtiyacı büyüyor, verimli tarım toprakları ise sınırlı. Avrupa bu dengeyi kurmak için tarlaları tarımdan koparmayan çözümlere geçiyor: halihazırda ekilen araziler artık <span class="tension__pill no-split"><span class="tension__pill-img"></span>hem ürün hem elektrik</span> üreten akıllı sahalara dönüşüyor.</p>
+        <p data-i18n="s2.eyebrow" class="eyebrow">Sorun</p>
+        <p data-i18n="s2.tension__text" class="tension__text">Enerji ihtiyacı büyüyor, verimli tarım toprakları ise sınırlı. Avrupa bu dengeyi kurmak için tarlaları tarımdan koparmayan çözümlere geçiyor: halihazırda ekilen araziler artık <span class="tension__pill no-split"><span class="tension__pill-img"></span>hem ürün hem elektrik</span> üreten akıllı sahalara dönüşüyor.</p>
       </div>
       <div class="wrap">
-        <div class="split" aria-label="Sadece tarım ve sadece güneş santrali, birleşerek panel altında süren tarıma dönüşür">
+        <div data-i18n-attr="aria-label:s2.aria-label.split" class="split" aria-label="Sadece tarım ve sadece güneş santrali, birleşerek panel altında süren tarıma dönüşür">
           <div class="split__layer split__under"><div class="photo" data-photo="f5"></div></div>
           <div class="split__layer split__left"><div class="photo" data-photo="f2"></div></div>
           <div class="split__layer split__right"><div class="photo" data-photo="f6"></div></div>
           <span class="split__seam" aria-hidden="true"></span>
-          <span class="split__tag split__tag--left">Sadece tarım</span>
-          <span class="split__tag split__tag--right">Sadece güneş santrali</span>
-          <span class="split__tag split__tag--final">İkisi birden: Agri-PV</span>
+          <span data-i18n="s2.split__tag" class="split__tag split__tag--left">Sadece tarım</span>
+          <span data-i18n="s2.split__tag.2" class="split__tag split__tag--right">Sadece güneş santrali</span>
+          <span data-i18n="s2.split__tag.3" class="split__tag split__tag--final">İkisi birden: Agri-PV</span>
         </div>
-        <p class="split__caption">Agri-PV'de paneller tarlanın üstüne yükseltilir; altında tarım sürer, üstünde elektrik üretilir.</p>
+        <p data-i18n="s2.split__caption" class="split__caption">Agri-PV'de paneller tarlanın üstüne yükseltilir; altında tarım sürer, üstünde elektrik üretilir.</p>
       </div>
     </section>
 
@@ -147,42 +166,42 @@
     <section id="s3" class="section section--white europe" data-nav="light" data-module="europe">
       <div class="wrap europe__grid">
         <div class="europe__text">
-          <p class="eyebrow">Avrupa</p>
-          <h2 class="h2" data-anim>Avrupa'nın mesajı net: <span class="hl-leaf">güneş tarlaya gelecekse, tarım sürecek.</span></h2>
-          <p class="lead" data-anim>Tarım arazisinde güneş enerjisinin önü, tarımı bırakmayan sistemlere açılıyor.</p>
+          <p data-i18n="s3.eyebrow" class="eyebrow">Avrupa</p>
+          <h2 data-i18n="s3.h2" class="h2" data-anim>Avrupa'nın mesajı net: <span class="hl-leaf">güneş tarlaya gelecekse, tarım sürecek.</span></h2>
+          <p data-i18n="s3.lead" class="lead" data-anim>Tarım arazisinde güneş enerjisinin önü, tarımı bırakmayan sistemlere açılıyor.</p>
           <ol class="europe__cards">
             <li class="rule-card" data-country="fr">
-              <span class="rule-card__country">Fransa</span>
-              <span class="rule-card__big">Önce tarım</span>
-              <p>Yasaya göre agrivoltaik tesis tarıma hizmet etmek zorunda. Tarlada kayda değer üretim ve çiftçiye kalıcı gelir sürmeli.</p>
-              <span class="rule-card__src">Enerji Yasası L. 314-36 (APER Yasası, 2023)</span>
+              <span data-i18n="s3.rule-card__country" class="rule-card__country">Fransa</span>
+              <span data-i18n="s3.rule-card__big" class="rule-card__big">Önce tarım</span>
+              <p data-i18n="s3.p">Yasaya göre agrivoltaik tesis tarıma hizmet etmek zorunda. Tarlada kayda değer üretim ve çiftçiye kalıcı gelir sürmeli.</p>
+              <span data-i18n="s3.rule-card__src" class="rule-card__src">Enerji Yasası L. 314-36 (APER Yasası, 2023)</span>
             </li>
             <li class="rule-card" data-country="de">
-              <span class="rule-card__country">Almanya</span>
-              <span class="rule-card__big">Ana kullanım tarım</span>
-              <p>Tarla üstündeki Agri-PV, yenilenebilir enerji yasasında ayrı bir tesis türü. Standart, arazinin ana kullanımının tarım olarak kalmasını şart koşuyor.</p>
-              <span class="rule-card__src">EEG 2023 § 37 · DIN SPEC 91434</span>
+              <span data-i18n="s3.rule-card__country.2" class="rule-card__country">Almanya</span>
+              <span data-i18n="s3.rule-card__big.2" class="rule-card__big">Ana kullanım tarım</span>
+              <p data-i18n="s3.p.2">Tarla üstündeki Agri-PV, yenilenebilir enerji yasasında ayrı bir tesis türü. Standart, arazinin ana kullanımının tarım olarak kalmasını şart koşuyor.</p>
+              <span data-i18n="s3.rule-card__src.2" class="rule-card__src">EEG 2023 § 37 · DIN SPEC 91434</span>
             </li>
             <li class="rule-card" data-country="it">
-              <span class="rule-card__country">İtalya</span>
-              <span class="rule-card__big">Devlet desteği</span>
-              <p>Tarımı sürdüren gelişmiş agrivoltaik tesisler, devlet tarifesinden ve kamu yatırım fonundan (PNRR) yararlanabiliyor.</p>
-              <span class="rule-card__src">Çevre ve Enerji Bakanlığı kılavuzu (2022) · DM 436/2023</span>
+              <span data-i18n="s3.rule-card__country.3" class="rule-card__country">İtalya</span>
+              <span data-i18n="s3.rule-card__big.3" class="rule-card__big">Devlet desteği</span>
+              <p data-i18n="s3.p.3">Tarımı sürdüren gelişmiş agrivoltaik tesisler, devlet tarifesinden ve kamu yatırım fonundan (PNRR) yararlanabiliyor.</p>
+              <span data-i18n="s3.rule-card__src.3" class="rule-card__src">Çevre ve Enerji Bakanlığı kılavuzu (2022) · DM 436/2023</span>
             </li>
             <li class="rule-card rule-card--open" data-country="tr">
-              <span class="rule-card__country">Türkiye</span>
-              <span class="rule-card__big">Tarım arazisi korunuyor</span>
-              <p>Güneş santrali yalnızca kuru ve verimi düşük tarım arazisinde kurulabiliyor. Tarımı bırakmadan elektrik üreten Agri-PV, aynı koruma amacını taşıyor.</p>
-              <span class="rule-card__src">Tarım Arazilerinin Korunması ve Kullanılması Hk. Yönetmelik, RG 04.04.2026, md. 7/7</span>
+              <span data-i18n="s3.rule-card__country.4" class="rule-card__country">Türkiye</span>
+              <span data-i18n="s3.rule-card__big.4" class="rule-card__big">Tarım arazisi korunuyor</span>
+              <p data-i18n="s3.p.4">Güneş santrali yalnızca kuru ve verimi düşük tarım arazisinde kurulabiliyor. Tarımı bırakmadan elektrik üreten Agri-PV, aynı koruma amacını taşıyor.</p>
+              <span data-i18n="s3.rule-card__src.4" class="rule-card__src">Tarım Arazilerinin Korunması ve Kullanılması Hk. Yönetmelik, RG 04.04.2026, md. 7/7</span>
             </li>
           </ol>
-          <p class="europe__close" data-anim>Geleceğin güneş santrali, tarlayı tarımdan koparmayan santral.</p>
+          <p data-i18n="s3.europe__close" class="europe__close" data-anim>Geleceğin güneş santrali, tarlayı tarımdan koparmayan santral.</p>
         </div>
         <div class="europe__map-wrap">
-          <div class="europe__map" data-src="./assets/data/europe.svg" role="img" aria-label="Avrupa haritası: Fransa, Almanya ve İtalya yeşil, Türkiye mavi kesik çizgili"></div>
+          <div data-i18n-attr="aria-label:s3.aria-label.europe__map" class="europe__map" data-src="./assets/data/europe.svg" role="img" aria-label="Avrupa haritası: Fransa, Almanya ve İtalya yeşil, Türkiye mavi kesik çizgili"></div>
           <ul class="europe__legend">
-            <li><i class="dot dot--rule"></i>Agri-PV kuralı ya da desteği var</li>
-            <li><i class="dot dot--open"></i>Tarım arazisi koruması</li>
+            <li data-i18n="s3.li"><i class="dot dot--rule"></i>Agri-PV kuralı ya da desteği var</li>
+            <li data-i18n="s3.li.2"><i class="dot dot--open"></i>Tarım arazisi koruması</li>
           </ul>
         </div>
       </div>
@@ -195,14 +214,14 @@
       </div>
       <div class="turn__inner">
         <div class="turn__head">
-          <p class="eyebrow eyebrow--on-photo">Dönüm noktası</p>
-          <h2 class="h2" data-anim>Panel artık yalnızca güneşi izlemiyor. <span class="hl-leaf">Bitkiyi de dinliyor.</span></h2>
-          <p class="turn__lead" data-anim>Gerektiğinde elektrikten biraz vazgeçer, bitkiye ışık bırakır. Ne zaman ve ne kadar, motor karar verir.</p>
+          <p data-i18n="s4.eyebrow" class="eyebrow eyebrow--on-photo">Dönüm noktası</p>
+          <h2 data-i18n="s4.h2" class="h2" data-anim>Panel artık yalnızca güneşi izlemiyor. <span class="hl-leaf">Bitkiyi de dinliyor.</span></h2>
+          <p data-i18n="s4.turn__lead" class="turn__lead" data-anim>Gerektiğinde elektrikten biraz vazgeçer, bitkiye ışık bırakır. Ne zaman ve ne kadar, motor karar verir.</p>
         </div>
         <div class="turn__card">
           <div class="turn__states" aria-hidden="true">
-            <span class="turn__state turn__state--sun is-on">Güneşe dik · en çok elektrik</span>
-            <span class="turn__state turn__state--crop">Işık bırak · tarım sürer</span>
+            <span data-i18n="s4.turn__state" class="turn__state turn__state--sun is-on">Güneşe dik · en çok elektrik</span>
+            <span data-i18n="s4.turn__state.2" class="turn__state turn__state--crop">Işık bırak · tarım sürer</span>
           </div>
       <svg class="turn__svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
@@ -224,9 +243,9 @@
     <!-- 5. Dijital ikiz -->
     <section id="s5" class="section section--white twin" data-nav="light" data-module="twin">
       <div class="wrap twin__head">
-        <p class="eyebrow">Dijital ikiz</p>
-        <h2 class="h2" data-anim>Tarlanızın dijital ikizi. <span class="hl-leaf">Gerçek konum, gerçek hava, gerçek fiyat.</span></h2>
-        <p class="lead twin__lead" data-anim>Dijital ikiz, tarlanızın bilgisayardaki birebir kopyasıdır. Gerçek hava ve gerçek fiyatla gün gün yaşar; kurulumdan önce bir sezonun nasıl geçeceğini gösterir.</p>
+        <p data-i18n="s5.eyebrow" class="eyebrow">Dijital ikiz</p>
+        <h2 data-i18n="s5.h2" class="h2" data-anim>Tarlanızın dijital ikizi. <span class="hl-leaf">Gerçek konum, gerçek hava, gerçek fiyat.</span></h2>
+        <p data-i18n="s5.lead" class="lead twin__lead" data-anim>Dijital ikiz, tarlanızın bilgisayardaki birebir kopyasıdır. Gerçek hava ve gerçek fiyatla gün gün yaşar; kurulumdan önce bir sezonun nasıl geçeceğini gösterir.</p>
       </div>
       <div class="wrap twin__grid">
         <div class="twin__stage-wrap">
@@ -244,66 +263,66 @@
                 </g>
               </g>
             </svg>
-            <div class="twin__chip twin__layer" data-layer="konum">Temsili konum · Antalya</div>
+            <div data-i18n="s5.twin__chip" class="twin__chip twin__layer" data-layer="konum">Temsili konum · Antalya</div>
             <div class="twin__card twin__card--weather twin__layer" data-layer="hava">
-              <span class="twin__card-label">Saatlik güneş ışığı</span>
+              <span data-i18n="s5.twin__card-label" class="twin__card-label">Saatlik güneş ışığı</span>
               <svg viewBox="0 0 200 70" aria-hidden="true"><path class="twin__curve" d="M0 66 C 50 66 60 6 100 6 C 140 6 150 66 200 66" /></svg>
               <span class="twin__card-foot">06:00 · 12:00 · 18:00</span>
             </div>
             <div class="twin__card twin__card--price twin__layer" data-layer="fiyat">
-              <span class="twin__card-label">Saatlik elektrik fiyatı</span>
+              <span data-i18n="s5.twin__card-label.2" class="twin__card-label">Saatlik elektrik fiyatı</span>
               <div class="twin__bars" aria-hidden="true"></div>
-              <span class="twin__card-foot">Şematik gün · 24 saat</span>
+              <span data-i18n="s5.twin__card-foot" class="twin__card-foot">Şematik gün · 24 saat</span>
             </div>
           </div>
         </div>
         <ol class="twin__steps">
           <li class="twin-step" data-layer="konum">
             <span class="twin-step__no">01</span>
-            <h3>Konum</h3>
-            <p>Tarlanın sınırı uydudan çizilir, panel sıraları otomatik yerleşir. Komşu sıraların birbirine gölgesi de hesaba girer.</p>
-            <span class="src-tag">Güneşin konumu ve panel hesabı: <b>pvlib</b></span>
+            <h3 data-i18n="s5.h3">Konum</h3>
+            <p data-i18n="s5.p">Tarlanın sınırı uydudan çizilir, panel sıraları otomatik yerleşir. Komşu sıraların birbirine gölgesi de hesaba girer.</p>
+            <span data-i18n="s5.src-tag" class="src-tag">Güneşin konumu ve panel hesabı: <b>pvlib</b></span>
           </li>
           <li class="twin-step" data-layer="hava">
             <span class="twin-step__no">02</span>
-            <h3>Hava</h3>
-            <p>Saat saat güneş ışığı, sıcaklık, rüzgâr ve yağış. Geçmiş yılların gerçek havası ya da yarının tahmini.</p>
-            <span class="src-tag">Veri: <b>Open-Meteo</b> · <b>PVGIS</b> · <b>NASA POWER</b></span>
+            <h3 data-i18n="s5.h3.2">Hava</h3>
+            <p data-i18n="s5.p.2">Saat saat güneş ışığı, sıcaklık, rüzgâr ve yağış. Geçmiş yılların gerçek havası ya da yarının tahmini.</p>
+            <span data-i18n="s5.src-tag.2" class="src-tag">Veri: <b>Open-Meteo</b> · <b>PVGIS</b> · <b>NASA POWER</b></span>
           </li>
           <li class="twin-step" data-layer="fiyat">
             <span class="twin-step__no">03</span>
-            <h3>Fiyat</h3>
-            <p>Elektrik piyasasının saatlik fiyatı. Hangi saatte üretilen elektriğin daha çok kazandırdığı belli.</p>
-            <span class="src-tag">Veri: <b>EPİAŞ</b> Şeffaflık Platformu</span>
+            <h3 data-i18n="s5.h3.3">Fiyat</h3>
+            <p data-i18n="s5.p.3">Elektrik piyasasının saatlik fiyatı. Hangi saatte üretilen elektriğin daha çok kazandırdığı belli.</p>
+            <span data-i18n="s5.src-tag.3" class="src-tag">Veri: <b>EPİAŞ</b> Şeffaflık Platformu</span>
           </li>
           <li class="twin-step" data-layer="bitki">
             <span class="twin-step__no">04</span>
-            <h3>Bitki</h3>
-            <p>Bilimsel bir bitki büyüme modeli, ürünü her gün bir adım büyütür. Panellerin arasındaki tarla sekiz şeride ayrılır; her şeridin aldığı ışık ve sıcaklık ayrı hesaplanır.</p>
-            <span class="src-tag">Model: <b>WOFOST</b> (Wageningen Üniversitesi), <b>PCSE</b> kütüphanesiyle</span>
+            <h3 data-i18n="s5.h3.4">Bitki</h3>
+            <p data-i18n="s5.p.4">Bilimsel bir bitki büyüme modeli, ürünü her gün bir adım büyütür. Panellerin arasındaki tarla sekiz şeride ayrılır; her şeridin aldığı ışık ve sıcaklık ayrı hesaplanır.</p>
+            <span data-i18n="s5.src-tag.4" class="src-tag">Model: <b>WOFOST</b> (Wageningen Üniversitesi), <b>PCSE</b> kütüphanesiyle</span>
           </li>
         </ol>
       </div>
 
       <div class="wrap season">
         <div class="season__head">
-          <h3 class="season__title" data-anim>Bir sezon, tek kaydırmada.</h3>
-          <p class="season__sub" data-anim>Ekimden hasada her gün aynı kararlarla yaşanır. Sonuç kurulmadan önce masada olur.</p>
-          <span class="src-tag">Bitkinin gelişimi, her gün <b>WOFOST</b> modeliyle hesaplanır</span>
+          <h3 data-i18n="s5.season__title" class="season__title" data-anim>Bir sezon, tek kaydırmada.</h3>
+          <p data-i18n="s5.season__sub" class="season__sub" data-anim>Ekimden hasada her gün aynı kararlarla yaşanır. Sonuç kurulmadan önce masada olur.</p>
+          <span data-i18n="s5.src-tag.5" class="src-tag">Bitkinin gelişimi, her gün <b>WOFOST</b> modeliyle hesaplanır</span>
         </div>
         <div class="season__track">
           <div class="season__line"><span class="season__fill"></span></div>
           <ol class="season__stages">
-            <li data-at="0">Ekim</li>
-            <li data-at="0.25">Çıkış</li>
-            <li data-at="0.6">Çiçeklenme</li>
-            <li data-at="0.85">Olgunluk</li>
-            <li data-at="1">Hasat</li>
+            <li data-i18n="s5.li" data-at="0">Ekim</li>
+            <li data-i18n="s5.li.2" data-at="0.25">Çıkış</li>
+            <li data-i18n="s5.li.3" data-at="0.6">Çiçeklenme</li>
+            <li data-i18n="s5.li.4" data-at="0.85">Olgunluk</li>
+            <li data-i18n="s5.li.5" data-at="1">Hasat</li>
           </ol>
           <div class="season__row" aria-hidden="true"></div>
         </div>
         <ul class="season__outputs">
-          <li>Elektrik</li><li>Gelir</li><li>Ürün verimi</li><li>Su</li>
+          <li data-i18n="s5.li.6">Elektrik</li><li data-i18n="s5.li.7">Gelir</li><li data-i18n="s5.li.8">Ürün verimi</li><li data-i18n="s5.li.9">Su</li>
         </ul>
       </div>
     </section>
@@ -311,67 +330,67 @@
     <section id="s6" class="section section--dark triangle" data-nav="dark" data-module="triangle">
       <div class="wrap triangle__inner">
         <div class="triangle__text">
-          <p class="eyebrow">Akıllı karar motoru</p>
-          <h2 class="h2" data-anim>Her karar <span class="hl-leaf">üç soruya</span> cevap verir.</h2>
+          <p data-i18n="s6.eyebrow" class="eyebrow">Akıllı karar motoru</p>
+          <h2 data-i18n="s6.h2" class="h2" data-anim>Her karar <span class="hl-leaf">üç soruya</span> cevap verir.</h2>
           <ul class="triangle__qs" data-anim>
-            <li class="q q--leaf"><b>Bitki</b> <span>Bugün ne kadar ışığa ihtiyacı var?</span><em class="q__src">WOFOST</em></li>
-            <li class="q q--sun"><b>Işık</b> <span>Gökyüzü bugün ve yarın ne verecek?</span><em class="q__src">Open-Meteo</em></li>
-            <li class="q q--panel"><b>Fiyat</b> <span>Elektrik hangi saatte daha değerli?</span><em class="q__src">EPİAŞ</em></li>
+            <li class="q q--leaf"><b data-i18n="s5.h3.4">Bitki</b> <span data-i18n="s6.span">Bugün ne kadar ışığa ihtiyacı var?</span><em data-i18n="s6.q__src" class="q__src">WOFOST</em></li>
+            <li class="q q--sun"><b data-i18n="s6.b">Işık</b> <span data-i18n="s6.span.2">Gökyüzü bugün ve yarın ne verecek?</span><em data-i18n="s6.q__src.2" class="q__src">Open-Meteo</em></li>
+            <li class="q q--panel"><b data-i18n="s5.h3.3">Fiyat</b> <span data-i18n="s6.span.3">Elektrik hangi saatte daha değerli?</span><em data-i18n="s6.q__src.3" class="q__src">EPİAŞ</em></li>
           </ul>
           <div class="triangle__now">
-            <div class="triangle__clock"><span class="triangle__hour">06:00</span><span class="triangle__mode">Takip</span></div>
-            <p class="triangle__reason">Güneş alçakta, gölge bitkiye zarar vermiyor. Elektrik üret.</p>
+            <div class="triangle__clock"><span class="triangle__hour">06:00</span><span data-i18n="s6.triangle__mode" class="triangle__mode">Takip</span></div>
+            <p data-i18n="s6.triangle__reason" class="triangle__reason">Güneş alçakta, gölge bitkiye zarar vermiyor. Elektrik üret.</p>
             <div class="triangle__ticks" aria-hidden="true"></div>
           </div>
-          <p class="triangle__safety"><span aria-hidden="true">⛨</span> Her şeyin önünde güvenlik: fırtına ya da veri kaybında panel park eder.</p>
+          <p data-i18n="s6.triangle__safety" class="triangle__safety"><span aria-hidden="true">⛨</span> Her şeyin önünde güvenlik: fırtına ya da veri kaybında panel park eder.</p>
         </div>
         <div class="triangle__viz">
-          <svg class="triangle__svg" viewBox="0 0 600 560" role="img" aria-label="Bitki, ışık ve fiyat köşeli karar üçgeni; karar noktası saat saat ağırlığın olduğu köşeye kayar">
+          <svg data-i18n-attr="aria-label:s6.aria-label.triangle__svg" class="triangle__svg" viewBox="0 0 600 560" role="img" aria-label="Bitki, ışık ve fiyat köşeli karar üçgeni; karar noktası saat saat ağırlığın olduğu köşeye kayar">
             <defs>
               <radialGradient id="triGlow"><stop offset="0" stop-color="#ffffff" stop-opacity=".35" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" /></radialGradient>
             </defs>
             <polygon class="triangle__shape" points="300,48 52,486 548,486" />
             <polygon class="triangle__inner-shape" points="300,194 176,413 424,413" />
             <path class="triangle__trail" d="" />
-            <g class="triangle__vertex triangle__vertex--leaf" transform="translate(300 48)"><circle r="30" /><text y="-44">Bitki</text></g>
-            <g class="triangle__vertex triangle__vertex--sun" transform="translate(52 486)"><circle r="30" /><text y="56">Işık</text></g>
-            <g class="triangle__vertex triangle__vertex--panel" transform="translate(548 486)"><circle r="30" /><text y="56">Fiyat</text></g>
+            <g class="triangle__vertex triangle__vertex--leaf" transform="translate(300 48)"><circle r="30" /><text data-i18n="s5.h3.4" y="-44">Bitki</text></g>
+            <g class="triangle__vertex triangle__vertex--sun" transform="translate(52 486)"><circle r="30" /><text data-i18n="s6.b" y="56">Işık</text></g>
+            <g class="triangle__vertex triangle__vertex--panel" transform="translate(548 486)"><circle r="30" /><text data-i18n="s5.h3.3" y="56">Fiyat</text></g>
             <g class="triangle__dot" transform="translate(300 340)">
               <circle r="64" fill="url(#triGlow)" />
               <circle r="38" class="triangle__dot-core" />
               <g class="triangle__panel"><rect x="-26" y="-4" width="52" height="8" rx="2" /></g>
             </g>
           </svg>
-          <p class="triangle__tag">Temsili gün · karar mantığını anlatır</p>
+          <p data-i18n="s6.triangle__tag" class="triangle__tag">Temsili gün · karar mantığını anlatır</p>
         </div>
       </div>
     </section>
     <!-- 8. Kanıt -->
     <section id="s8" class="section section--white proof" data-nav="light" data-module="proof">
       <div class="wrap">
-        <p class="eyebrow">Kanıt</p>
-        <h2 class="h2 proof__title" data-anim>18 sezon. Aynı tarla. <span class="hl-leaf">Dört yöntem.</span></h2>
-        <p class="lead" data-anim>Antalya'da temsili bir tarla: 3,37 megavatlık örnek kurulum, kışlık buğday ve 2005–2023 yıllarının gerçek saatlik havası. Dört yöntem aynı koşullarda, sezon sezon denendi.</p>
+        <p data-i18n="header.a.3" class="eyebrow">Kanıt</p>
+        <h2 data-i18n="s8.h2" class="h2 proof__title" data-anim>18 sezon. Aynı tarla. <span class="hl-leaf">Dört yöntem.</span></h2>
+        <p data-i18n="s8.lead" class="lead" data-anim>Antalya'da temsili bir tarla: 3,37 megavatlık örnek kurulum, kışlık buğday ve 2005–2023 yıllarının gerçek saatlik havası. Dört yöntem aynı koşullarda, sezon sezon denendi.</p>
 
         <div class="proof__grid">
           <figure class="proof__chart">
             <figcaption class="proof__caption">
-              <span>Yıllık elektrik üretimi ve ürün verimi</span>
+              <span data-i18n="s8.span">Yıllık elektrik üretimi ve ürün verimi</span>
               <ul class="proof__legend">
-                <li><i style="background:#3f7a2e"></i>Akıllı Agri-PV</li>
-                <li><i style="background:#6b3e8f"></i>Geleneksel Agri-PV</li>
-                <li><i style="background:#158fd0"></i>Takipli panel + bitki</li>
-                <li><i style="background:#e08a3c"></i>Sabit panel + bitki</li>
+                <li data-i18n="s8.li"><i style="background:#3f7a2e"></i>Akıllı Agri-PV</li>
+                <li data-i18n="s8.li.2"><i style="background:#6b3e8f"></i>Geleneksel Agri-PV</li>
+                <li data-i18n="s8.li.3"><i style="background:#158fd0"></i>Takipli panel + bitki</li>
+                <li data-i18n="s8.li.4"><i style="background:#e08a3c"></i>Sabit panel + bitki</li>
               </ul>
             </figcaption>
             <div class="proof__plot">
-              <svg class="proof__svg" viewBox="0 0 760 470" role="img" aria-label="Dört yöntemin yıllık elektrik üretimi ve ürün verimi; ayrıntı aşağıdaki tabloda"></svg>
+              <svg data-i18n-attr="aria-label:s8.aria-label.proof__svg" class="proof__svg" viewBox="0 0 760 470" role="img" aria-label="Dört yöntemin yıllık elektrik üretimi ve ürün verimi; ayrıntı aşağıdaki tabloda"></svg>
               <div class="proof__tip" role="tooltip" hidden></div>
             </div>
             <details class="proof__table">
-              <summary>Tabloyu göster</summary>
+              <summary data-i18n="s8.summary">Tabloyu göster</summary>
               <table>
-                <thead><tr><th>Yöntem</th><th>Elektrik (MWh/yıl)</th><th>Elektriğin piyasa değeri (milyon TL/yıl)</th><th>Ürün verimi (18 sezonun ortası)</th><th>18 sezon aralığı</th></tr></thead>
+                <thead><tr><th data-i18n="s8.th">Yöntem</th><th data-i18n="s8.th.2">Elektrik (MWh/yıl)</th><th data-i18n="s8.th.3">Elektriğin piyasa değeri (milyon TL/yıl)</th><th data-i18n="s8.th.4">Ürün verimi (18 sezonun ortası)</th><th data-i18n="s8.th.5">18 sezon aralığı</th></tr></thead>
                 <tbody>
                   <tr><td>Akıllı Agri-PV</td><td>6.145</td><td>10,30</td><td>%91,9</td><td>%88,5 – %95,9</td></tr>
                   <tr><td>Geleneksel Agri-PV</td><td>5.633</td><td>9,93</td><td>%92,0</td><td>%89,6 – %95,8</td></tr>
@@ -384,31 +403,31 @@
 
           <div class="proof__stats">
             <div class="stat">
-              <span class="stat__value" data-count="9.1" data-prefix="+%" data-decimals="1">+%9,1</span>
-              <span class="stat__label">daha fazla elektrik, aynı ürün veriminde, bugünkü Agri-PV yöntemine göre</span>
+              <span class="stat__value" data-count="9.1" data-stat="gain" data-decimals="1">+%9,1</span>
+              <span data-i18n="s8.stat__label" class="stat__label">daha fazla elektrik, aynı ürün veriminde, bugünkü Agri-PV yöntemine göre</span>
             </div>
             <div class="stat">
-              <span class="stat__value" data-count="369" data-prefix="+" data-suffix=" bin TL" data-decimals="0">+369 bin TL</span>
-              <span class="stat__label">yılda daha yüksek elektrik değeri, saatlik piyasa fiyatıyla</span>
+              <span class="stat__value" data-count="369" data-stat="tl" data-decimals="0">+369 bin TL</span>
+              <span data-i18n="s8.stat__label.2" class="stat__label">yılda daha yüksek elektrik değeri, saatlik piyasa fiyatıyla</span>
             </div>
             <div class="stat">
-              <span class="stat__value" data-count="18" data-suffix=" / 18" data-decimals="0">18 / 18</span>
-              <span class="stat__label">sezonun hepsinde ürün hedefi tuttu</span>
+              <span class="stat__value" data-count="18" data-stat="seasons" data-decimals="0">18 / 18</span>
+              <span data-i18n="s8.stat__label.3" class="stat__label">sezonun hepsinde ürün hedefi tuttu</span>
             </div>
           </div>
         </div>
 
         <div class="proof__foot">
-          <p class="proof__short">Simülasyon sonucudur, saha ölçümü değildir.</p>
+          <p data-i18n="s8.proof__short" class="proof__short">Simülasyon sonucudur, saha ölçümü değildir.</p>
           <details class="proof__method">
-            <summary>Yöntem ve sınırlar</summary>
-            <p class="proof__note">Simülasyon sonuçlarıdır, saha ölçümü değildir. Ürün verimi: panel altındaki verimin, aynı havadaki panelsiz tarlanın verimine oranı. Dikey çizgi: 18 sezonun en düşük ve en yüksek değeri. Hedef çizgisi: Japonya (MAFF) koruma profili. Ürün fiyatı varsayılmaz; elektrik ile ürün arasındaki dengeyi kendi ürün fiyatınızla değerlendirirsiniz.</p>
+            <summary data-i18n="s8.summary.2">Yöntem ve sınırlar</summary>
+            <p data-i18n="s8.proof__note" class="proof__note">Simülasyon sonuçlarıdır, saha ölçümü değildir. Ürün verimi: panel altındaki verimin, aynı havadaki panelsiz tarlanın verimine oranı. Dikey çizgi: 18 sezonun en düşük ve en yüksek değeri. Hedef çizgisi: Japonya (MAFF) koruma profili. Ürün fiyatı varsayılmaz; elektrik ile ürün arasındaki dengeyi kendi ürün fiyatınızla değerlendirirsiniz.</p>
           </details>
         </div>
 
         <ul class="proof__trust">
-          <li><b>%1,8</b> fark: sabit panel üretimi Avrupa Komisyonu'nun PVGIS hesabıyla karşılaştırıldı (kabul sınırı %5)</li>
-          <li><b>1.200+</b> otomatik test her değişiklikte çalışır</li>
+          <li data-i18n="s8.li.5"><b>%1,8</b> fark: sabit panel üretimi Avrupa Komisyonu'nun PVGIS hesabıyla karşılaştırıldı (kabul sınırı %5)</li>
+          <li data-i18n="s8.li.6"><b>1.200+</b> otomatik test her değişiklikte çalışır</li>
         </ul>
       </div>
     </section>
@@ -417,36 +436,37 @@
       <div class="gallery__pin">
         <div class="wrap gallery__head">
           <div>
-            <p class="eyebrow">Yazılımın içinden</p>
-            <h2 class="h2" data-anim>Sahada canlı. <span class="hl-leaf">Masada rapor.</span></h2>
+            <p data-i18n="s9.eyebrow" class="eyebrow">Yazılımın içinden</p>
+            <h2 data-i18n="s9.h2" class="h2" data-anim>Sahada canlı. <span class="hl-leaf">Masada rapor.</span></h2>
+            <p class="gallery__note" data-i18n="s9.note"></p>
           </div>
-          <a class="btn btn--primary" href="./assets/ornekler/ornek-simulasyon-raporu.pdf" target="_blank" rel="noopener">Örnek raporu aç (PDF) <span class="arrow" aria-hidden="true">↗</span></a>
+          <a data-i18n="s9.btn" class="btn btn--primary" href="./assets/ornekler/ornek-simulasyon-raporu.pdf" target="_blank" rel="noopener">Örnek raporu aç (PDF) <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
-        <div class="gallery__viewport" tabindex="0" aria-label="Ürün ekranları, yana kaydırılabilir">
+        <div data-i18n-attr="aria-label:s9.aria-label.gallery__viewport" class="gallery__viewport" tabindex="0" aria-label="Ürün ekranları, yana kaydırılabilir">
           <ul class="gallery__track">
             <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Canlı Tarla</span></div><img src="./assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı: tarla haritası, panel açısı, hava ve üretim" loading="lazy" width="1600" height="1000"></div>
-              <p class="shot__name">Canlı Tarla</p>
-              <h3>Tarla şu an ne yapıyor?</h3>
-              <p>Hava, panel açısı, üretim ve bitki tek ekranda, canlı.</p>
+              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span">Canlı Tarla</span></div><img data-i18n-attr="alt:s9.alt.img" src="./assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı: tarla haritası, panel açısı, hava ve üretim" loading="lazy" width="1600" height="1000"></div>
+              <p data-i18n="s9.span" class="shot__name">Canlı Tarla</p>
+              <h3 data-i18n="s9.h3">Tarla şu an ne yapıyor?</h3>
+              <p data-i18n="s9.p">Hava, panel açısı, üretim ve bitki tek ekranda, canlı.</p>
             </li>
             <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Karar Motoru</span></div><img src="./assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: günün planı ve kararların gerekçesi" loading="lazy" width="1600" height="1000"></div>
-              <p class="shot__name">Karar Motoru</p>
-              <h3>Panel neden bu açıda?</h3>
-              <p>Günün planı ve her kararın gerekçesi, saat saat.</p>
+              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.2">Karar Motoru</span></div><img data-i18n-attr="alt:s9.alt.img.2" src="./assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: günün planı ve kararların gerekçesi" loading="lazy" width="1600" height="1000"></div>
+              <p data-i18n="s9.span.2" class="shot__name">Karar Motoru</p>
+              <h3 data-i18n="s9.h3.2">Panel neden bu açıda?</h3>
+              <p data-i18n="s9.p.2">Günün planı ve her kararın gerekçesi, saat saat.</p>
             </li>
             <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Analiz</span></div><img src="./assets/screenshots/analysis.webp" alt="Analiz ekranı: senaryoların enerji, gelir ve bitki kıyası" loading="lazy" width="1600" height="1478"></div>
-              <p class="shot__name">Analiz</p>
-              <h3>Hangi senaryo kazandırır?</h3>
-              <p>Enerji, gelir, bitki ve su; senaryolar yan yana.</p>
+              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.3">Analiz</span></div><img data-i18n-attr="alt:s9.alt.img.3" src="./assets/screenshots/analysis.webp" alt="Analiz ekranı: senaryoların enerji, gelir ve bitki kıyası" loading="lazy" width="1600" height="1478"></div>
+              <p data-i18n="s9.span.3" class="shot__name">Analiz</p>
+              <h3 data-i18n="s9.h3.3">Hangi senaryo kazandırır?</h3>
+              <p data-i18n="s9.p.3">Enerji, gelir, bitki ve su; senaryolar yan yana.</p>
             </li>
             <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span>Satış öncesi rapor</span></div><img src="./assets/screenshots/simulation-report.webp" alt="Satış öncesi rapor sayfası: özet ve kaynak eki" loading="lazy" width="1600" height="2300"></div>
-              <p class="shot__name">Satış öncesi rapor</p>
-              <h3>Yatırım kuruluna hazır mı?</h3>
-              <p>Baskıya hazır rapor; her sayının kaynağı ekte.</p>
+              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.4">Satış öncesi rapor</span></div><img data-i18n-attr="alt:s9.alt.img.4" src="./assets/screenshots/simulation-report.webp" alt="Satış öncesi rapor sayfası: özet ve kaynak eki" loading="lazy" width="1600" height="2300"></div>
+              <p data-i18n="s9.span.4" class="shot__name">Satış öncesi rapor</p>
+              <h3 data-i18n="s9.h3.4">Yatırım kuruluna hazır mı?</h3>
+              <p data-i18n="s9.p.4">Baskıya hazır rapor; her sayının kaynağı ekte.</p>
             </li>
           </ul>
         </div>
@@ -459,12 +479,12 @@
         <div class="closing__shade"></div>
       </div>
       <div class="closing__content">
-        <p class="eyebrow eyebrow--on-photo" data-anim>Bir sonraki adım</p>
-        <h2 class="closing__title" data-anim>Kendi tarlanızla <span class="hl-leaf">görelim.</span></h2>
-        <p class="closing__lead" data-anim>Konumunuzu ve tarla sınırınızı paylaşın. Yedi senaryoyu gerçek hava ve saatlik fiyatla, aynı parselde kıyaslayalım.</p>
+        <p data-i18n="s10.eyebrow" class="eyebrow eyebrow--on-photo" data-anim>Bir sonraki adım</p>
+        <h2 data-i18n="s10.closing__title" class="closing__title" data-anim>Kendi tarlanızla <span class="hl-leaf">görelim.</span></h2>
+        <p data-i18n="s10.closing__lead" class="closing__lead" data-anim>Konumunuzu ve tarla sınırınızı paylaşın. Yedi senaryoyu gerçek hava ve saatlik fiyatla, aynı parselde kıyaslayalım.</p>
         <div class="closing__actions" data-anim>
-          <a class="btn btn--on-photo" data-contact="email" href="#s10">E-posta ile demo talep et <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn btn--ghost" data-contact="linkedin" href="#s10">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          <a data-i18n="s10.btn" class="btn btn--on-photo" data-contact="email" href="#s10">E-posta ile demo talep et <span class="arrow" aria-hidden="true">↗</span></a>
+          <a data-i18n="s10.btn.2" class="btn btn--ghost" data-contact="linkedin" href="#s10">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -476,38 +496,38 @@
         <div>
           <div class="footer__brand">
             <img src="./assets/logo/logo-badge.webp" alt="" width="44" height="44">
-            <span>Agri-PV Optimizer</span>
+            <span data-i18n="header.span">Agri-PV Optimizer</span>
           </div>
-          <p class="footer__about">Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan Agri-PV karar motoru ve simülasyon yazılımı.</p>
+          <p data-i18n="footer.footer__about" class="footer__about">Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan Agri-PV karar motoru ve simülasyon yazılımı.</p>
         </div>
         <div>
-          <h3>İletişim</h3>
+          <h3 data-i18n="footer.h3">İletişim</h3>
           <ul>
-            <li><a data-contact="email" href="#s10">E-posta</a></li>
-            <li><a data-contact="linkedin" href="#s10">LinkedIn</a></li>
-            <li><a data-contact="github" data-soon href="#s10">Projenin teknik ayrıntıları (GitHub)</a></li>
+            <li><a data-i18n="footer.a" data-contact="email" href="#s10">E-posta</a></li>
+            <li><a data-i18n="footer.a.2" data-contact="linkedin" href="#s10">LinkedIn</a></li>
+            <li><a data-i18n="footer.a.3" data-contact="github" data-soon href="#s10">Projenin teknik ayrıntıları (GitHub)</a></li>
           </ul>
         </div>
         <div>
-          <h3>Altyapı ve veri</h3>
+          <h3 data-i18n="footer.h3.2">Altyapı ve veri</h3>
           <ul>
-            <li><a href="https://pvlib-python.readthedocs.io" target="_blank" rel="noopener">pvlib</a> · güneş ve panel hesabı (açık kaynak)</li>
-            <li><a href="https://pcse.readthedocs.io" target="_blank" rel="noopener">PCSE / WOFOST</a> · bitki büyüme modeli (Wageningen Üniversitesi)</li>
-            <li><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> hava verisi (CC BY 4.0)</li>
-            <li>PVGIS, Avrupa Komisyonu JRC · NASA POWER</li>
-            <li>EPİAŞ Şeffaflık Platformu · piyasa fiyatı</li>
+            <li data-i18n="footer.li"><a href="https://pvlib-python.readthedocs.io" target="_blank" rel="noopener">pvlib</a> · güneş ve panel hesabı (açık kaynak)</li>
+            <li data-i18n="footer.li.2"><a href="https://pcse.readthedocs.io" target="_blank" rel="noopener">PCSE / WOFOST</a> · bitki büyüme modeli (Wageningen Üniversitesi)</li>
+            <li data-i18n="footer.li.3"><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> hava verisi (CC BY 4.0)</li>
+            <li data-i18n="footer.li.4">PVGIS, Avrupa Komisyonu JRC · NASA POWER</li>
+            <li data-i18n="footer.li.5">EPİAŞ Şeffaflık Platformu · piyasa fiyatı</li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span>Geliştiren: Alican Armut</span>
-        <span>Konum temsilidir. Sonuçlar simülasyondur, saha ölçümü değildir. Anılan kuruluş ve projelerle ortaklık ya da onay ilişkisi yoktur; açık kaynak ve açık veri olarak kullanılırlar.</span>
+        <span data-i18n="footer.span">Geliştiren: Alican Armut</span>
+        <span data-i18n="footer.span.2">Konum temsilidir. Sonuçlar simülasyondur, saha ölçümü değildir. Anılan kuruluş ve projelerle ortaklık ya da onay ilişkisi yoktur; açık kaynak ve açık veri olarak kullanılırlar.</span>
       </div>
     </div>
   </footer>
 
-  <dialog class="lightbox" data-lenis-prevent aria-label="Ekran görüntüsü, büyütülmüş">
-    <button class="lightbox__close" type="button" aria-label="Kapat">×</button>
+  <dialog data-i18n-attr="aria-label:dialog.aria-label.lightbox" class="lightbox" data-lenis-prevent aria-label="Ekran görüntüsü, büyütülmüş">
+    <button data-i18n-attr="aria-label:dialog.aria-label.lightbox__close" class="lightbox__close" type="button" aria-label="Kapat">×</button>
     <div class="lightbox__body"><img alt=""></div>
     <p class="lightbox__caption"></p>
   </dialog>

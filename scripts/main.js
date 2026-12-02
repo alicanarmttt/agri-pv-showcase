@@ -1,5 +1,6 @@
 // Sayfanın giriş noktası: pürüzsüz kaydırma (Lenis), kaydırma animasyonları (GSAP ScrollTrigger),
 // fotoğraf manifesti, menü teması ve bölüm modüllerinin başlatılması. Bir modül hata verirse diğerleri çalışır.
+import { initI18n } from "./i18n.js";
 import { setupContact } from "./contact.js";
 
 // Sırayla başlatılan bölüm modülleri (scripts/sections/<ad>.js, her biri init(ctx) dışa açar).
@@ -11,7 +12,7 @@ const mobile = window.matchMedia("(max-width: 1023px)").matches;
 
 // Animasyon kurulamazsa içerik görünür kalsın.
 function revealAll() {
-  root.classList.remove("js");
+  root.classList.remove("js", "i18n-wait");
 }
 
 // Fotoğraflar: açılış hemen; diğerleri bölüm yaklaşınca ya da sayfa yüklendikten sonra boşta sırayla indirilir.
@@ -175,6 +176,7 @@ function restorePosition(lenis) {
 }
 
 async function main() {
+  await initI18n(); // metinler çevrilmeden bölümler kurulmaz (kelime bölme ve animasyonlar çevrilmiş metne göre)
   setupContact();
   loadPhotos();
   const loaded = await loadSections();

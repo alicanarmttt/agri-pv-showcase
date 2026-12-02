@@ -1,6 +1,8 @@
 // İletişim bağlantıları. E-posta sayfa kaynağında düz metin geçmez; burada parçalardan birleştirilir.
 // Boş bırakılan bağlantı gizlenir; data-soon taşıyan (GitHub) ise 'yakında' olarak görünür.
 
+import { t } from "./i18n.js";
+
 export const CONTACT = {
   emailUser: "alicanarmtt",
   emailDomain: "gmail.com",
@@ -23,7 +25,7 @@ export function setupContact() {
     if (!href && a.hasAttribute("data-soon")) {
       a.removeAttribute("href");
       a.classList.add("is-soon");
-      a.insertAdjacentHTML("beforeend", ' <span class="soon">yakında</span>');
+      a.insertAdjacentHTML("beforeend", ` <span class="soon">${t("js.soon", {}, "yakında")}</span>`);
       return;
     }
     if (!href) {

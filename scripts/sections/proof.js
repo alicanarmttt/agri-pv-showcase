@@ -2,19 +2,24 @@
 // dikey çizgi 18 sezonun en düşük-en yüksek aralığı. Rakamlar ürünün çok yıllı analizinden (eski sitenin
 // "18 sezon, dört senaryo" bölümü) birebir; yeni sayı eklenmez. Renk paleti dataviz doğrulayıcısından geçti.
 
+import { t, fmt } from "../i18n.js";
+
 const NS = "http://www.w3.org/2000/svg";
 const DATA = [
-  { name: "Akıllı Agri-PV", short: "Akıllı Agri-PV", color: "#3f7a2e", mwh: 6145, tl: 10.3, med: 91.9, lo: 88.5, hi: 95.9, lead: true, dx: 14, dy: -16, anchor: "start" },
-  { name: "Geleneksel Agri-PV", short: "Geleneksel Agri-PV", color: "#6b3e8f", mwh: 5633, tl: 9.93, med: 92.0, lo: 89.6, hi: 95.8, dx: 14, dy: 22, anchor: "start" },
-  { name: "Güneş takipli panel + bitki", short: "Takipli panel + bitki", color: "#158fd0", mwh: 6792, tl: 10.96, med: 73.1, lo: 70.6, hi: 76.6, dx: -14, dy: -14, anchor: "end" },
-  { name: "Sabit panel + bitki", short: "Sabit panel + bitki", color: "#e08a3c", mwh: 6005, tl: 9.69, med: 63.4, lo: 55.1, hi: 70.5, dx: 14, dy: 5, anchor: "start" },
+  { id: "smart", color: "#3f7a2e", mwh: 6145, tl: 10.3, med: 91.9, lo: 88.5, hi: 95.9, lead: true, dx: 14, dy: -16, anchor: "start" },
+  { id: "trad", color: "#6b3e8f", mwh: 5633, tl: 9.93, med: 92.0, lo: 89.6, hi: 95.8, dx: 14, dy: 22, anchor: "start" },
+  { id: "track", color: "#158fd0", mwh: 6792, tl: 10.96, med: 73.1, lo: 70.6, hi: 76.6, dx: -14, dy: -14, anchor: "end" },
+  { id: "fixed", color: "#e08a3c", mwh: 6005, tl: 9.69, med: 63.4, lo: 55.1, hi: 70.5, dx: 14, dy: 5, anchor: "start" },
 ];
 const TARGET = 80; // Japonya (MAFF) koruma profili hedefi, %
 const BOX = { l: 64, r: 24, t: 34, b: 56, w: 760, h: 470 };
 const X = { min: 5400, max: 7000, ticks: [5500, 6000, 6500, 7000] };
 const Y = { min: 50, max: 100, ticks: [50, 60, 70, 80, 90, 100] };
 
-const fmt = (v, d = 0) => v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+// Adlar ve metin kalıpları sözlükten (js.proof.*); sayılar dile göre biçimlenir.
+const nameOf = (d) => t(`js.proof.m.${d.id}.name`);
+const shortOf = (d) => t(`js.proof.m.${d.id}.short`);
+const pct = (v, d = 0) => t("js.fmt.pct", { v: fmt(v, d) });
 const sx = (v) => BOX.l + ((v - X.min) / (X.max - X.min)) * (BOX.w - BOX.l - BOX.r);
 const sy = (v) => BOX.t + (1 - (v - Y.min) / (Y.max - Y.min)) * (BOX.h - BOX.t - BOX.b);
 function el(name, attrs, text) {
@@ -28,26 +33,26 @@ function drawAxes(svg) {
   const g = svg.appendChild(el("g", { class: "proof__axes" }));
   Y.ticks.forEach((t) => {
     g.appendChild(el("line", { x1: BOX.l, x2: BOX.w - BOX.r, y1: sy(t), y2: sy(t), class: "grid" }));
-    g.appendChild(el("text", { x: BOX.l - 10, y: sy(t) + 4, class: "tick", "text-anchor": "end" }, `%${t}`));
+    g.appendChild(el("text", { x: BOX.l - 10, y: sy(t) + 4, class: "tick", "text-anchor": "end" }, pct(t)));
   });
   X.ticks.forEach((t) => g.appendChild(el("text", { x: sx(t), y: BOX.h - BOX.b + 22, class: "tick", "text-anchor": "middle" }, fmt(t))));
-  g.appendChild(el("text", { x: BOX.w - BOX.r, y: BOX.h - 8, class: "axis-title", "text-anchor": "end" }, "Yıllık elektrik, MWh →"));
-  g.appendChild(el("text", { x: BOX.l, y: 12, class: "axis-title", "text-anchor": "start" }, "↑ Ürün verimi"));
+  g.appendChild(el("text", { x: BOX.w - BOX.r, y: BOX.h - 8, class: "axis-title", "text-anchor": "end" }, t("js.proof.axisX")));
+  g.appendChild(el("text", { x: BOX.l, y: 12, class: "axis-title", "text-anchor": "start" }, t("js.proof.axisY")));
   g.appendChild(el("line", { x1: BOX.l, x2: BOX.w - BOX.r, y1: sy(TARGET), y2: sy(TARGET), class: "target" }));
-  g.appendChild(el("text", { x: BOX.w - BOX.r, y: sy(TARGET) - 8, class: "target-label", "text-anchor": "end" }, "Ürün hedefi %80"));
+  g.appendChild(el("text", { x: BOX.w - BOX.r, y: sy(TARGET) - 8, class: "target-label", "text-anchor": "end" }, t("js.proof.target")));
 }
 
 function drawPoints(svg, tip) {
   return DATA.map((d) => {
-    const g = svg.appendChild(el("g", { class: `proof__pt${d.lead ? " is-lead" : ""}`, tabindex: 0, "aria-label": `${d.name}: ${fmt(d.mwh)} MWh/yıl, ürün verimi %${fmt(d.med, 1)}` }));
+    const g = svg.appendChild(el("g", { class: `proof__pt${d.lead ? " is-lead" : ""}`, tabindex: 0, "aria-label": t("js.proof.ptAria", { name: nameOf(d), mwh: fmt(d.mwh), med: fmt(d.med, 1) }) }));
     const range = g.appendChild(el("line", { x1: sx(d.mwh), x2: sx(d.mwh), y1: sy(d.lo), y2: sy(d.hi), stroke: d.color, class: "range" }));
     g.appendChild(el("line", { x1: sx(d.mwh) - 6, x2: sx(d.mwh) + 6, y1: sy(d.lo), y2: sy(d.lo), stroke: d.color, class: "cap" }));
     g.appendChild(el("line", { x1: sx(d.mwh) - 6, x2: sx(d.mwh) + 6, y1: sy(d.hi), y2: sy(d.hi), stroke: d.color, class: "cap" }));
     const dot = g.appendChild(el("circle", { cx: sx(d.mwh), cy: sy(d.med), r: d.lead ? 11 : 8, fill: d.color, class: "dot" }));
     g.appendChild(el("circle", { cx: sx(d.mwh), cy: sy(d.med), r: 22, class: "hit" }));
-    const label = g.appendChild(el("text", { x: sx(d.mwh) + d.dx, y: sy(d.med) + d.dy, "text-anchor": d.anchor, class: "label" }, d.short));
+    const label = g.appendChild(el("text", { x: sx(d.mwh) + d.dx, y: sy(d.med) + d.dy, "text-anchor": d.anchor, class: "label" }, shortOf(d)));
     const show = () => {
-      tip.innerHTML = `<b>${d.name}</b><span>${fmt(d.mwh)} MWh/yıl elektrik · ${fmt(d.tl, 2)} milyon TL/yıl değer</span><span>Ürün verimi %${fmt(d.med, 1)} (18 sezon: %${fmt(d.lo, 1)}–%${fmt(d.hi, 1)})</span>`;
+      tip.innerHTML = `<b>${nameOf(d)}</b><span>${t("js.proof.tip1", { mwh: fmt(d.mwh), tl: fmt(d.tl, 2) })}</span><span>${t("js.proof.tip2", { med: fmt(d.med, 1), lo: fmt(d.lo, 1), hi: fmt(d.hi, 1) })}</span>`;
       tip.style.left = `${(sx(d.mwh) / BOX.w) * 100}%`;
       tip.style.top = `${(sy(d.med) / BOX.h) * 100}%`;
       tip.hidden = false;
@@ -63,7 +68,16 @@ function drawPoints(svg, tip) {
 
 function setCounter(node, v) {
   const d = Number(node.dataset.decimals || 0);
-  node.textContent = `${node.dataset.prefix || ""}${fmt(v, d)}${node.dataset.suffix || ""}`;
+  node.textContent = t(`js.stat.${node.dataset.stat}`, { v: fmt(v, d) });
+}
+
+// Tablo gövdesi aynı veriden üretilir (sayılar dile göre biçimlenir; HTML'deki Türkçe satırlar yalnız JavaScript'siz yedektir).
+function buildTable(section) {
+  const body = section.querySelector(".proof__table tbody");
+  body.innerHTML = DATA.map(
+    (d) =>
+      `<tr><td>${nameOf(d)}</td><td>${fmt(d.mwh)}</td><td>${fmt(d.tl, 2)}</td><td>${pct(d.med, 1)}</td><td>${t("js.proof.range", { lo: fmt(d.lo, 1), hi: fmt(d.hi, 1) })}</td></tr>`,
+  ).join("");
 }
 
 let marks;
@@ -73,6 +87,8 @@ export function prepare({ mobile }) {
   const section = document.querySelector("#s8");
   const svg = section.querySelector(".proof__svg");
   drawAxes(svg);
+  buildTable(section);
+  section.querySelectorAll("[data-count]").forEach((node) => setCounter(node, Number(node.dataset.count)));
   marks = drawPoints(svg, section.querySelector(".proof__tip"));
   if (mobile && window.matchMedia("(max-width: 640px)").matches) section.querySelector(".proof__table").open = true;
 }

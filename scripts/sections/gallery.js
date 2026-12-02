@@ -1,3 +1,5 @@
+import { t } from "../i18n.js";
+
 // 9. Yazılımın içinden: gerçek ekran görüntüleri tarayıcı çerçevesinde, tıklanınca büyür. Masaüstünde bölüm sabitlenir ve dikey kaydırma
 // galeriyi yatay kaydırır; 1024 px altında sabitleme yok, galeri parmakla yana kaydırılır (CSS scroll-snap).
 
@@ -11,7 +13,7 @@ export function prepare() {
     const img = frame.querySelector("img");
     frame.setAttribute("role", "button");
     frame.setAttribute("tabindex", "0");
-    frame.setAttribute("aria-label", `Büyüt: ${img.alt}`);
+    frame.setAttribute("aria-label", t("js.gallery.enlarge", { alt: img.alt }, `Büyüt: ${img.alt}`));
     const open = () => {
       big.src = img.currentSrc || img.src;
       big.alt = img.alt;

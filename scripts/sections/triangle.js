@@ -2,6 +2,8 @@
 // panel simgesi açıya döner, gerekçe satırı değişir. Masaüstünde sahne sabitlenir (pin) ve kaydırma = saat;
 // 1024 px altında sabitleme yok, sahne görünürken gün kendiliğinden oynar. Veri: assets/data/karar-gunu.json.
 
+import { t as tr } from "../i18n.js";
+
 const V = { bitki: [300, 48], isik: [52, 486], fiyat: [548, 486] };
 const CENTER = [300, 340];
 const SHRINK = 0.82; // nokta köşe dairelerine değmesin
@@ -52,9 +54,9 @@ function makeRenderer(section, day) {
     shown = k;
     const h = hours[k];
     hourEl.textContent = h.saat;
-    modeEl.textContent = h.mod;
-    modeEl.dataset.mode = h.mod;
-    reasonEl.textContent = h.gerekce;
+    modeEl.textContent = tr(`day.mode.${h.mod}`, {}, h.mod);
+    modeEl.dataset.mode = h.mod; // CSS ve "Gece" denetimi dilden bağımsız Türkçe kodla çalışır
+    reasonEl.textContent = tr(`day.reason.${h.saat}`, {}, h.gerekce);
     tickEls.forEach((el, n) => el.classList.toggle("is-on", n <= k));
     const lead = ["bitki", "isik", "fiyat"].reduce((a, b) => (h[b] > h[a] ? b : a));
     Object.entries(vertices).forEach(([key, node]) => node.classList.toggle("is-lead", key === lead && h.mod !== "Gece"));
@@ -72,8 +74,8 @@ export async function prepare() {
   day = await res.json();
   render = makeRenderer(section, day);
   section.querySelector(".triangle__tag").textContent = day.temsili
-    ? "Temsili gün · karar mantığını anlatır"
-    : "Ürün çıktısı · 1 günlük simülasyon";
+    ? tr("js.tri.tagRep")
+    : tr("js.tri.tagRun");
   render(Math.max(0, day.saatler.findIndex((h) => h.saat === "12:00")));
 }
 

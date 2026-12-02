@@ -173,14 +173,27 @@ p { text-wrap: pretty; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
+/* Dil düğmesi (TR · EN · DE): menü rengini miras alır; seçili dil dolu */
+.lang { display: flex; gap: 2px; padding: 2px; border: 1px solid currentColor; border-radius: 999px; margin-left: auto; margin-right: .75rem; opacity: .9; }
+.lang button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: inherit; background: none; border: 0; padding: .28rem .55rem; border-radius: 999px; cursor: pointer; opacity: .75; }
+.lang button:hover, .lang button:focus-visible { opacity: 1; }
+.lang button.is-active { background: #fff; color: #0e2a1c; opacity: 1; }
+.nav.is-light .lang button.is-active { background: var(--ink); color: #fff; }
+/* Çeviri uygulanana kadar (tr dışında) sayfa gizli: Türkçe metin bir an görünüp değişmesin */
+html.i18n-wait body { visibility: hidden; }
+
 /* Dar ekranda menü tek satırda kalır */
 .nav__brand, .btn { white-space: nowrap; }
 @media (max-width: 480px) {
-  .nav { gap: .75rem; }
+  .nav { gap: .5rem; }
+  .lang { margin-right: 0; }
+  .lang button { padding: .25rem .45rem; }
   .nav__brand { font-size: .95rem; gap: .55rem; }
   .nav__logo { width: 32px; height: 32px; }
   .nav .btn--small { padding: .55rem .85rem; font-size: .8rem; }
 }
+
+@media (max-width: 360px) { .nav__brand span { display: none; } }
 
 /* Henüz bağlantısı olmayan (yakında) alt bilgi öğesi */
 .footer a.is-soon { cursor: default; }
