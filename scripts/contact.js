@@ -6,7 +6,7 @@ export const CONTACT = {
   emailDomain: "gmail.com",
   emailSubject: "Agri-PV Optimizer demo talebi",
   linkedin: "https://www.linkedin.com/in/alicanarmut/",
-  github: "", // README hazır olunca: "https://github.com/<kullanıcı>/<depo>"
+  github: "https://github.com/alicanarmttt/agri-pv-showcase",
 };
 
 function hrefFor(kind) {

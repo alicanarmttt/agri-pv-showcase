@@ -1,77 +1,124 @@
-# Agri-PV Optimizer · Tanıtım sitesi
+# Agri-PV Optimizer
 
-Agri-PV Optimizer için yöneticilere ve karar vericilere yönelik, kaydırdıkça değişen sahnelerden oluşan statik tanıtım sitesi.
-Derleme adımı yoktur; GitHub Pages'te doğrudan `main` dalının kökünden yayınlanır.
+Aynı tarlada hem ürün hem elektrik üreten **Agri-PV** sistemleri için karar motoru ve simülasyon yazılımı. Gerçek konum, gerçek hava ve gerçek saatlik elektrik fiyatıyla çalışır; panelin her saat hangi açıda duracağına bitkinin ihtiyacını ve elektriğin o saatteki değerini birlikte tartarak karar verir.
 
-Bu depo yalnızca halka açık tanıtım içeriğini taşır. Ürünün kaynak kodu (Python motoru, Node arka ucu, React arayüzü) burada yer almaz.
-Tasarım kararları ve fotoğraf üretim komutları (F1 ... F7): `docs/tasarim/2026-12-02-yeniden-tasarim.md`.
+**Tanıtım sitesi:** https://alicanarmttt.github.io/agri-pv-showcase/ · **Geliştirici:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
 
-## İçerik
+> Bu depo projenin vitrinidir: tanıtım sitesini ve bu teknik özeti içerir. Ürünün kaynak kodu (Python motoru, Node sunucusu, React arayüzü) özel bir depoda tutulur; mimari ya da kod üzerine konuşmaktan memnuniyet duyarım.
 
+<p align="center">
+  <img src="assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı" width="49%">
+  <img src="assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: panel neden bu açıda" width="49%">
+</p>
+
+## Çözdüğü problem
+
+Panelin altında ürün yetişiyorsa iki hedef çatışır. Elektrik için panel güneşe dik durmalıdır; bitki ise bazen gölgeye (sıcak, aşırı ışınım), bazen ışığa (serin, bulutlu, günlük ışık hedefinin gerisinde) ihtiyaç duyar. Sabit kurallar bu dengeyi ya elektrik ya ürün aleyhine bozar.
+
+Bu proje iki iş yapar ve ikisi **aynı kodu** çalıştırır:
+
+1. **Satış öncesi simülasyon:** yedi senaryoyu (sabit panel, güneş takipli panel, sabit Agri-PV, geleneksel Agri-PV, akıllı Agri-PV, panelsiz tarla…) aynı tarlada, aynı havada yan yana koşturur; enerji, gelir, ürün ve su sonuçlarını P50/P90 ve finans metrikleriyle raporlar.
+2. **Sahada canlı karar:** aynı kontrol zinciri (veri → güvenlik → karar → açı → hareket motoru) sahadaki tracker'ı yönetmek üzere tasarlandı.
+
+## Mühendislik kararları
+
+| Karar | Neden |
+|---|---|
+| **Üç servis:** Python motoru, Node sunucusu, React arayüzü | PV ve bitki modelleri için olgun ekosistem Python'da (`pvlib`, `PCSE`); çoklu bağlantı ve dış API trafiği Node'a, sık değişen arayüz React'e uygun. |
+| **Python durumsuz ve ağsız** | Durum istekle gelir, yanıtla döner. Aynı girdi aynı sonucu verir; test ve çoğaltma kolaylaşır. Dış veriyi yalnızca Node çeker. |
+| **Tek döngü: canlı tick, 1 gün ve tarih aralığı aynı kodu çalıştırır** | Sahada görülen karar ile simülasyonda aynı saat için verilen karar farklılaşamaz. "Canlı adımlar = toplu koşu" eşitliği testle kilitli. |
+| **Kurulum şeması tek kaynak** (Pydantic, `extra="forbid"`, fiziksel sınırlar) | Yazım hatası ve imkânsız değerler hesaba girmeden reddedilir. Node ve React şemayı kopyalamaz, Python'dan okur. |
+| **Güvenlik kilidi stratejinin önündedir** | Fırtına ya da veri kaybında panel park eder. Canlı modda veri yoksa demoya düşülmez; sahte veriyle panel sürülmez. |
+| **"Uydurma değer yok"** | Her fizik değeri bir kütüphaneden, veri sayfasından ya da yayından gelir; kaynağı yazılır, doğrulanmadıysa `verified: false` kalır. |
+| **LLM karar vermez** | Yapay zekâ açı ya da mod seçmez, hiçbir sayının kaynağı olmaz. Kapalıyken ürün eksiksiz çalışır. |
+
+```mermaid
+flowchart LR
+    subgraph Veri["Dış veri"]
+        W["Open-Meteo · NASA POWER · PVGIS"]
+        P["EPİAŞ saatlik fiyat"]
+    end
+    subgraph Node["Node (durumu tutar)"]
+        I["Veri toplama · canlı tick · kurulum"]
+    end
+    subgraph Py["Python motoru (durumsuz)"]
+        L["Tek döngü<br/>güvenlik → karar → açı → hareket"]
+        F["pvlib: güneş, panel, gölge"]
+        C["WOFOST: bitki ikizi · FAO-56: su"]
+    end
+    UI["React arayüzü<br/>Canlı · Karar · Analiz · Rapor"]
+    W --> I
+    P --> I
+    I -->|"kurulum + hava + durum"| L
+    L --> F
+    L --> C
+    L -->|"satır + yeni durum"| I
+    I --> UI
 ```
-index.html                     Tek sayfa, 10 bölüm (Türkçe)
-styles/tokens.css              Renk, yazı, boşluk değişkenleri (yeşil ana, mavi ikincil, sarı yalnız güneşte)
-styles/base.css                Yazı tipleri, menü, düğmeler, ortak düzen, alt bilgi
-styles/sections.css            Bölüm stilleri (s1 ... s10)
-scripts/main.js                Lenis + GSAP ScrollTrigger kurulumu, fotoğraf manifesti, menü teması, bölüm modülleri
-scripts/contact.js             İletişim bağlantıları (CONTACT nesnesi)
-scripts/sections/*.js          Bölüm başına animasyon (her biri init(ctx) dışa açar)
-vendor/                        GSAP 3, ScrollTrigger, Lenis (lisanslarıyla; dış CDN yok)
-assets/fonts/                  Manrope ve Inter (OFL, latin + latin-ext)
-assets/logo/                   Logo (logo.jpg kaynak), rozet ve sekme simgeleri
-assets/photos/                 Arka plan fotoğrafları (f1 ... f7) ve manifest.json
-assets/screenshots/            Ürünün çalışan sürümünden ekran görüntüleri (WebP)
-assets/data/europe.svg         Avrupa haritası (Natural Earth, kamu malı)
-assets/data/karar-gunu.json    Karar üçgeninin saat satırları (temsili gün, sahnede etiketli)
-assets/ornekler/*.pdf          Örnek rapor
-tools/check.py                 Statik denetim: eksik dosya, kırık bağlantı, dış CDN, düz e-posta
-tools/optimize-images.py       Fotoğraf ve ekran görüntülerini WebP'ye çevirir, manifesti yeniler
-tools/build-europe-map.py      Natural Earth GeoJSON'dan Avrupa haritası üretir
-```
 
-Tüm yollar görelidir (`./`). Site `kullaniciadi.github.io/repo-adi/` alt yolunda sorunsuz çalışır.
+## Akıllı karar motoru
 
-## Yerelde açma
+Çiftçinin önceliği bitkidir: motor bitkiyi koruma hedefinin (örneğin panelsiz referans tarlanın veriminin %90'ı) üstünde tutarken elektriğin TL değerini en yükseğe çıkarır.
 
-```bash
-python -m http.server 8080
-```
+- **Saatlik seçim:** her saatin başında aday açılar (güneşi izle, tersine izle, ışık diz noktası, ışığı eşle) arasından *TL + λ × dane katkısı* skoru en yüksek olan seçilir.
+- **λ (ışığın gölge fiyatı):** her gece dijital ikizin sezon sonu verim tahmininden yeniden türetilir. Bitki hedefin gerisindeyse λ yükselir, panel ışık bırakır; hedefin önündeyse düşer ve panel elektriğe döner.
+- **Dijital ikiz:** panellerin arasındaki tarla 8 şeride ayrılır, her şeridin ışığı ve sıcaklığı ayrı hesaplanır, bitki her gün WOFOST ile bir adım büyür. Motor ikize "bu ışık payıyla sezon sonu verim ne olur?" diye sorar.
+- **Isı kısıtı ve yedekler:** sıcak günde panel bitkiyi gölgeler. İkiz ya da tahmin yoksa motor sessizce kapanmaz; basit kurala düşer ve bunu satırda etiketler.
+- **Tahmin:** gelecek hava için Open-Meteo'nun arşivlenmiş tahminleri kullanılır; simülasyonda motor geleceği gerçekte olduğundan fazla bilmez.
 
-Ardından `http://localhost:8080` adresini açın. Değişiklikten sonra `python tools/check.py` 0 hata vermelidir.
+<p align="center">
+  <img src="assets/screenshots/analysis.webp" alt="Analiz: yedi senaryonun kıyası" width="49%">
+  <img src="assets/screenshots/simulation-report.webp" alt="Satış öncesi simülasyon raporu" width="49%">
+</p>
 
-## Fotoğraf ekleme
+## Sonuçlar ve doğrulama
 
-Fotoğraflar gelene kadar her sahnede aynı ışık ve ufukta degrade yer tutucu görünür; site fotoğrafsız da bozulmaz.
-Üretim komutları tasarım belgesinin 8. bölümündedir (F1 ... F7, her biri tek 16:9, en az 2560 px).
+Antalya'da temsili tarla (3,37 MWp örnek kurulum, kışlık buğday, 2005–2023 gerçek saatlik hava), 18 sezon, dört yöntem aynı koşullarda:
 
-1. Fotoğrafları bir klasöre `f1.jpg` ... `f7.jpg` adıyla koyun (png ya da webp de olur).
-2. `python -I tools/optimize-images.py photos <klasör>` çalıştırın. `assets/photos/` altına masaüstü ve telefon boyu
-   WebP yazılır, `manifest.json` yenilenir. Sayfa yalnızca manifestte olan fotoğrafı yükler.
+| Yöntem | Elektrik (MWh/yıl) | Ürün verimi (18 sezon medyanı) |
+|---|---|---|
+| Akıllı Agri-PV | 6.145 | %91,9 |
+| Geleneksel Agri-PV | 5.633 | %92,0 |
+| Güneş takipli panel + bitki | 6.792 | %73,1 |
+| Sabit panel + bitki | 6.005 | %63,4 |
 
-## İletişim bilgilerini düzenleme
+Akıllı motor, aynı ürün veriminde geleneksel Agri-PV'ye göre **%9,1 daha fazla elektrik** üretti ve 18 sezonun hepsinde bitki hedefini tuttu. *Bunlar simülasyon sonuçlarıdır, saha ölçümü değildir.*
 
-`scripts/contact.js` başındaki `CONTACT` nesnesi. E-posta sayfa kaynağında düz metin geçmez, burada parçalardan birleştirilir.
-Boş bırakılan bağlantı (ör. `github`) sayfada gizlenir.
+- **PVGIS kıyası:** sabit panelin yıllık üretimi Avrupa Komisyonu'nun PVGIS hesabından %1,8 sapıyor (testte kabul sınırı %5).
+- **Kärrbo tekrar testi:** yayımlanmış bir Agri-PV deneyi (Tekie ve ark.) modelle yeniden üretildi.
+- **Karakterizasyon testi:** motorun tam çıktısı kayıtla bit düzeyinde karşılaştırılır; yeniden düzenleme davranışı fark edilmeden değiştiremez. Davranış bilerek değişirse kayıt nedeniyle birlikte yenilenir.
+- **Denetim alanı:** modelin pvfactors gibi bağımsız araçlarla kıyaslandığı, sapmaların kayda geçtiği iç bir sayfa. Bulunan sapmalar (örneğin takipli panelde ön yüz ışınımı) ayarlanarak gizlenmedi, sınırlar bölümünde duruyor.
 
-## Hareket ve erişilebilirlik
+## Teknoloji
 
-- Sabitlenen sahne yalnızca iki tane: karar üçgeni (6) ve ürün galerisi (9). 1024 px altında ikisi de sabitlenmez;
-  üçgen kendiliğinden oynar, galeri parmakla kaydırılır.
-- `prefers-reduced-motion` açıksa animasyon yoktur, her sahne son hâliyle görünür.
-- JavaScript ya da kütüphane yüklenemezse içerik 4 sn içinde görünür olur (`main.js` güvenlik ağı).
+| Katman | Kullanılanlar |
+|---|---|
+| Fizik ve bitki motoru | Python, FastAPI, Pydantic v2, pvlib, PCSE (WOFOST), SciPy, NumPy, Pandas |
+| Sunucu | Node.js (ESM), Express, Socket.io, Zod, JWT (httpOnly çerez) |
+| Arayüz | React 18, Vite, Zustand, React Router, Recharts, Tailwind |
+| Veri | Open-Meteo, PVGIS, NASA POWER, EPİAŞ Şeffaflık Platformu |
+| Test | pytest, `node --test`, Vitest; golden ve karakterizasyon kayıtları |
 
-## GitHub Pages'te yayınlama
+Ölçek: yaklaşık 48 bin satır kod (testler dahil), **1.200'ü aşkın otomatik test**, 480'den fazla commit.
 
-1. **Settings → Pages → Build and deployment**: Source `Deploy from a branch`, Branch `main`, klasör `/ (root)`.
-2. Birkaç dakika sonra site `https://<kullanıcı>.github.io/<repo>/` adresinde açılır.
+## Dürüst sınırlar
 
-## İçerik ilkesi
+Bu bir araştırma ve geliştirme projesidir; sahada çalışan bir ürün değildir.
 
-Sitedeki her sayı ürünün çıktısından ya da kaynaklı bir belgeden gelir; sahte müşteri yorumu, hayali kurulu güç ya da getiri
-garantisi yoktur. 18 sezon sonuçları ürünün çok yıllı analizinden (temsili Antalya konumu, 3,37 MWp örnek kurulum) alınmıştır
-ve sahada "simülasyon sonucudur" notuyla gösterilir. Avrupa kuralları ana depodaki `docs/KAYNAKLAR.md` ile doğrulanmıştır.
-Karar üçgenindeki gün temsilidir ve sahnede öyle etiketlenir. Şematik grafikler (saatlik fiyat profili, ışınım eğrisi) değer
-taşımaz ve "şematik" etiketlidir.
+- Sonuçlar simülasyondur. Bitki parametrelerinin çoğu literatürden gelir, yerel olarak **kalibre edilmemiştir**; panel altı sıcaklık modeli saha ölçümüyle doğrulanmamıştır.
+- Hava verisi model ve uydu verisidir, saha sensörü değildir.
+- Takipli panelin ön yüz ışınımı pvfactors'a göre yaklaşık %18 düşük çıkıyor; sebebi (dağınık ışınım modeli) bilinir ve kayıtlıdır.
+- Türkiye'de agrivoltaik için bir bitki koruma eşiği yoktur; hedefler Fransa, Japonya ve DIN SPEC 91434 gibi dış kaynaklardan alınmıştır.
 
-Gizlilik ve atıf: ekranlar gerçek bir parselin konumunu ya da çizimini göstermez. Veri atfı alt bilgidedir
-(Open-Meteo CC BY 4.0, PVGIS, NASA POWER, EPİAŞ). Harita verisi Natural Earth (kamu malı).
+## Bu projeden neler öğrendim
+
+- Fizik modellerini bir yazılım sözleşmesine bağlamak: durumsuz servis, tek kaynaklı şema, çoğaltılabilir koşu.
+- "Doğru görünen" sayıyı kanıtlamak: bağımsız referanslarla kıyas, golden ve karakterizasyon testleri, sapmayı gizlemek yerine kaydetmek.
+- Karar mantığını açıklanabilir tutmak: her açı kararı bir gerekçeyle ve alternatifleriyle birlikte kaydedilir.
+- Sınırları bilerek ürün geliştirmek: neyin ölçüldüğünü, neyin varsayıldığını ayrı tutmak.
+
+## Site hakkında
+
+Tanıtım sitesi derleme adımı olmayan statik bir sayfadır (HTML, CSS, GSAP, Lenis); GitHub Pages'te `main` dalından yayınlanır. Site geliştirme notları: [`docs/site-notlari.md`](docs/site-notlari.md).
+
+Veri atfı: Open-Meteo (CC BY 4.0), PVGIS (Avrupa Komisyonu JRC), NASA POWER, EPİAŞ Şeffaflık Platformu, Natural Earth (kamu malı). Anılan kuruluş ve projelerle ortaklık ya da onay ilişkisi yoktur.
