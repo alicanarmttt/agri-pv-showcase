@@ -77,7 +77,7 @@ The farmer's priority is the crop: the engine keeps the crop above a protection 
 - **Forecast:** future weather comes from Open-Meteo's archived forecasts, so in simulation the engine does not know the future better than it would in reality.
 
 <p align="center">
-  <img src="assets/screenshots/analysis.webp" alt="Analysis: comparison of the seven scenarios" width="49%">
+  <img src="assets/screenshots/analysis1.webp" alt="Analysis: comparison of the seven scenarios" width="49%">
   <img src="assets/screenshots/simulation-report.webp" alt="Pre-sales simulation report" width="49%">
 </p>
 

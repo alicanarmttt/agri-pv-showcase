@@ -77,7 +77,7 @@ Die Priorität des Landwirts ist die Pflanze: Der Motor hält die Pflanze über 
 - **Vorhersage:** Das künftige Wetter stammt aus archivierten Open-Meteo-Vorhersagen; in der Simulation weiß der Motor die Zukunft also nicht besser als in der Realität.
 
 <p align="center">
-  <img src="assets/screenshots/analysis.webp" alt="Analyse: Vergleich der sieben Szenarien" width="49%">
+  <img src="assets/screenshots/analysis1.webp" alt="Analyse: Vergleich der sieben Szenarien" width="49%">
   <img src="assets/screenshots/simulation-report.webp" alt="Simulationsbericht vor dem Verkauf" width="49%">
 </p>
 

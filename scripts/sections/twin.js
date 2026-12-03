@@ -113,12 +113,29 @@ export function init({ gsap, ScrollTrigger, reduced }) {
     });
   });
 
+  const seasonBox = section.querySelector(".season");
   const season = { p: 0 };
   renderSeason(section, 0);
-  gsap.to(season, {
-    p: 1,
-    ease: "none",
-    onUpdate: () => renderSeason(section, season.p),
-    scrollTrigger: { trigger: section.querySelector(".season__track"), start: "top 85%", end: "bottom 40%", scrub: 0.6 },
+  // Olgunluğa (0.85) kadar sabitlenir; olgunluktan hasata (0.85 -> 1) geçerken sayfa aşağı kaymaya başlar.
+  const pinTrigger = ScrollTrigger.create({
+    trigger: seasonBox,
+    start: "center center",
+    end: () => `+=${Math.round(window.innerHeight * 0.9)}`,
+    pin: true,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
   });
+  gsap
+    .timeline({
+      defaults: { ease: "none" },
+      onUpdate: () => renderSeason(section, season.p),
+      scrollTrigger: {
+        start: () => pinTrigger.start,
+        end: () => pinTrigger.end + Math.round(window.innerHeight * 0.3),
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    })
+    .to(season, { p: RIPE_AT, duration: 0.9 })
+    .to(season, { p: 1, duration: 0.3 });
 }

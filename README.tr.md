@@ -76,7 +76,7 @@ flowchart LR
 - **Tahmin:** gelecek hava için Open-Meteo'nun arşivlenmiş tahminleri kullanılır; simülasyonda motor geleceği gerçekte olduğundan fazla bilmez.
 
 <p align="center">
-  <img src="assets/screenshots/analysis.webp" alt="Analiz: yedi senaryonun kıyası" width="49%">
+  <img src="assets/screenshots/analysis1.webp" alt="Analiz: yedi senaryonun kıyası" width="49%">
   <img src="assets/screenshots/simulation-report.webp" alt="Satış öncesi simülasyon raporu" width="49%">
 </p>
 
