@@ -1,8 +1,8 @@
 // 2. Gerilim: büyük metin kaydırdıkça kelime kelime koyulaşır. Bölünmüş sahne (tarla | santral) ekranın ortasına
-// gelince sabitlenir; kaydırma iki yarıyı yanlara açar, alttaki Agri-PV görününce sayfa akmaya devam eder.
-import { splitWords, stickyStage } from "./_util.js";
+// gelince iki yarı yanlara açılır ve alttaki Agri-PV görünür (masaüstünde kaydırmayla, telefonda kendiliğinden).
+import { splitWords } from "./_util.js";
 
-export function init({ gsap, ScrollTrigger, reduced, touch }) {
+export function init({ gsap, reduced, touch }) {
   const section = document.querySelector("#s2");
   const text = section.querySelector(".tension__text");
   const words = splitWords(text).filter((w) => w.classList.contains("word"));
@@ -26,11 +26,13 @@ export function init({ gsap, ScrollTrigger, reduced, touch }) {
   });
 
   const stage = section.querySelector(".split");
-  // Masaüstü: ScrollTrigger pin. Dokunmatik: CSS sticky ve parmağı gecikmesiz izleyen scrub.
+  // Masaüstü: sahne sabitlenir, kaydırma yarıları açar. Dokunmatik: sabitleme yok, sahne ekrana gelince kendiliğinden
+  // oynar (yukarı geri çıkılırsa başa döner).
   const scrollTrigger = touch
-    ? { ...stickyStage(ScrollTrigger, stage, (vh) => vh * 0.9), scrub: true }
+    ? { trigger: stage, start: "center 65%", toggleActions: "play none none reset" }
     : { trigger: stage, start: "center center", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1 };
   const split = gsap.timeline({ scrollTrigger, defaults: { ease: "none" } });
+  if (touch) split.timeScale(0.4);
   // Başta kısa bir duruş: iki ayrı dünya tam görünür; sonra yarılar yanlara açılır, en sonda Agri-PV etiketi.
   split
     // Yarı dışarı kayar, içindeki fotoğraf ters yönde aynı miktarda kayar: fotoğraf yerinde durur, kenar açılır.

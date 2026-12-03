@@ -9,7 +9,7 @@ const SECTION_MODULES = ["hero", "tension", "europe", "turn", "twin", "triangle"
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobile = window.matchMedia("(max-width: 1023px)").matches;
-// Parmakla kaydırılan cihaz (yatay tablet dahil): sahneler JS ile sabitlenmez, CSS sticky ile tutulur.
+// Parmakla kaydırılan cihaz (yatay tablet dahil): sahne sabitlenmez, kendiliğinden oynar.
 const touch = mobile || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 // Animasyon kurulamazsa içerik görünür kalsın.

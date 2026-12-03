@@ -125,7 +125,8 @@
 }
 @media (max-width: 640px) {
   .split { height: 62vh; }
-  .split__tag { font-size: .75rem; top: 1rem; }
+  .split__tag { font-size: .75rem; }
+  .split__tag:not(.split__tag--final) { top: 1rem; }
   .split__tag--left { left: 1rem; }
   .split__tag--right { right: 1rem; }
 }
@@ -164,7 +165,9 @@
   padding: .5rem .85rem; border-radius: 999px; font: 600 .8rem/1 var(--font-body);
   color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
   transition: background-color .35s, color .35s, border-color .35s;
+  cursor: pointer;
 }
+.turn__state:focus-visible { outline: 3px solid var(--panel); outline-offset: 2px; }
 .turn__state--sun.is-on { background: var(--panel); border-color: var(--panel); color: var(--white); }
 .turn__state--crop.is-on { background: var(--leaf-deep); border-color: var(--leaf-deep); color: var(--white); }
 @media (max-width: 1023px) {
@@ -554,22 +557,9 @@
 .gallery__note { margin: .75rem 0 0; font-size: .85rem; color: var(--muted); }
 .gallery__note:empty { display: none; }
 
-/* ---------- Telefon: sezon şeridi ekrana sığar (sahne ekranda sabit durduğu için taşan kısım görünmez) ---------- */
-@media (max-width: 1023px) {
-  .season__track { margin-top: 1rem; padding-top: 130px; }
-  .season__row { height: 110px; }
-  .season__outputs { margin-top: 1.2rem; }
-}
+/* Yakın duran evre adları (Ekim/Çıkış, Olgunluk/Hasat) telefonda üst üste binmesin: iki sıraya dağılır. */
 @media (max-width: 640px) {
-  /* Yakın duran evre adları (Ekim/Çıkış, Olgunluk/Hasat) üst üste binmesin: iki sıraya dağılır. */
   .season__stages { height: 2.6rem; }
   .season__stages li[data-at="0.25"], .season__stages li[data-at="0.85"] { top: 1.3rem; }
-}
-@media (max-width: 1023px) and (max-height: 760px) {
-  .season { padding-top: 1.2rem; padding-bottom: 1.2rem; }
-  .season__title { font-size: 1.35rem; }
-  .season__sub { font-size: .85rem; }
-  .season__track { padding-top: 90px; }
-  .season__row { height: 74px; }
-  .season__outputs li { padding: .45rem .75rem; }
+  .season__row { bottom: calc(6px + 3.6rem); }
 }

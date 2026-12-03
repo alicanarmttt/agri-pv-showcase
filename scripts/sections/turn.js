@@ -1,5 +1,5 @@
-// 4. Dönüm noktası: tam ekran fotoğraf; köşedeki veri kartında yandan panel sırası. Bölüm geçerken paneller tek hamlede "güneşe dik" konumdan
-// "ışığa paralel" konuma döner; gölge şeritleri daralır, bitkiye ışık iner. Saat yok, sabitleme yok.
+// 4. Dönüm noktası: tam ekran fotoğraf; köşedeki veri kartında yandan panel sırası. Kart ekrandayken paneller "güneşe dik"
+// ve "ışığa paralel" konumlar arasında, her birinde bekleyerek döner; düğmeye basınca o konumda kalır. Sabitleme yok.
 // Gölge geometrisi basit ışın izdüşümüdür (güneş yüksekliği SUN_ELEV); şematik bir sahnedir.
 
 const NS = "http://www.w3.org/2000/svg";
@@ -83,6 +83,12 @@ function render(scene, p, states) {
 
 let scene;
 let states;
+const state = { p: 1 };
+// Düğmeye basınca: GSAP yoksa anında çizilir; init yumuşak geçişle değiştirir.
+let select = (p) => {
+  state.p = p;
+  render(scene, p, states);
+};
 
 // GSAP'tan bağımsız: sahne kurulur ve son hâli (ışık bırak) çizilir.
 export function prepare() {
@@ -93,9 +99,11 @@ export function prepare() {
     crop: section.querySelector(".turn__state--crop"),
   };
   render(scene, 1, states);
+  states.sun.addEventListener("click", () => select(0));
+  states.crop.addEventListener("click", () => select(1));
 }
 
-export function init({ gsap, reduced }) {
+export function init({ gsap, ScrollTrigger, reduced }) {
   const section = document.querySelector("#s4");
 
   const texts = section.querySelectorAll("[data-anim]");
@@ -111,12 +119,28 @@ export function init({ gsap, reduced }) {
   texts.forEach((t) =>
     gsap.from(t, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 85%" } }),
   );
-  const state = { p: 0 };
-  render(scene, 0, states);
-  gsap.to(state, {
-    p: 1,
-    ease: "power1.inOut",
-    onUpdate: () => render(scene, state.p, states),
-    scrollTrigger: { trigger: section, start: "top 55%", end: "bottom 85%", scrub: 0.8 },
+  const draw = () => render(scene, state.p, states);
+  state.p = 0;
+  draw();
+  // Her tween için yeni nesne: GSAP zaman çizelgesi verilen ayar nesnesine kendini yazar (parent); paylaşılırsa düğme
+  // tween'i durdurulmuş döngüye eklenir ve hiç oynamaz.
+  const move = (p, duration = 1.6) => ({ p, duration, ease: "power1.inOut", onUpdate: draw });
+  const loop = gsap
+    .timeline({ paused: true, repeat: -1 })
+    .to(state, move(1), 2.2) // güneşe dik: 2,2 sn bekler
+    .to(state, move(0), "+=3"); // ışık bırak: 3 sn bekler
+  let picked = false;
+  select = (p) => {
+    picked = true; // ziyaretçi seçti: otomatik dönüş durur
+    loop.kill();
+    gsap.to(state, { ...move(p, 0.9), overwrite: true });
+  };
+  ScrollTrigger.create({
+    trigger: section.querySelector(".turn__card"),
+    start: "center 75%",
+    end: "center 15%",
+    onToggle: (self) => {
+      if (!picked) self.isActive ? loop.play() : loop.pause();
+    },
   });
 }
