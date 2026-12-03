@@ -9,6 +9,8 @@ const SECTION_MODULES = ["hero", "tension", "europe", "turn", "twin", "triangle"
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobile = window.matchMedia("(max-width: 1023px)").matches;
+// Parmakla kaydırılan cihaz (yatay tablet dahil): sahneler JS ile sabitlenmez, CSS sticky ile tutulur.
+const touch = mobile || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 // Animasyon kurulamazsa içerik görünür kalsın.
 function revealAll() {
@@ -186,9 +188,11 @@ async function main() {
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  // Telefonda adres çubuğu açılıp kapandıkça ölçüler yeniden hesaplanmasın (kaydırma ortasında sıçrama yapar).
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const lenis = setupSmoothScroll(gsap, ScrollTrigger);
   setupAnchors(lenis);
-  await initSections(loaded, { gsap, ScrollTrigger, reduced, mobile });
+  await initSections(loaded, { gsap, ScrollTrigger, reduced, mobile, touch });
   // Menü tetikleyicileri sabitlenen sahnelerden sonra kurulur; böylece pin boşluğunu hesaba katar.
   setupNavTheme(ScrollTrigger);
   ScrollTrigger.sort();

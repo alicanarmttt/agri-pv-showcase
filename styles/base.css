@@ -200,3 +200,11 @@ html.i18n-wait body { visibility: hidden; }
 /* Henüz bağlantısı olmayan (yakında) alt bilgi öğesi */
 .footer a.is-soon { cursor: default; }
 .footer .soon { margin-left: .35rem; padding: .1rem .45rem; border-radius: 999px; font-size: .72rem; background: rgba(255, 255, 255, .12); color: var(--muted-light); }
+
+/* Dar / dokunmatik ekran: bulanık arka plan (backdrop-filter) kaydırırken her karede yeniden hesaplanır; yerine daha
+   opak düz renk. Geniş ekranda görünüm değişmez. */
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  .nav.is-light { background: rgba(255, 255, 255, .97); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav.is-scrolled:not(.is-light) { background: rgba(14, 42, 28, .88); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .split__tag:not(.split__tag--final) { background: rgba(14, 42, 28, .68); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

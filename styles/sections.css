@@ -55,6 +55,7 @@
 .split__layer { position: absolute; inset: 0; }
 .split__left { clip-path: inset(0 50% 0 0); }
 .split__right { clip-path: inset(0 0 0 50%); }
+.split__left, .split__left .photo, .split__right, .split__right .photo { will-change: transform; }
 .split__seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--white); box-shadow: 0 0 24px rgba(140, 197, 107, .9); }
 .split__tag {
   position: absolute; top: 1.4rem; padding: .55rem .95rem; border-radius: 999px;
@@ -552,3 +553,23 @@
 /* Galeri notu: ekran görüntüleri Türkçe arayüzü gösterir (yalnız tr dışındaki dillerde dolu) */
 .gallery__note { margin: .75rem 0 0; font-size: .85rem; color: var(--muted); }
 .gallery__note:empty { display: none; }
+
+/* ---------- Telefon: sezon şeridi ekrana sığar (sahne ekranda sabit durduğu için taşan kısım görünmez) ---------- */
+@media (max-width: 1023px) {
+  .season__track { margin-top: 1rem; padding-top: 130px; }
+  .season__row { height: 110px; }
+  .season__outputs { margin-top: 1.2rem; }
+}
+@media (max-width: 640px) {
+  /* Yakın duran evre adları (Ekim/Çıkış, Olgunluk/Hasat) üst üste binmesin: iki sıraya dağılır. */
+  .season__stages { height: 2.6rem; }
+  .season__stages li[data-at="0.25"], .season__stages li[data-at="0.85"] { top: 1.3rem; }
+}
+@media (max-width: 1023px) and (max-height: 760px) {
+  .season { padding-top: 1.2rem; padding-bottom: 1.2rem; }
+  .season__title { font-size: 1.35rem; }
+  .season__sub { font-size: .85rem; }
+  .season__track { padding-top: 90px; }
+  .season__row { height: 74px; }
+  .season__outputs li { padding: .45rem .75rem; }
+}

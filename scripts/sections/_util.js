@@ -35,3 +35,28 @@ export function splitWords(el) {
 export function show(gsap, targets) {
   gsap.set(targets, { autoAlpha: 1, clearProps: "transform" });
 }
+
+// Dokunmatik cihazda sahneyi sabit tutar. ScrollTrigger'ın pin'i öğeyi JS ile position:fixed yapar; parmakla kaydırma
+// tarayıcıda ayrı iş parçacığında aktığı için bu geçiş geç kalır ve sahne sıçrar. CSS sticky'yi tarayıcı kendisi uygular.
+// Öğe, "kendi boyu + distance" yüksekliğinde bir sarmalayıcıya alınır. Dönen değer ScrollTrigger'a (pin'siz) verilir.
+export function stickyStage(ScrollTrigger, el, distance) {
+  const track = document.createElement("div");
+  track.style.marginTop = getComputedStyle(el).marginTop;
+  el.before(track);
+  track.appendChild(el);
+  el.style.marginTop = "0";
+  el.style.position = "sticky";
+  let top = 0;
+  let length = 0;
+  const measure = () => {
+    const vh = document.documentElement.clientHeight;
+    const nav = document.querySelector(".nav")?.offsetHeight || 0;
+    top = Math.round(Math.max(nav, (vh - el.offsetHeight) / 2));
+    length = Math.round(distance(vh));
+    el.style.top = `${top}px`;
+    track.style.height = `${el.offsetHeight + length}px`;
+  };
+  measure();
+  ScrollTrigger.addEventListener("refreshInit", measure);
+  return { trigger: track, start: () => `top ${top}px`, end: () => `+=${length}`, invalidateOnRefresh: true };
+}

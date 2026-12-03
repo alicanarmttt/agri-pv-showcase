@@ -2,6 +2,8 @@
 // Altında sezon şeridi: bir buğday sırası; her başak sezonda kendi tarihini temsil eder (solda fide, sağda olgun),
 // kaydırma o tarihi geçince belirir. Sabitleme yok; sahne CSS sticky ile yanda durur.
 
+import { stickyStage } from "./_util.js";
+
 const NS = "http://www.w3.org/2000/svg";
 // Şematik saatlik fiyat profili (0–1, birimsiz): sahnede "Şematik gün" etiketiyle gösterilir, veri değildir.
 const PRICE_SHAPE = [0.55, 0.5, 0.46, 0.44, 0.45, 0.5, 0.62, 0.78, 0.74, 0.6, 0.48, 0.4, 0.38, 0.4, 0.46, 0.56, 0.7, 0.88, 1, 0.96, 0.86, 0.76, 0.66, 0.6];
@@ -83,7 +85,7 @@ export function prepare() {
   renderSeason(section, 1);
 }
 
-export function init({ gsap, ScrollTrigger, reduced }) {
+export function init({ gsap, ScrollTrigger, reduced, touch }) {
   const section = document.querySelector("#s5");
   const steps = [...section.querySelectorAll(".twin-step")];
   const texts = section.querySelectorAll("[data-anim]");
@@ -117,14 +119,19 @@ export function init({ gsap, ScrollTrigger, reduced }) {
   const season = { p: 0 };
   renderSeason(section, 0);
   // Olgunluğa (0.85) kadar sabitlenir; olgunluktan hasata (0.85 -> 1) geçerken sayfa aşağı kaymaya başlar.
-  const pinTrigger = ScrollTrigger.create({
-    trigger: seasonBox,
-    start: "center center",
-    end: () => `+=${Math.round(window.innerHeight * 0.9)}`,
-    pin: true,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-  });
+  // Dokunmatikte pin yok (bkz. stickyStage).
+  const pinTrigger = ScrollTrigger.create(
+    touch
+      ? stickyStage(ScrollTrigger, seasonBox, (vh) => vh * 0.9)
+      : {
+          trigger: seasonBox,
+          start: "center center",
+          end: () => `+=${Math.round(window.innerHeight * 0.9)}`,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+  );
   gsap
     .timeline({
       defaults: { ease: "none" },
@@ -132,7 +139,7 @@ export function init({ gsap, ScrollTrigger, reduced }) {
       scrollTrigger: {
         start: () => pinTrigger.start,
         end: () => pinTrigger.end + Math.round(window.innerHeight * 0.3),
-        scrub: 0.6,
+        scrub: touch ? true : 0.6,
         invalidateOnRefresh: true,
       },
     })

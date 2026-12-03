@@ -1,8 +1,8 @@
 // 2. Gerilim: büyük metin kaydırdıkça kelime kelime koyulaşır. Bölünmüş sahne (tarla | santral) ekranın ortasına
 // gelince sabitlenir; kaydırma iki yarıyı yanlara açar, alttaki Agri-PV görününce sayfa akmaya devam eder.
-import { splitWords } from "./_util.js";
+import { splitWords, stickyStage } from "./_util.js";
 
-export function init({ gsap, reduced }) {
+export function init({ gsap, ScrollTrigger, reduced, touch }) {
   const section = document.querySelector("#s2");
   const text = section.querySelector(".tension__text");
   const words = splitWords(text).filter((w) => w.classList.contains("word"));
@@ -26,14 +26,19 @@ export function init({ gsap, reduced }) {
   });
 
   const stage = section.querySelector(".split");
-  const split = gsap.timeline({
-    scrollTrigger: { trigger: stage, start: "center center", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1 },
-    defaults: { ease: "none" },
-  });
+  // Masaüstü: ScrollTrigger pin. Dokunmatik: CSS sticky ve parmağı gecikmesiz izleyen scrub.
+  const scrollTrigger = touch
+    ? { ...stickyStage(ScrollTrigger, stage, (vh) => vh * 0.9), scrub: true }
+    : { trigger: stage, start: "center center", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1 };
+  const split = gsap.timeline({ scrollTrigger, defaults: { ease: "none" } });
   // Başta kısa bir duruş: iki ayrı dünya tam görünür; sonra yarılar yanlara açılır, en sonda Agri-PV etiketi.
   split
-    .to(left, { clipPath: "inset(0% 100% 0% 0%)", duration: 0.6 }, 0.2)
-    .to(right, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.6 }, 0.2)
+    // Yarı dışarı kayar, içindeki fotoğraf ters yönde aynı miktarda kayar: fotoğraf yerinde durur, kenar açılır.
+    // clip-path animasyonu her karede yeniden boyardı; transform'u ekran kartı yapar.
+    .to(left, { xPercent: -50, duration: 0.6 }, 0.2)
+    .to(left.querySelector(".photo"), { xPercent: 50, duration: 0.6 }, 0.2)
+    .to(right, { xPercent: 50, duration: 0.6 }, 0.2)
+    .to(right.querySelector(".photo"), { xPercent: -50, duration: 0.6 }, 0.2)
     .to(seam, { autoAlpha: 0, duration: 0.2 }, 0.2)
     .to(tags, { autoAlpha: 0, duration: 0.2 }, 0.2)
     .fromTo(final, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.15 }, 0.8)
