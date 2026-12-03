@@ -102,11 +102,18 @@ export function init({ gsap, ScrollTrigger, reduced }) {
   texts.forEach((t) =>
     gsap.from(t, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 85%" } }),
   );
+  // Etkinleşme çizgisi: yazının göründüğü alanın ortası (geniş ekranda menünün altı, dar ekranda sahnenin altı).
+  const wrap = section.querySelector(".twin__stage-wrap");
+  const line = () => {
+    const nav = parseFloat(getComputedStyle(wrap).top) || 0;
+    const top = window.matchMedia("(max-width: 1023px)").matches ? nav + wrap.offsetHeight : nav;
+    return Math.round((top + document.documentElement.clientHeight) / 2);
+  };
   steps.forEach((step) => {
     ScrollTrigger.create({
       trigger: step,
-      start: "top 62%",
-      end: "bottom 38%",
+      start: () => `top ${line()}px`,
+      end: () => `bottom ${line()}px`,
       onToggle: (self) => step.classList.toggle("is-active", self.isActive),
       onEnter: () => setLayer(section, step.dataset.layer, true),
       onLeaveBack: () => setLayer(section, step.dataset.layer, false),

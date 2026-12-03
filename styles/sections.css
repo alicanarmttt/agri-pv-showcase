@@ -178,8 +178,11 @@
 /* ---------- s5 Dijital ikiz ---------- */
 .twin__head .h2 { margin: 1.4rem 0 0; max-width: 20ch; }
 .twin__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); align-items: start; }
-.twin__stage-wrap { position: sticky; top: calc(var(--nav-h) + 3vh); }
-.twin__stage { position: relative; aspect-ratio: 1 / 1; max-height: 78vh; border-radius: var(--radius-lg); overflow: hidden; background: var(--forest-2); }
+/* Sahne, menünün altında kalan alanın düşey ortasında durur; boyu ekran yüksekliğine sığar. Her adım yazısı aynı alanda
+   ortalanır, böylece etkin yazı sahnenin tam yanında olur. */
+.twin { --twin-view: calc(100svh - var(--nav-h)); --twin-step-h: calc(var(--twin-view) * .72); }
+.twin__stage-wrap { position: sticky; top: var(--nav-h); height: var(--twin-view); display: flex; align-items: center; }
+.twin__stage { position: relative; width: min(100%, calc(var(--twin-view) - 6svh)); margin: 0 auto; aspect-ratio: 1 / 1; border-radius: var(--radius-lg); overflow: hidden; background: var(--forest-2); }
 .twin__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .twin__rows rect { fill: var(--panel); opacity: .9; }
 .twin__layer { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
@@ -207,9 +210,10 @@
 .twin__bars { display: flex; align-items: flex-end; gap: 2px; height: 52px; margin-top: .5rem; }
 .twin__bars span { flex: 1; border-radius: 2px 2px 0 0; background: var(--panel); opacity: .85; }
 
-.twin__steps { list-style: none; margin: 0; padding: 4vh 0 34vh; display: grid; gap: clamp(6rem, 22vh, 14rem); }
+.twin__steps { list-style: none; margin: 0; padding: calc((var(--twin-view) - var(--twin-step-h)) / 2) 0; }
+.twin-step { min-height: var(--twin-step-h); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .twin-step { transition: opacity .5s var(--ease-out); }
-.js .twin-step { opacity: .38; }
+.js .twin-step { opacity: .5; }
 .js .twin-step.is-active { opacity: 1; }
 .twin-step__no { font: 700 .8rem/1 var(--font-body); letter-spacing: .12em; color: var(--leaf); }
 .twin-step h3 { margin: .7rem 0 .6rem; font-size: var(--fs-h3); }
@@ -259,9 +263,11 @@
 
 @media (max-width: 1023px) {
   .twin__grid { grid-template-columns: 1fr; gap: 0; }
-  .twin__stage-wrap { top: var(--nav-h); z-index: 2; background: var(--white); margin: 0 calc(-1 * var(--gutter)); padding: .75rem var(--gutter); }
-  .twin__stage { aspect-ratio: 4 / 3; max-height: 46vh; margin: 0 auto; }
-  .twin__steps { padding-top: 2rem; gap: 30vh; }
+  /* Dar ekran: sahne üstte sabit, her adım altta kalan alanın ortasında. */
+  .twin { --twin-stage-h: min(40svh, calc((100vw - 2 * var(--gutter)) * .75)); --twin-step-h: calc(var(--twin-view) - var(--twin-stage-h) - 1.5rem); }
+  .twin__stage-wrap { display: block; height: auto; z-index: 2; background: var(--white); margin: 0 calc(-1 * var(--gutter)); padding: .75rem var(--gutter); }
+  .twin__stage { width: calc(var(--twin-stage-h) * 4 / 3); height: var(--twin-stage-h); aspect-ratio: auto; }
+  .twin__steps { padding: 0; }
   .twin__card { width: calc(50% - 1.6rem); padding: .6rem .7rem; }
   .twin__card--weather { top: auto; bottom: 1.2rem; right: 1.2rem; }
   .twin__card--price { left: 1.2rem; }
@@ -562,4 +568,11 @@
   .season__stages { height: 2.6rem; }
   .season__stages li[data-at="0.25"], .season__stages li[data-at="0.85"] { top: 1.3rem; }
   .season__row { bottom: calc(6px + 3.6rem); }
+}
+
+/* Kısa telefon ekranı: en uzun adım yazısı da sahnenin altına sığsın. */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .twin { --twin-stage-h: 34svh; }
+  .twin-step h3 { margin: .35rem 0 .35rem; font-size: 1.35rem; }
+  .twin-step p { font-size: .94rem; line-height: 1.45; }
 }
