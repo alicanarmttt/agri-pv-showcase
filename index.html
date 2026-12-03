@@ -463,16 +463,10 @@
               <p data-i18n="s9.p.2">Günün planı ve her kararın gerekçesi, saat saat.</p>
             </li>
             <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.3">Analiz · Özet ve PTF</span></div><img data-i18n-attr="alt:s9.alt.img.3" src="./assets/screenshots/analysis1.webp" alt="Analiz ekranı: senaryo kıyası tablosu, enerji, gelir, PTF profili ve çalışma modu dağılımı" loading="lazy" width="1600" height="2075"></div>
-              <p data-i18n="s9.span.3" class="shot__name">Analiz · Özet ve PTF</p>
+              <div class="shot__frame" data-slides="./assets/screenshots/analysis1.webp|s9.slide.3.1,./assets/screenshots/analysis2.webp|s9.slide.3.2,./assets/screenshots/analysis3.webp|s9.slide.3.3"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.3">Analiz</span><em data-i18n="s9.badge.3" class="shot__count">3 ekran</em></div><img data-i18n-attr="alt:s9.alt.img.3" src="./assets/screenshots/analysis1.webp" alt="Analiz ekranı: senaryoların enerji, gelir ve bitki kıyası" loading="lazy" width="1131" height="676"></div>
+              <p data-i18n="s9.span.3" class="shot__name">Analiz</p>
               <h3 data-i18n="s9.h3.3">Hangi senaryo kazandırır?</h3>
-              <p data-i18n="s9.p.3">Enerji, gelir, PTF profili ve mod dağılımı yan yana.</p>
-            </li>
-            <li class="shot">
-              <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.3b">Analiz · Bitki ve Şeritler</span></div><img data-i18n-attr="alt:s9.alt.img.3b" src="./assets/screenshots/analysis2.webp" alt="Analiz ekranı: WOFOST bitki gelişimi, zemin ışığı, su dengesi, 8 şerit verim dağılımı ve adım oynatıcı" loading="lazy" width="1600" height="812"></div>
-              <p data-i18n="s9.span.3b" class="shot__name">Analiz · Bitki ve Şeritler</p>
-              <h3 data-i18n="s9.h3.3b">Bitki ve su nasıl etkilenir?</h3>
-              <p data-i18n="s9.p.3b">WOFOST gelişimi, zemin ışığı, su dengesi ve 8 şerit verimi.</p>
+              <p data-i18n="s9.p.3">Enerji, gelir, bitki ve su; senaryolar yan yana.</p>
             </li>
             <li class="shot">
               <div class="shot__frame"><div class="shot__bar"><i></i><i></i><i></i><span data-i18n="s9.span.4">Satış öncesi rapor</span></div><img data-i18n-attr="alt:s9.alt.img.4" src="./assets/screenshots/simulation-report.webp" alt="Satış öncesi rapor sayfası: özet ve kaynak eki" loading="lazy" width="1600" height="2300"></div>
@@ -554,8 +548,16 @@
 
   <dialog data-i18n-attr="aria-label:dialog.aria-label.lightbox" class="lightbox" data-lenis-prevent aria-label="Ekran görüntüsü, büyütülmüş">
     <button data-i18n-attr="aria-label:dialog.aria-label.lightbox__close" class="lightbox__close" type="button" aria-label="Kapat">×</button>
-    <div class="lightbox__body"><img alt=""></div>
-    <p class="lightbox__caption"></p>
+    <div class="lightbox__stage">
+      <button data-i18n-attr="aria-label:dialog.aria-label.prev" class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Önceki ekran" hidden>‹</button>
+      <div class="lightbox__body"><img alt=""></div>
+      <button data-i18n-attr="aria-label:dialog.aria-label.next" class="lightbox__nav lightbox__nav--next" type="button" aria-label="Sonraki ekran" hidden>›</button>
+    </div>
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <span class="lightbox__counter" hidden></span>
+    </div>
+    <div class="lightbox__thumbs" role="tablist" hidden></div>
   </dialog>
 
   <script src="./vendor/gsap.min.js" defer></script>
