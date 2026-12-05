@@ -1,11 +1,26 @@
-// 1b. Teknik tanıtım videosu: Hero butonundan açılan video modalı + sayfa içi gömülü oynatıcı senkronu.
+// 1b. Teknik tanıtım videosu: Hero butonundan açılan video modalı + tıklayınca başlayan sayfa içi oynatıcı.
 
 export function prepare() {
   const modal = document.querySelector(".video-modal");
   const modalVideo = modal?.querySelector("video");
   const closeBtn = modal?.querySelector(".video-modal__close");
   const inlineVideo = document.querySelector(".film__video");
+  const inlineCover = document.querySelector("[data-play-inline]");
   const triggers = document.querySelectorAll("[data-open-video]");
+
+  // Sayfa içi video: kapağın herhangi bir yerine (özellikle play butonuna) tıklayınca başlar ve kontroller açılır.
+  if (inlineVideo && inlineCover) {
+    inlineCover.addEventListener("click", () => {
+      inlineCover.hidden = true;
+      inlineVideo.controls = true;
+      inlineVideo.play().catch(() => {});
+    });
+    inlineVideo.addEventListener("ended", () => {
+      inlineVideo.controls = false;
+      inlineVideo.load();
+      inlineCover.hidden = false;
+    });
+  }
 
   if (!modal || !modalVideo || typeof modal.showModal !== "function") return;
 

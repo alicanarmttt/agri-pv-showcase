@@ -613,6 +613,7 @@
 }
 
 .film__stage {
+  position: relative;
   max-width: 1020px;
   margin: 0 auto;
   border-radius: 20px;
@@ -620,6 +621,26 @@
   background: #07150e;
   border: 1px solid rgba(140, 197, 107, 0.28);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.film__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.film__cover:hover {
+  background: rgba(140, 197, 107, 0.06);
+}
+
+.film__cover[hidden] {
+  display: none;
 }
 
 .film__video {
