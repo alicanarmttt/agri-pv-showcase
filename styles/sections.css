@@ -576,3 +576,130 @@
   .twin-step h3 { margin: .35rem 0 .35rem; font-size: 1.35rem; }
   .twin-step p { font-size: .94rem; line-height: 1.45; }
 }
+
+
+/* ── 1b. Teknik tanıtım videosu (.film) & Video Modal (.video-modal) ── */
+.btn--video .btn__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78em;
+  color: var(--leaf-bright, #8cc56b);
+}
+
+.film {
+  background: radial-gradient(circle at 50% 18%, #153b27 0%, var(--forest, #0e2a1c) 68%, #091d13 100%);
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  border-top: 1px solid rgba(140, 197, 107, 0.14);
+}
+
+.film__head {
+  max-width: 46rem;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.film__head .eyebrow {
+  color: var(--leaf-bright, #8cc56b);
+}
+
+.film__title {
+  color: #ffffff;
+}
+
+.film__lead {
+  margin-inline: auto;
+  color: rgba(246, 248, 243, 0.8);
+}
+
+.film__stage {
+  max-width: 1020px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #07150e;
+  border: 1px solid rgba(140, 197, 107, 0.28);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.film__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #07150e;
+}
+
+.film__note {
+  max-width: 1020px;
+  margin: 1rem auto 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgba(246, 248, 243, 0.66);
+}
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1080px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid rgba(140, 197, 107, 0.32);
+  border-radius: 18px;
+  background: #07150e;
+  color: #f6f8f3;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+  overflow: visible;
+}
+
+.video-modal::backdrop {
+  background: rgba(6, 18, 12, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.video-modal__stage {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #07150e;
+}
+
+.video-modal__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 4rem);
+  background: #07150e;
+}
+
+.video-modal__close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #0e2a1c;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.video-modal__close:hover {
+  background: #1a4730;
+  transform: scale(1.06);
+}
+
+@media (max-width: 640px) {
+  .video-modal__close {
+    top: 10px;
+    right: 10px;
+  }
+}

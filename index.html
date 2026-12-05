@@ -85,6 +85,7 @@
         <p data-i18n="s1.hero__lead" class="hero__lead" data-anim>Bitkiyi, ışığı ve elektrik fiyatını birlikte okuyan karar motoru. Projenizin katma değerini kurmadan önce görün.</p>
         <div class="hero__actions" data-anim>
           <a data-i18n="s1.btn" class="btn btn--primary" href="#s10">Demo talep et <span class="arrow" aria-hidden="true">↓</span></a>
+          <button type="button" data-i18n="s1.btn.video" class="btn btn--ghost btn--video" data-open-video><span class="btn__play" aria-hidden="true">▶</span> 1 dk tanıtımı izle</button>
           <a data-i18n="s1.btn.2" class="btn btn--ghost" href="#s7">Keşfet <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -95,6 +96,23 @@
           <span data-i18n="s1.span">Güneş ve bitki simülasyonu</span><i></i><span data-i18n="s1.span.2">Saatlik fiyat odaklı takip</span><i></i><span data-i18n="s1.span.3">Kurulum öncesi gelir hesabı</span><i></i>
           <span data-i18n="s1.span">Güneş ve bitki simülasyonu</span><i></i><span data-i18n="s1.span.2">Saatlik fiyat odaklı takip</span><i></i><span data-i18n="s1.span.3">Kurulum öncesi gelir hesabı</span><i></i>
         </div>
+      </div>
+    </section>
+
+    <!-- 1b. 1 Dakikalık Teknik Tanıtım Videosu -->
+    <section id="s-video" class="section section--dark film" data-nav="dark" data-module="film">
+      <div class="wrap">
+        <div class="film__head">
+          <p data-i18n="film.eyebrow" class="eyebrow">Teknik tanıtım</p>
+          <h2 data-i18n="film.h2" class="h2 film__title" data-anim>Tüm sistemi <span class="hl-leaf">1 dakikada</span> görün.</h2>
+          <p data-i18n="film.lead" class="lead film__lead" data-anim>40 nokta / 8 gölge şeridi, panel altı mikroklima, WOFOST bitki ikizi, saatlik EPİAŞ karar motoru ve 18 sezonluk P50/P90 fizibilitesi.</p>
+        </div>
+        <div class="film__stage" data-anim>
+          <video class="film__video" controls playsinline preload="none" poster="./assets/video-poster.jpg">
+            <source src="./agri-pv-optimizer-github.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p data-i18n="film.note" class="film__note">01:08 · Türkçe seslendirme · Simülasyon sonuçları Ar-Ge çalışmasına dayanır, saha ölçümü değildir.</p>
       </div>
     </section>
 
@@ -558,6 +576,15 @@
       <span class="lightbox__counter" hidden></span>
     </div>
     <div class="lightbox__thumbs" role="tablist" hidden></div>
+  </dialog>
+
+  <dialog data-i18n-attr="aria-label:film.aria-label.modal" class="video-modal" data-lenis-prevent aria-label="1 dakikalık teknik tanıtım videosu">
+    <button data-i18n-attr="aria-label:film.aria-label.close" class="video-modal__close" type="button" aria-label="Kapat">×</button>
+    <div class="video-modal__stage">
+      <video class="video-modal__video" controls playsinline preload="none" poster="./assets/video-poster.jpg">
+        <source src="./agri-pv-optimizer-github.mp4" type="video/mp4">
+      </video>
+    </div>
   </dialog>
 
   <script src="./vendor/gsap.min.js" defer></script>
