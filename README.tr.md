@@ -4,7 +4,7 @@
 
 Aynı tarlada hem ürün hem elektrik üreten **Agri-PV** sistemleri için karar motoru ve simülasyon yazılımı. Gerçek konum, gerçek hava ve gerçek saatlik elektrik fiyatıyla çalışır; panelin her saat hangi açıda duracağına bitkinin ihtiyacını ve elektriğin o saatteki değerini birlikte tartarak karar verir.
 
-**Tanıtım sitesi:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=tr · **Geliştirici:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
+**Tanıtım sitesi:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=tr · **Tanıtım videosu (01:08):** https://alicanarmttt.github.io/agri-pv-showcase/video.html · **Geliştirici:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
 
 > Bu depo projenin vitrinidir: tanıtım sitesini (Türkçe, İngilizce, Almanca), bu teknik özeti ve seçilmiş [kod örneklerini](code-samples/) içerir. Ürünün kaynak kodu (Python motoru, Node sunucusu, React arayüzü) ve akıllı karar motorunun çekirdeği özel bir depoda tutulur; mimari ya da kod üzerine konuşmaktan memnuniyet duyarım.
 
@@ -14,6 +14,15 @@ Aynı tarlada hem ürün hem elektrik üreten **Agri-PV** sistemleri için karar
 | **Teknoloji** | Python (FastAPI, pvlib, PCSE/WOFOST) · Node.js · React |
 | **Durum** | Ar-Ge. Simülasyon PVGIS ve yayımlanmış bir deneyle doğrulandı; sahada henüz denenmedi |
 | **Ölçek** | yaklaşık 48 bin satır kod · 1.200'ü aşkın otomatik test |
+
+### 1 Dakikalık Teknik Tanıtım Videosu
+
+<p align="center">
+  <a href="https://alicanarmttt.github.io/agri-pv-showcase/video.html">
+    <img src="assets/video-poster.jpg" alt="Agri-PV Optimizer — 1 Dakikalık Teknik Tanıtım Videosunu İzle" width="100%">
+  </a>
+</p>
+<p align="center"><sub>Oynatmak için görsele tıklayın (01:08 · Türkçe seslendirme).</sub></p>
 
 <p align="center">
   <img src="assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı" width="49%">

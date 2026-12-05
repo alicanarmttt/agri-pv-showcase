@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri-PV Optimizer — Teknik Tanıtım Videosu</title>
+    <meta name="description" content="Agri-PV Optimizer 1 dakikalık teknik tanıtım videosu." />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at 50% 25%, #163d29 0%, #0e2a1c 65%, #081910 100%);
+        color: #f6f8f3;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 32px 20px; gap: 22px;
+      }
+      .header {
+        width: 100%; max-width: 1080px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+      .title span { color: #8cc56b; }
+      .links { display: flex; gap: 12px; flex-wrap: wrap; }
+      .btn {
+        text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 8px 16px; border-radius: 999px;
+        color: #f6f8f3; background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(140,197,107,0.35);
+        transition: background 0.15s ease;
+      }
+      .btn:hover { background: rgba(140,197,107,0.22); }
+      .player-wrap {
+        width: 100%; max-width: 1080px;
+        border-radius: 18px; overflow: hidden;
+        background: #07150e;
+        border: 1px solid rgba(140,197,107,0.3);
+        box-shadow: 0 28px 70px rgba(0,0,0,0.5);
+      }
+      video { width: 100%; height: auto; display: block; }
+      .note { font-size: 13px; color: rgba(246,248,243,0.7); text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="title">Agri-PV <span>Optimizer</span> · Teknik Tanıtım (01:08)</div>
+      <div class="links">
+        <a class="btn" href="./?lang=tr">Tanıtım Sitesi</a>
+        <a class="btn" href="https://github.com/alicanarmttt/agri-pv-showcase">GitHub Showcase</a>
+      </div>
+    </div>
+    <div class="player-wrap">
+      <video controls playsinline preload="metadata" poster="assets/video-poster.jpg">
+        <source src="agri-pv-optimizer-github.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <p class="note">Türkçe seslendirme · Simülasyon sonuçları Ar-Ge çalışmasına dayanır, saha ölçümü değildir.</p>
+  </body>
+</html>

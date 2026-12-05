@@ -4,7 +4,7 @@
 
 Entscheidungsmotor und Simulationssoftware für **Agri-PV**-Systeme: Solarpaneele über einem Feld, auf dem weiter Pflanzen wachsen. Das System arbeitet mit echtem Standort, echtem Wetter und echten Stundenpreisen für Strom und entscheidet jede Stunde, in welchem Winkel die Paneele stehen sollen – indem es den Bedarf der Pflanze gegen den Wert des Stroms in genau dieser Stunde abwägt.
 
-**Projektseite:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=de · **Entwickler:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
+**Projektseite:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=de · **Überblicksvideo (01:08, TR):** https://alicanarmttt.github.io/agri-pv-showcase/video.html · **Entwickler:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
 
 > Dieses Repository ist das Schaufenster des Projekts: Es enthält die Projektseite (Türkisch, Englisch, Deutsch), diese technische Zusammenfassung und einige ausgewählte [Codebeispiele](code-samples/). Der Quellcode des Produkts (Python-Motor, Node-Server, React-Oberfläche) und der Kern des intelligenten Entscheidungsmotors liegen in einem privaten Repository. Über Architektur und Code spreche ich gern im Gespräch.
 
@@ -14,6 +14,15 @@ Entscheidungsmotor und Simulationssoftware für **Agri-PV**-Systeme: Solarpaneel
 | **Stack** | Python (FastAPI, pvlib, PCSE/WOFOST) · Node.js · React |
 | **Status** | F&E. Simulation gegen PVGIS und einen veröffentlichten Versuch validiert; noch nicht im Feld erprobt |
 | **Umfang** | rund 48 Tausend Codezeilen · über 1.200 automatisierte Tests |
+
+### 1-Minuten-Techniküberblick (Video)
+
+<p align="center">
+  <a href="https://alicanarmttt.github.io/agri-pv-showcase/video.html">
+    <img src="assets/video-poster.jpg" alt="Agri-PV Optimizer — 1-Minuten-Techniküberblick ansehen" width="100%">
+  </a>
+</p>
+<p align="center"><sub>Zum Abspielen anklicken (01:08 · türkische Sprachausgabe).</sub></p>
 
 <p align="center">
   <img src="assets/screenshots/live-field-light.webp" alt="Ansicht Live-Feld" width="49%">
