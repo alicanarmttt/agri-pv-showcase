@@ -4,7 +4,7 @@
 
 A decision engine and simulation software for **Agri-PV** systems: solar panels above a field that keeps growing crops. It works with a real location, real weather and real hourly electricity prices, and decides at which angle the panels should stand every hour by weighing what the crop needs against what the electricity is worth at that moment.
 
-**Project site:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=en · **Overview video (01:08, TR):** https://alicanarmttt.github.io/agri-pv-showcase/video.html · **Developer:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
+**Project site:** https://alicanarmttt.github.io/agri-pv-showcase/?lang=en · **Overview video (01:15):** https://alicanarmttt.github.io/agri-pv-showcase/video.html?lang=en · **Developer:** Alican Armut · [LinkedIn](https://www.linkedin.com/in/alicanarmut/)
 
 > This repository is the project's showcase: it holds the project site (Turkish, English, German), this technical summary and a few selected [code samples](code-samples/). The product's source code (Python engine, Node server, React interface) and the core of the smart decision engine live in a private repository. I am happy to walk through the architecture or the code in a conversation.
 
@@ -18,11 +18,11 @@ A decision engine and simulation software for **Agri-PV** systems: solar panels 
 ### 1-Minute Technical Overview Video
 
 <p align="center">
-  <a href="https://alicanarmttt.github.io/agri-pv-showcase/video.html">
-    <img src="assets/video-poster.jpg" alt="Agri-PV Optimizer — Watch 1-Minute Technical Overview Video" width="100%">
+  <a href="https://alicanarmttt.github.io/agri-pv-showcase/video.html?lang=en">
+    <img src="assets/video-poster-en.jpg" alt="Agri-PV Optimizer — Watch 1-Minute Technical Overview Video" width="100%">
   </a>
 </p>
-<p align="center"><sub>Click to watch (01:08 · Turkish voiceover).</sub></p>
+<p align="center"><sub>Click to watch (01:15 · English voiceover).</sub></p>
 
 <p align="center">
   <img src="assets/screenshots/live-field-light.webp" alt="Live Field screen" width="49%">

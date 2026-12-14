@@ -1,4 +1,21 @@
-// 1b. Teknik tanıtım videosu: Hero butonundan açılan video modalı + tıklayınca başlayan sayfa içi oynatıcı.
+import { lang } from "../i18n.js";
+
+// 1b. Teknik tanıtım videosu: aktif dile (TR/EN/DE) göre video ve kapak seçimi,
+// Hero butonundan açılan video modalı + tıklayınca başlayan sayfa içi oynatıcı.
+const MEDIA = {
+  tr: { src: "./agri-pv-optimizer-github.mp4", poster: "./assets/video-poster.jpg" },
+  en: { src: "./agri-pv-optimizer-github-en.mp4", poster: "./assets/video-poster-en.jpg" },
+  de: { src: "./agri-pv-optimizer-github-de.mp4", poster: "./assets/video-poster-de.jpg" },
+};
+
+function applyVideoLang(videoEl, cfg) {
+  if (!videoEl || !cfg) return;
+  videoEl.poster = cfg.poster;
+  const source = videoEl.querySelector("source");
+  if (source) source.src = cfg.src;
+  else videoEl.src = cfg.src;
+  videoEl.load();
+}
 
 export function prepare() {
   const modal = document.querySelector(".video-modal");
@@ -7,6 +24,12 @@ export function prepare() {
   const inlineVideo = document.querySelector(".film__video");
   const inlineCover = document.querySelector("[data-play-inline]");
   const triggers = document.querySelectorAll("[data-open-video]");
+
+  const activeMedia = MEDIA[lang] || MEDIA.tr;
+  if (lang !== "tr") {
+    applyVideoLang(inlineVideo, activeMedia);
+    applyVideoLang(modalVideo, activeMedia);
+  }
 
   // Sayfa içi video: kapağın herhangi bir yerine (özellikle play butonuna) tıklayınca başlar ve kontroller açılır.
   if (inlineVideo && inlineCover) {

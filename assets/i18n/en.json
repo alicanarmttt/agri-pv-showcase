@@ -13,7 +13,7 @@
   "s1.btn.video": "<span class=\"btn__play\" aria-hidden=\"true\">▶</span> Watch 1-min overview",
   "s1.btn.2": "Explore <span aria-hidden=\"true\">↓</span>",
   "film.h2": "Project overview",
-  "film.note": "01:08 · Turkish voiceover · Simulation results come from R&D and are not field measurements.",
+  "film.note": "01:15 · English voiceover · Simulation results come from R&D and are not field measurements.",
   "film.aria-label.play": "Play video",
   "film.aria-label.modal": "1-minute technical overview video",
   "film.aria-label.close": "Close",

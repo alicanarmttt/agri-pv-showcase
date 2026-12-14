@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agri-PV Optimizer — Teknik Tanıtım Videosu</title>
-    <meta name="description" content="Agri-PV Optimizer 1 dakikalık teknik tanıtım videosu." />
+    <title>Agri-PV Optimizer — Technical Overview Video</title>
+    <meta name="description" content="Agri-PV Optimizer 1-minute technical overview video (TR / EN / DE)." />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
@@ -21,7 +21,13 @@
       }
       .title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
       .title span { color: #8cc56b; }
-      .links { display: flex; gap: 12px; flex-wrap: wrap; }
+      .links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .lang-group { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(140,197,107,0.28); }
+      .lang-btn {
+        border: 0; background: transparent; color: rgba(246,248,243,0.75);
+        font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      }
+      .lang-btn.is-active { background: #619048; color: #fff; }
       .btn {
         text-decoration: none; font-size: 14px; font-weight: 600;
         padding: 8px 16px; border-radius: 999px;
@@ -37,23 +43,91 @@
         border: 1px solid rgba(140,197,107,0.3);
         box-shadow: 0 28px 70px rgba(0,0,0,0.5);
       }
-      video { width: 100%; height: auto; display: block; }
+      video { width: 100%; height: auto; display: block; cursor: pointer; }
       .note { font-size: 13px; color: rgba(246,248,243,0.7); text-align: center; }
     </style>
   </head>
   <body>
     <div class="header">
-      <div class="title">Agri-PV <span>Optimizer</span> · Teknik Tanıtım (01:08)</div>
+      <div class="title" id="v-title">Agri-PV <span>Optimizer</span> · Teknik Tanıtım (01:08)</div>
       <div class="links">
-        <a class="btn" href="./?lang=tr">Tanıtım Sitesi</a>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+        </div>
+        <a class="btn" id="site-link" href="./?lang=tr">Tanıtım Sitesi</a>
         <a class="btn" href="https://github.com/alicanarmttt/agri-pv-showcase">GitHub Showcase</a>
       </div>
     </div>
     <div class="player-wrap">
-      <video id="v" playsinline preload="metadata" poster="assets/video-poster.jpg" style="cursor:pointer" onclick="if(this.paused){this.controls=true;this.play();}">
-        <source src="agri-pv-optimizer-github.mp4" type="video/mp4" />
+      <video id="v" playsinline preload="metadata" poster="assets/video-poster.jpg">
+        <source id="v-src" src="agri-pv-optimizer-github.mp4" type="video/mp4" />
       </video>
     </div>
-    <p class="note">Türkçe seslendirme · Simülasyon sonuçları Ar-Ge çalışmasına dayanır, saha ölçümü değildir.</p>
+    <p class="note" id="v-note">01:08 · Türkçe seslendirme · Simülasyon sonuçları Ar-Ge çalışmasına dayanır, saha ölçümü değildir.</p>
+    <script>
+      const CFG = {
+        tr: {
+          title: 'Agri-PV <span>Optimizer</span> · Teknik Tanıtım (01:08)',
+          site: 'Tanıtım Sitesi',
+          href: './?lang=tr',
+          src: 'agri-pv-optimizer-github.mp4',
+          poster: 'assets/video-poster.jpg',
+          note: '01:08 · Türkçe seslendirme · Simülasyon sonuçları Ar-Ge çalışmasına dayanır, saha ölçümü değildir.'
+        },
+        en: {
+          title: 'Agri-PV <span>Optimizer</span> · Technical Overview (01:15)',
+          site: 'Project Site',
+          href: './?lang=en',
+          src: 'agri-pv-optimizer-github-en.mp4',
+          poster: 'assets/video-poster-en.jpg',
+          note: '01:15 · English voiceover · Simulation results come from R&D and are not field measurements.'
+        },
+        de: {
+          title: 'Agri-PV <span>Optimizer</span> · Techniküberblick (01:12)',
+          site: 'Projektseite',
+          href: './?lang=de',
+          src: 'agri-pv-optimizer-github-de.mp4',
+          poster: 'assets/video-poster-de.jpg',
+          note: '01:12 · Deutsche Sprachausgabe · Simulationsergebnisse stammen aus F&E und sind keine Feldmessungen.'
+        }
+      };
+      const v = document.getElementById('v');
+      const vSrc = document.getElementById('v-src');
+      const vTitle = document.getElementById('v-title');
+      const vNote = document.getElementById('v-note');
+      const siteLink = document.getElementById('site-link');
+      const btns = document.querySelectorAll('.lang-btn');
+
+      v.addEventListener('click', () => {
+        if (v.paused && !v.controls) { v.controls = true; v.play().catch(() => {}); }
+      });
+
+      function setLang(code) {
+        const c = CFG[code] || CFG.tr;
+        document.documentElement.lang = code;
+        vTitle.innerHTML = c.title;
+        vNote.textContent = c.note;
+        siteLink.textContent = c.site;
+        siteLink.href = c.href;
+        v.pause();
+        v.controls = false;
+        v.poster = c.poster;
+        vSrc.src = c.src;
+        v.load();
+        btns.forEach(b => b.classList.toggle('is-active', b.dataset.lang === code));
+      }
+
+      btns.forEach(b => b.addEventListener('click', () => {
+        const u = new URL(location.href);
+        u.searchParams.set('lang', b.dataset.lang);
+        history.replaceState(null, '', u);
+        setLang(b.dataset.lang);
+      }));
+
+      const m = location.search.match(/[?&]lang=(tr|en|de)/);
+      setLang(m ? m[1] : 'tr');
+    </script>
   </body>
 </html>
