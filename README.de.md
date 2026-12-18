@@ -25,8 +25,8 @@ Entscheidungsmotor und Simulationssoftware für **Agri-PV**-Systeme: Solarpaneel
 <p align="center"><sub>Zum Abspielen anklicken (01:12 · deutsche Sprachausgabe).</sub></p>
 
 <p align="center">
-  <img src="assets/screenshots/live-field-light.webp" alt="Ansicht Live-Feld" width="49%">
-  <img src="assets/screenshots/decision-engine.webp" alt="Ansicht Entscheidungsmotor: warum das Paneel in diesem Winkel steht" width="49%">
+  <img src="assets/screenshots/de/live-field-light.webp" alt="Ansicht Live-Feld" width="49%">
+  <img src="assets/screenshots/de/decision-engine.webp" alt="Ansicht Entscheidungsmotor: warum das Paneel in diesem Winkel steht" width="49%">
 </p>
 <p align="center"><sub>Die Bildschirmfotos zeigen die türkische Oberfläche der Software.</sub></p>
 
@@ -86,8 +86,8 @@ Die Priorität des Landwirts ist die Pflanze: Der Motor hält die Pflanze über 
 - **Vorhersage:** Das künftige Wetter stammt aus archivierten Open-Meteo-Vorhersagen; in der Simulation weiß der Motor die Zukunft also nicht besser als in der Realität.
 
 <p align="center">
-  <img src="assets/screenshots/analysis1.webp" alt="Analyse: Vergleich der sieben Szenarien" width="49%">
-  <img src="assets/screenshots/simulation-report.webp" alt="Simulationsbericht vor dem Verkauf" width="49%">
+  <img src="assets/screenshots/de/analysis1.webp" alt="Analyse: Szenariovergleich" width="49%">
+  <img src="assets/screenshots/de/simulation-report.webp" alt="Simulationsbericht vor dem Verkauf" width="49%">
 </p>
 
 ## Ergebnisse und Validierung

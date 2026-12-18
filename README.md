@@ -25,8 +25,8 @@ A decision engine and simulation software for **Agri-PV** systems: solar panels 
 <p align="center"><sub>Click to watch (01:15 · English voiceover).</sub></p>
 
 <p align="center">
-  <img src="assets/screenshots/live-field-light.webp" alt="Live Field screen" width="49%">
-  <img src="assets/screenshots/decision-engine.webp" alt="Decision Engine screen: why the panel is at this angle" width="49%">
+  <img src="assets/screenshots/en/live-field-light.webp" alt="Live Field screen" width="49%">
+  <img src="assets/screenshots/en/decision-engine.webp" alt="Decision Engine screen: why the panel is at this angle" width="49%">
 </p>
 <p align="center"><sub>The screenshots show the software's Turkish interface.</sub></p>
 
@@ -86,8 +86,8 @@ The farmer's priority is the crop: the engine keeps the crop above a protection 
 - **Forecast:** future weather comes from Open-Meteo's archived forecasts, so in simulation the engine does not know the future better than it would in reality.
 
 <p align="center">
-  <img src="assets/screenshots/analysis1.webp" alt="Analysis: comparison of the seven scenarios" width="49%">
-  <img src="assets/screenshots/simulation-report.webp" alt="Pre-sales simulation report" width="49%">
+  <img src="assets/screenshots/en/analysis1.webp" alt="Analysis: scenario comparison" width="49%">
+  <img src="assets/screenshots/en/simulation-report.webp" alt="Pre-sales simulation report" width="49%">
 </p>
 
 ## Results and validation

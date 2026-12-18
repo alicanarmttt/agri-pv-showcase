@@ -21,7 +21,7 @@ vendor/                        GSAP 3, ScrollTrigger, Lenis (lisanslarıyla; dı
 assets/fonts/                  Manrope ve Inter (OFL, latin + latin-ext)
 assets/logo/                   Logo (logo.jpg kaynak), rozet ve sekme simgeleri
 assets/photos/                 Arka plan fotoğrafları (f1 ... f7) ve manifest.json
-assets/screenshots/            Ürünün çalışan sürümünden ekran görüntüleri (WebP)
+assets/screenshots/<tr|en|de>/   Ürünün çalışan sürümünden ekran görüntüleri (WebP), her dil kendi klasöründe
 assets/i18n/{tr,en,de}.json     Çeviri sözlükleri (aynı anahtarlar; tr kaynaktır, HTML ile birebir)
 assets/data/europe.svg         Avrupa haritası (Natural Earth, kamu malı)
 assets/data/karar-gunu.json    Karar üçgeninin saat satırları (temsili gün, sahnede etiketli)

@@ -25,8 +25,8 @@ Aynı tarlada hem ürün hem elektrik üreten **Agri-PV** sistemleri için karar
 <p align="center"><sub>Oynatmak için görsele tıklayın (01:08 · Türkçe seslendirme).</sub></p>
 
 <p align="center">
-  <img src="assets/screenshots/live-field-light.webp" alt="Canlı Tarla ekranı" width="49%">
-  <img src="assets/screenshots/decision-engine.webp" alt="Karar Motoru ekranı: panel neden bu açıda" width="49%">
+  <img src="assets/screenshots/tr/live-field-light.webp" alt="Canlı Tarla ekranı" width="49%">
+  <img src="assets/screenshots/tr/decision-engine.webp" alt="Karar Motoru ekranı: panel neden bu açıda" width="49%">
 </p>
 
 ## Çözdüğü problem
@@ -85,8 +85,8 @@ flowchart LR
 - **Tahmin:** gelecek hava için Open-Meteo'nun arşivlenmiş tahminleri kullanılır; simülasyonda motor geleceği gerçekte olduğundan fazla bilmez.
 
 <p align="center">
-  <img src="assets/screenshots/analysis1.webp" alt="Analiz: yedi senaryonun kıyası" width="49%">
-  <img src="assets/screenshots/simulation-report.webp" alt="Satış öncesi simülasyon raporu" width="49%">
+  <img src="assets/screenshots/tr/analysis1.webp" alt="Analiz: senaryo kıyası" width="49%">
+  <img src="assets/screenshots/tr/simulation-report.webp" alt="Satış öncesi simülasyon raporu" width="49%">
 </p>
 
 ## Sonuçlar ve doğrulama

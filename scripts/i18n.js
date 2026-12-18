@@ -68,6 +68,18 @@ function setupSwitcher() {
   });
 }
 
+// Ekran görüntüleri dile göre klasörden gelir (assets/screenshots/<dil>/); HTML kaynağı Türkçe yolu taşır.
+// Tek <img src> ve çok ekranlı kartların data-slides listesi birlikte çevrilir; sözlük yüklenemese de çalışır.
+function localizeShots() {
+  const from = "/screenshots/tr/";
+  const to = `/screenshots/${lang}/`;
+  if (lang === "tr") return;
+  document.querySelectorAll('img[src*="/screenshots/tr/"]').forEach((img) => img.setAttribute("src", img.getAttribute("src").replace(from, to)));
+  document.querySelectorAll("[data-slides]").forEach((el) => {
+    el.dataset.slides = el.dataset.slides.split(from).join(to);
+  });
+}
+
 export async function initI18n() {
   try {
     try {
@@ -82,6 +94,7 @@ export async function initI18n() {
   } catch (err) {
     console.warn("[dil] sözlük yok; metinler kaynak (Türkçe) kalır", err);
   } finally {
+    localizeShots();
     setupSwitcher();
     document.documentElement.classList.remove("i18n-wait");
   }
